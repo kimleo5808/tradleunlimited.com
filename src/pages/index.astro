@@ -6,7 +6,121 @@ import "@fontsource/instrument-sans/600.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/tokens.css";
 import "../styles/game.css";
+import "../styles/content.css";
 import Game from "../components/game/Game";
+import SeoContent from "../components/seo/SeoContent.astro";
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Tradle Unlimited",
+  url: "https://tradleunlimited.com/",
+  description:
+    "Play Tradle Unlimited free – guess countries by their export treemaps with no daily limit.",
+  applicationCategory: "GameApplication",
+  genre: "Geography puzzle game",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Play Tradle Unlimited",
+  step: [
+    {
+      "@type": "HowToStep",
+      name: "Read the export treemap",
+      text: "Each colored block is a product category; its size shows the share of the country's total exports.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Make your first guess",
+      text: "Type any country and pick from the autocomplete list. You have six guesses per round.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Use distance and direction clues",
+      text: "After every guess you get the distance to the target, an arrow pointing toward it, and a proximity percentage.",
+    },
+    {
+      "@type": "HowToStep",
+      name: "Solve it within 6 guesses",
+      text: "Name the country to win; miss all six and the answer is revealed. Share your emoji result grid.",
+    },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Is Tradle Unlimited free?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, completely free with no play limits, no paywall, and no registration.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I need an account to play?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Your stats and streaks are saved in your browser's local storage.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What's the difference between Tradle Unlimited and the official Tradle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The official game by OEC offers one puzzle per day. Tradle Unlimited adds an endless practice mode with the same rules and data, plus a Daily tab that mirrors the official puzzle.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Where does the export data come from?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "From BACI, the harmonized customs dataset built by CEPII — the same source the OEC uses. Figures reflect 2023 trade flows.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How many guesses do I get?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Six per round. After each guess you see the distance, a direction arrow, and a proximity percentage.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What should I do if I'm stuck on a country?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Guess a central country on the likeliest continent and let the distance clue triangulate for you, then narrow down with signature exports.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I play the daily Tradle here too?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes — switch to the Daily tab at the top of the game. It follows the same worldwide schedule as the official puzzle.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does Tradle Unlimited work on mobile?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. The game is fully responsive and touch-friendly, and the charts are lightweight vector files.",
+      },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -20,6 +134,16 @@ import Game from "../components/game/Game";
       content="Play Tradle Unlimited free – guess countries by their export treemaps with no daily limit. Unlimited rounds, hints, and stats. No signup needed."
     />
     <link rel="canonical" href="https://tradleunlimited.com/" />
+    <meta property="og:title" content="Tradle Unlimited – Play Unlimited Tradle Game Online" />
+    <meta
+      property="og:description"
+      content="Guess countries by their export treemaps with no daily limit. Free, no signup."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tradleunlimited.com/" />
+    <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </head>
   <body>
     <header class="site-header">
@@ -31,7 +155,7 @@ import Game from "../components/game/Game";
       </a>
     </header>
 
-    <main>
+    <main id="top">
       <section class="hero">
         <h1>Tradle Unlimited — Guess Countries by Their Exports, No Daily Limit</h1>
         <p class="hero-sub">
@@ -39,8 +163,12 @@ import Game from "../components/game/Game";
           signup, based on real OEC trade data.
         </p>
         <Game client:load />
+        <p class="scroll-hint">
+          <a href="#what-is-tradle-unlimited">↓ How to play &amp; strategy guide</a>
+        </p>
       </section>
-      <!-- SEO 内容区（H2-1 ~ H2-8）Phase 3 填充 -->
+      <div class="divider" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <SeoContent />
     </main>
 
     <footer class="site-footer">
@@ -106,6 +234,21 @@ import Game from "../components/game/Game";
         margin: 0 auto 1.25rem;
         text-align: center;
         color: var(--fg-soft);
+      }
+
+      .scroll-hint {
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .scroll-hint a {
+        color: var(--fg-soft);
+        text-decoration: none;
+      }
+
+      .scroll-hint a:hover {
+        color: var(--fg);
       }
 
       .site-footer {

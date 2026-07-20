@@ -1,0 +1,458 @@
+---
+/**
+ * 首页 SEO 内容区（第二屏起）— 按 docs/homepage-blueprint.md §1.4
+ * 关键词 "Tradle Unlimited" 目标 20–28 次；段落 ≤3 句；全部配图为内联 SVG（七色限定）。
+ */
+const updated = "July 20, 2026";
+---
+
+<div class="seo">
+  <!-- ============ H2-1 What Is ============ -->
+  <section id="what-is-tradle-unlimited">
+    <div class="wrap">
+      <h2 style="--block: var(--tm-gold)"><span class="num">01</span>What Is Tradle Unlimited?</h2>
+      <p class="definition">
+        <strong>Tradle Unlimited</strong> is a free geography guessing game where
+        you identify a country from its export treemap — a colorful chart of
+        everything it sells to the world — with no daily play limit.
+      </p>
+      <p>
+        The original <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer">Tradle</a>
+        was created by the OEC (Observatory of Economic Complexity) as a
+        Wordle-style daily puzzle. It gives you one country per day, six guesses,
+        and a 24-hour wait before the next round.
+      </p>
+      <p>
+        Tradle Unlimited removes that wait. You can play as many rounds as you
+        like, practice reading trade data, and still solve the official daily
+        puzzle in the same place.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 420 190" width="420" height="190" role="img" aria-label="Diagram of an export treemap: block color shows the product category and block size shows its share of exports">
+          <rect x="10" y="10" width="180" height="120" rx="3" fill="#3E8E7E" stroke="#1E2A38" stroke-width="2"/>
+          <text x="100" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff">Copper ore</text>
+          <text x="100" y="84" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#fff">29%</text>
+          <rect x="194" y="10" width="110" height="120" rx="3" fill="#E3B341" stroke="#1E2A38" stroke-width="2"/>
+          <text x="249" y="66" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E2A38">Fruit</text>
+          <text x="249" y="82" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1E2A38">14%</text>
+          <rect x="308" y="10" width="100" height="58" rx="3" fill="#4A7FB5" stroke="#1E2A38" stroke-width="2"/>
+          <rect x="308" y="72" width="100" height="58" rx="3" fill="#E2694E" stroke="#1E2A38" stroke-width="2"/>
+          <rect x="10" y="134" width="398" height="20" rx="3" fill="#7A8B5A" stroke="#1E2A38" stroke-width="2"/>
+          <line x1="100" y1="130" x2="70" y2="168" stroke="#1E2A38" stroke-width="2"/>
+          <text x="20" y="182" font-family="sans-serif" font-size="11" fill="#1E2A38">size = share of exports</text>
+          <line x1="358" y1="68" x2="388" y2="168" stroke="#1E2A38" stroke-width="2"/>
+          <text x="280" y="182" font-family="sans-serif" font-size="11" fill="#1E2A38">color = product category</text>
+        </svg>
+        <figcaption>How to read a Tradle treemap: bigger block, bigger export.</figcaption>
+      </figure>
+
+      <h3>How Tradle Unlimited Differs from the Daily Tradle</h3>
+      <p>
+        The daily version is a shared ritual — everyone in the world solves the
+        same country. Tradle Unlimited is a practice ground: each round draws a
+        new country from 226 real economies, using the same rules and the same
+        trade data.
+      </p>
+      <p>
+        Both modes live on this page. Switch between the <strong>Unlimited</strong>
+        and <strong>Daily</strong> tabs at the top of the game.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ H2-2 How to Play ============ -->
+  <section id="how-to-play">
+    <div class="wrap">
+      <h2 style="--block: var(--tm-teal)"><span class="num">02</span>How to Play Tradle Unlimited</h2>
+      <p>
+        Every round of Tradle Unlimited follows the same loop: read the chart,
+        guess a country, use the clues, and close in. Here is each step.
+      </p>
+
+      <div class="step">
+        <figure>
+          <svg viewBox="0 0 150 110" width="150" height="110" role="img" aria-label="Step 1: examine the export treemap with a magnifying glass">
+            <rect x="8" y="8" width="100" height="70" rx="4" fill="#F7F3EA" stroke="#1E2A38" stroke-width="2"/>
+            <rect x="14" y="14" width="46" height="38" fill="#3E8E7E"/>
+            <rect x="62" y="14" width="40" height="24" fill="#E3B341"/>
+            <rect x="62" y="40" width="40" height="12" fill="#E2694E"/>
+            <rect x="14" y="54" width="88" height="18" fill="#4A7FB5"/>
+            <circle cx="104" cy="68" r="22" fill="none" stroke="#1E2A38" stroke-width="3"/>
+            <line x1="119" y1="84" x2="138" y2="102" stroke="#1E2A38" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </figure>
+        <div>
+          <h3>Step 1 — Read the Export Treemap</h3>
+          <p>
+            Each colored block is a product category, and its size shows the share
+            of the country's total exports. A treemap dominated by crude oil tells
+            a very different story than one full of microchips.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <figure>
+          <svg viewBox="0 0 150 110" width="150" height="110" role="img" aria-label="Step 2: type a country name into the guess box">
+            <rect x="8" y="40" width="104" height="30" rx="5" fill="#F7F3EA" stroke="#1E2A38" stroke-width="2"/>
+            <text x="18" y="60" font-family="sans-serif" font-size="12" fill="#5A6774">Chile…</text>
+            <rect x="116" y="40" width="26" height="30" rx="5" fill="#E3B341" stroke="#1E2A38" stroke-width="2"/>
+            <circle cx="129" cy="55" r="8" fill="none" stroke="#1E2A38" stroke-width="2"/>
+            <path d="M121 55h16M129 47c-3 2.5-3 13.5 0 16M129 47c3 2.5 3 13.5 0 16" fill="none" stroke="#1E2A38" stroke-width="1.5"/>
+            <rect x="8" y="76" width="104" height="14" rx="3" fill="#EFE9DB" stroke="#1E2A38" stroke-width="1.5"/>
+            <rect x="8" y="94" width="104" height="14" rx="3" fill="#EFE9DB" stroke="#1E2A38" stroke-width="1.5"/>
+          </svg>
+        </figure>
+        <div>
+          <h3>Step 2 — Make Your First Guess</h3>
+          <p>
+            Type any country and pick from the autocomplete list. You have
+            <strong>six guesses</strong> per round, so a smart opener matters —
+            more on that in the strategy section below.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <figure>
+          <svg viewBox="0 0 150 110" width="150" height="110" role="img" aria-label="Step 3: distance and direction clues between your guess and the target country">
+            <circle cx="26" cy="84" r="9" fill="#4A7FB5" stroke="#1E2A38" stroke-width="2"/>
+            <circle cx="124" cy="26" r="9" fill="#E3B341" stroke="#1E2A38" stroke-width="2"/>
+            <path d="M34 76 Q 75 30 114 30" fill="none" stroke="#1E2A38" stroke-width="2" stroke-dasharray="5 4"/>
+            <path d="M106 24l10 5-7 9" fill="none" stroke="#1E2A38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="42" y="52" width="66" height="20" rx="4" fill="#F7F3EA" stroke="#1E2A38" stroke-width="1.5"/>
+            <text x="75" y="66" text-anchor="middle" font-family="monospace" font-size="11" fill="#1E2A38">2,810km ↗</text>
+          </svg>
+        </figure>
+        <div>
+          <h3>Step 3 — Use Distance and Direction Clues</h3>
+          <p>
+            After every guess you get three clues: the distance to the target, an
+            arrow pointing toward it, and a proximity percentage. 100% means you
+            found it; 99% means agonizingly close.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <figure>
+          <svg viewBox="0 0 150 110" width="150" height="110" role="img" aria-label="Step 4: solve the puzzle and share your emoji result grid">
+            <g font-size="14">
+              <text x="14" y="30">🟩🟩🟨⬜⬜</text>
+              <text x="14" y="54">🟩🟩🟩🟩🟨</text>
+              <text x="14" y="78">🟩🟩🟩🟩🟩</text>
+            </g>
+            <circle cx="124" cy="70" r="17" fill="#3E8E7E" stroke="#1E2A38" stroke-width="2"/>
+            <path d="M116 70l6 6 11-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </figure>
+        <div>
+          <h3>Step 4 — Solve It Within 6 Guesses</h3>
+          <p>
+            Name the country and the round ends in celebration; miss all six and
+            the answer is revealed anyway. Either way you can share your emoji
+            result grid and jump straight into the next game.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        💡 <strong>Pro tip:</strong> in Unlimited mode the <em>New Game</em> button
+        lets you skip a round anytime — perfect for warming up before the daily puzzle.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ H2-3 Why Play ============ -->
+  <section id="why-play">
+    <div class="wrap">
+      <h2 style="--block: var(--tm-blue)"><span class="num">03</span>Why Play Tradle Unlimited?</h2>
+
+      <h3>Practice Without Waiting 24 Hours</h3>
+      <p>
+        The biggest frustration with daily puzzle games is the wall you hit after
+        one round. Tradle Unlimited turns a one-a-day ritual into a proper
+        training mode — play five rounds over coffee or fifty on a rainy Sunday.
+      </p>
+
+      <h3>Learn Real-World Trade and Geography</h3>
+      <p>
+        Every chart in the game is built from real customs data covering roughly
+        <strong>$23 trillion in annual world exports</strong> (BACI / OEC, 2023).
+        After a few dozen rounds you start recognizing that copper means Chile,
+        cocoa points to West Africa, and semiconductors scream East Asia.
+      </p>
+      <p>
+        Teachers use export-guessing games in economics classes for exactly this
+        reason: the knowledge sticks because you earned it through play.
+      </p>
+
+      <h3>Track Your Streaks and Stats</h3>
+      <p>
+        Tradle Unlimited keeps your win rate, current streak, best streak, and a
+        guess-distribution chart — separately for Unlimited and Daily modes.
+        Everything is stored on your device; no account needed.
+      </p>
+      <p>
+        The distribution chart is quietly the most useful screen in the game. If
+        most of your wins land on guess five or six, you are relying on
+        triangulation alone; when they shift toward guess two or three, it means
+        you have genuinely learned to read the treemaps.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ H2-4 Tips ============ -->
+  <section id="tips">
+    <div class="wrap">
+      <h2 style="--block: var(--tm-coral)"><span class="num">04</span>Tradle Unlimited Tips and Strategies</h2>
+      <p>
+        Winning consistently at Tradle Unlimited is a skill, and it comes down to
+        reading the treemap like an economist and triangulating like a navigator.
+      </p>
+
+      <h3>Recognize Signature Exports</h3>
+      <p>Certain products are near-fingerprints for a region. Learn these first:</p>
+
+      <h4>Crude Oil and Petroleum</h4>
+      <p>
+        A treemap swallowed by one brown block usually means the Gulf states,
+        Russia, Norway, Nigeria, or Venezuela. Check the block's share — above
+        80% suggests a smaller petrostate.
+      </p>
+
+      <h4>Electronics and Machinery</h4>
+      <p>
+        Integrated circuits and machinery dominate East Asian exporters: Chinese
+        Taipei, South Korea, Japan, and China itself. Huge, diversified machine
+        exports with cars attached often mean Germany.
+      </p>
+
+      <h4>Coffee, Cocoa and Agriculture</h4>
+      <p>
+        Coffee points to Brazil, Colombia, Vietnam, or Ethiopia. Cocoa beans
+        almost always mean Côte d'Ivoire or Ghana, while soybeans suggest Brazil,
+        Argentina, or Paraguay.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 440 170" width="440" height="170" role="img" aria-label="Simplified world map showing signature exports by region: oil in the Middle East, electronics in East Asia, coffee and cocoa in South America and Africa">
+          <rect x="10" y="30" width="88" height="52" rx="6" fill="#4A7FB5" stroke="#1E2A38" stroke-width="2"/>
+          <text x="54" y="52" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#fff">N. America</text>
+          <text x="54" y="68" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#fff">machines · cars</text>
+          <rect x="30" y="96" width="72" height="52" rx="6" fill="#7A8B5A" stroke="#1E2A38" stroke-width="2"/>
+          <text x="66" y="118" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#fff">S. America</text>
+          <text x="66" y="134" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#fff">copper · soy · coffee</text>
+          <rect x="128" y="24" width="76" height="46" rx="6" fill="#8E6C9E" stroke="#1E2A38" stroke-width="2"/>
+          <text x="166" y="43" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#fff">Europe</text>
+          <text x="166" y="59" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#fff">cars · pharma</text>
+          <rect x="152" y="84" width="70" height="60" rx="6" fill="#E3B341" stroke="#1E2A38" stroke-width="2"/>
+          <text x="187" y="108" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#1E2A38">Africa</text>
+          <text x="187" y="124" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">gold · cocoa · oil</text>
+          <rect x="230" y="52" width="76" height="48" rx="6" fill="#9E5B2B" stroke="#1E2A38" stroke-width="2"/>
+          <text x="268" y="72" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#fff">Mid. East</text>
+          <text x="268" y="88" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#fff">crude oil · gas</text>
+          <rect x="314" y="30" width="86" height="56" rx="6" fill="#E2694E" stroke="#1E2A38" stroke-width="2"/>
+          <text x="357" y="53" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#fff">East Asia</text>
+          <text x="357" y="69" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#fff">chips · phones</text>
+          <rect x="336" y="100" width="72" height="44" rx="6" fill="#3E8E7E" stroke="#1E2A38" stroke-width="2"/>
+          <text x="372" y="118" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#fff">Oceania</text>
+          <text x="372" y="134" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#fff">iron ore · wool</text>
+        </svg>
+        <figcaption>Signature exports narrow the map before your first guess.</figcaption>
+      </figure>
+
+      <h3>Narrow Down by Region First</h3>
+      <p>
+        If the products don't give it away, open with a central country on the
+        most likely continent — Nigeria for Africa, Germany for Europe, Thailand
+        for Asia. The distance and arrow from one good anchor guess usually cuts
+        the candidates to a handful.
+      </p>
+
+      <h3>Watch the Economy Size</h3>
+      <p>
+        The variety of the treemap hints at scale. A chart with 90+ visible
+        product blocks belongs to a diversified major economy; a chart with five
+        giant blocks is a small or single-resource exporter.
+      </p>
+
+      <h3>Use the Proximity Percentage, Not Just the Arrow</h3>
+      <p>
+        The arrow tells you the bearing, but the percentage tells you the leap.
+        Each 1% of proximity equals roughly 200 kilometers, so jumping from 85%
+        to 96% means you closed about 2,200 kilometers of the gap.
+      </p>
+      <p>
+        A practical opener pattern: pick one anchor per hemisphere and stick with
+        it across rounds. Consistent openers make the feedback comparable, and
+        after a week of Tradle Unlimited practice you will read a "6,400km ↗"
+        clue like a postal address.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ H2-5 vs Daily ============ -->
+  <section id="vs-daily">
+    <div class="wrap">
+      <h2 style="--block: var(--tm-moss)"><span class="num">05</span>Tradle Unlimited vs Daily Tradle</h2>
+      <p>
+        Both games share identical rules — six guesses, distance, direction, and
+        proximity. The difference is pace and purpose.
+      </p>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th>Feature</th><th>Tradle Unlimited</th><th>Daily Tradle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rounds per day</td><td>Unlimited</td><td>1</td></tr>
+            <tr><td>Answer</td><td>Random each round</td><td>Same worldwide</td></tr>
+            <tr><td>Skip a puzzle</td><td>Yes — New Game</td><td>No</td></tr>
+            <tr><td>Stats &amp; streaks</td><td>Yes, separate</td><td>Yes, separate</td></tr>
+            <tr><td>Best for</td><td>Practice &amp; learning</td><td>Daily ritual</td></tr>
+            <tr><td>Where</td><td>This page (default tab)</td><td>Daily tab, same puzzle as OEC</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Honest advice: keep your daily streak going on the official schedule, and
+        use Tradle Unlimited to get good enough that the streak survives.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ H2-6 Data ============ -->
+  <section id="data">
+    <div class="wrap">
+      <h2 style="--block: var(--tm-plum)"><span class="num">06</span>The Trade Data Behind the Game</h2>
+      <p>
+        Every treemap on this site is generated from <strong>BACI</strong>, the
+        international trade database maintained by CEPII and used by the OEC. It
+        covers about 5,000 products traded between more than 200 economies, harmonized
+        from national customs records.
+      </p>
+      <p>
+        We aggregate each country's exports into 96 product groups (HS 1992
+        classification, 2023 data) and render the chart at build time. That's why
+        Tradle Unlimited loads fast and works even on slow connections — each
+        treemap is a lightweight vector image, not a live embed.
+      </p>
+      <p>
+        Small territories with no meaningful customs records are excluded from
+        the answer pool, so every puzzle you meet is solvable from its chart. The
+        dataset refreshes once a year when the next complete trade year is
+        published, and the answer pool grows with it.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ H2-7 FAQ ============ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2 style="--block: var(--tm-gold)"><span class="num">07</span>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details>
+          <summary><h3>Is Tradle Unlimited free?</h3></summary>
+          <div>
+            <p>
+              Yes, completely free with no play limits, no paywall, and no
+              registration. The site is supported by unobtrusive ads.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary><h3>Do I need an account to play?</h3></summary>
+          <div>
+            <p>
+              No. Your stats and streaks are saved in your browser's local
+              storage, so they persist between visits on the same device.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary><h3>What's the difference between Tradle Unlimited and the official Tradle?</h3></summary>
+          <div>
+            <p>
+              The official game by OEC offers one puzzle per day. Tradle Unlimited
+              adds an endless practice mode with the same rules and data, plus a
+              Daily tab that mirrors the official puzzle. See
+              <a href="#what-is-tradle-unlimited">what is Tradle</a> above.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary><h3>Where does the export data come from?</h3></summary>
+          <div>
+            <p>
+              From BACI, the harmonized customs dataset built by CEPII — the same
+              source the OEC uses. Figures reflect 2023 trade flows, the latest
+              complete year available.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary><h3>How many guesses do I get?</h3></summary>
+          <div>
+            <p>
+              Six per round, exactly like the original. After each guess you see
+              the distance, a direction arrow, and a proximity percentage.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary><h3>What should I do if I'm stuck on a country?</h3></summary>
+          <div>
+            <p>
+              Guess a central country on the likeliest continent and let the
+              distance clue triangulate for you. The
+              <a href="#tips">strategy section</a> above covers signature exports
+              worth memorizing.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary><h3>Can I play the daily Tradle here too?</h3></summary>
+          <div>
+            <p>
+              Yes — switch to the <strong>Daily</strong> tab at the top of the
+              game. It follows the same worldwide schedule as the official puzzle,
+              one country per UTC day.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary><h3>Does Tradle Unlimited work on mobile?</h3></summary>
+          <div>
+            <p>
+              Yes. The game is fully responsive and touch-friendly, and because
+              the charts are tiny vector files it stays fast on mobile data.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ H2-8 More Games ============ -->
+  <section id="more-games">
+    <div class="wrap">
+      <h2 style="--block: var(--tm-teal)"><span class="num">08</span>More Geography Games</h2>
+      <p>
+        Enjoying Tradle Unlimited? Jump between modes, or check today's official
+        puzzle — a full collection of geography guessing games is on the way.
+      </p>
+      <div class="cards">
+        <a href="#top"><strong>Unlimited Mode</strong><span>Endless export puzzles — the game above</span></a>
+        <a href="#top"><strong>Daily Challenge</strong><span>Today's worldwide Tradle puzzle</span></a>
+        <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer"><strong>Official Tradle</strong><span>The original daily game by OEC</span></a>
+      </div>
+    </div>
+  </section>
+
+  <p class="byline">
+    Made by the Tradle Unlimited team · Data: BACI (CEPII) / OEC · Last updated:
+    {updated}
+  </p>
+</div>

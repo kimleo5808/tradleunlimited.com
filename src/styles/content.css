@@ -1,0 +1,265 @@
+/* ==========================================================================
+   Tradle Unlimited — SEO 内容区排版（第二屏起）
+   编辑式单栏 720px；H2 色块编号；交替底色；details FAQ；callout
+   ========================================================================== */
+
+.seo {
+  font-size: 1.02rem;
+}
+
+.seo section {
+  padding: 2.5rem 1rem;
+}
+
+.seo section:nth-of-type(even) {
+  background: var(--bg-alt);
+}
+
+.seo .wrap {
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+
+/* --- H2：Fraunces + 左侧色块编号 --- */
+.seo h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  margin: 0 0 1rem;
+}
+
+.seo h2 .num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+.seo h2 .num::before {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: -0.1em;
+  background: var(--block, var(--tm-gold));
+}
+
+.seo h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.12rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.seo h4 {
+  font-size: 0.98rem;
+  margin: 1rem 0 0.35rem;
+}
+
+.seo p {
+  margin: 0 0 0.9rem;
+}
+
+.seo ul,
+.seo ol {
+  margin: 0 0 0.9rem;
+  padding-left: 1.4rem;
+}
+
+.seo li {
+  margin-bottom: 0.35rem;
+}
+
+.seo figure {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+.seo figure svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.seo figcaption {
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  margin-top: 0.4rem;
+}
+
+/* --- 步骤网格：图文并排 --- */
+.step {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  margin-bottom: 1.1rem;
+}
+
+.step figure {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .step {
+    grid-template-columns: 1fr;
+  }
+  .step figure {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+}
+
+/* --- 定义引用块（GEO 可引用） --- */
+.definition {
+  border-left: 4px solid var(--tm-teal);
+  background: color-mix(in srgb, var(--tm-teal) 8%, var(--bg));
+  padding: 0.8rem 1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+/* --- Callout --- */
+.callout {
+  border-left: 4px solid var(--tm-gold);
+  background: color-mix(in srgb, var(--tm-gold) 10%, var(--bg));
+  padding: 0.7rem 1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+/* --- 对比表 --- */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.compare th {
+  background: var(--fg);
+  color: var(--bg);
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  font-weight: 600;
+}
+
+.compare td {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.compare tr:nth-child(even) td {
+  background: var(--bg-alt);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* --- FAQ details --- */
+.faq details {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+  background: var(--bg);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::before {
+  content: "▸";
+  color: var(--tm-gold);
+  transition: transform 0.15s ease;
+}
+
+.faq details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.faq details > div {
+  padding: 0 1rem 0.9rem;
+}
+
+.faq details > div p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- 相关游戏卡片 --- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.cards a {
+  display: block;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--bg);
+  box-shadow: var(--shadow-hard);
+}
+
+.cards a strong {
+  display: block;
+  font-family: var(--font-display);
+  margin-bottom: 0.2rem;
+}
+
+.cards a span {
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+}
+
+/* --- 分隔条 --- */
+.divider {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+
+.divider i {
+  border-radius: 2px;
+}
+
+.divider i:nth-child(1) { flex: 3; background: var(--tm-gold); }
+.divider i:nth-child(2) { flex: 2; background: var(--tm-teal); }
+.divider i:nth-child(3) { flex: 4; background: var(--tm-blue); }
+.divider i:nth-child(4) { flex: 1; background: var(--tm-coral); }
+.divider i:nth-child(5) { flex: 2; background: var(--tm-moss); }
+.divider i:nth-child(6) { flex: 1; background: var(--tm-plum); }
+
+/* --- 页底署名 --- */
+.byline {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 0.5rem;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  text-align: center;
+}
