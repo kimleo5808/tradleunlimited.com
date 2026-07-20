@@ -1,0 +1,25 @@
+{
+  "name": "tradle-unlimited",
+  "version": "0.1.0",
+  "description": "Tradle Unlimited — guess countries by their export treemaps, no daily limit",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch-data": "node scripts/fetch-trade-data.mjs",
+    "build-treemaps": "node scripts/build-treemaps.mjs"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "dependencies": {
+    "@astrojs/preact": "^6.0.1",
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "astro": "^7.1.2",
+    "d3-hierarchy": "^3.1.2",
+    "preact": "^10.29.7"
+  }
+}

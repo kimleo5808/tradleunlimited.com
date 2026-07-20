@@ -1,0 +1,22 @@
+# deps / build
+node_modules/
+dist/
+.astro/
+
+# official repo reference clone (not ours to commit)
+reference/
+
+# env & local
+.env
+.env.*
+*.local
+
+# editor / os
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# logs
+*.log
+pnpm-debug.log*

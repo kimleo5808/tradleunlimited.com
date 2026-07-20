@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Tradle Unlimited — Design Tokens
+   方向：「经济图集 / Trade Atlas」 纸感底色 + 墨蓝 + treemap 六色
+   参见 docs/homepage-blueprint.md §2.2
+   ========================================================================== */
+
+:root {
+  /* --- 色彩：纸墨底 + treemap 六色 --- */
+  --paper: #f7f3ea;
+  --paper-deep: #efe9db;
+  --ink: #1e2a38;
+  --ink-soft: #5a6774;
+  --tm-gold: #e3b341;
+  --tm-coral: #e2694e;
+  --tm-teal: #3e8e7e;
+  --tm-blue: #4a7fb5;
+  --tm-plum: #8e6c9e;
+  --tm-moss: #7a8b5a;
+  --line: #d8d0bf;
+
+  /* 语义别名 */
+  --bg: var(--paper);
+  --bg-alt: var(--paper-deep);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --accent: var(--tm-gold);
+  --success: var(--tm-teal);
+  --danger: var(--tm-coral);
+
+  /* --- 字体 --- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+
+  /* --- 版式 --- */
+  --radius: 6px;
+  --shadow-hard: 0 2px 0 var(--ink);
+  --shadow-card: 3px 3px 0 var(--ink);
+  --max-content: 720px;
+  --max-game: 560px;
+
+  /* --- 动效 --- */
+  --reveal-step: 250ms; /* 猜测行逐格揭晓步长（对齐官方 SQUARE_ANIMATION_LENGTH） */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: light;
+}
+
+/* --- 深色主题（官方同款能力，跟随系统 + 手动覆盖） --- */
+:root[data-theme="dark"] {
+  --paper: #171d26;
+  --paper-deep: #10151c;
+  --ink: #e8e4d8;
+  --ink-soft: #9aa4ae;
+  --line: #333d49;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #171d26;
+    --paper-deep: #10151c;
+    --ink: #e8e4d8;
+    --ink-soft: #9aa4ae;
+    --line: #333d49;
+    color-scheme: dark;
+  }
+}
+
+/* ==========================================================================
+   基础重置与全局排版
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+a {
+  color: var(--tm-blue);
+  text-underline-offset: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
