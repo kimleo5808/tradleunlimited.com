@@ -153,6 +153,10 @@ const faqSchema = {
         </span>
         TRADLE UNLIMITED
       </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/how-to-play/">How to Play</a>
+        <a href="/what-is-tradle/">What Is Tradle</a>
+      </nav>
     </header>
 
     <main id="top">
@@ -179,14 +183,56 @@ const faqSchema = {
           >Tradle by OEC</a
         >. Trade data: BACI / OEC public data.
       </p>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/contact/">Contact</a>
+      </nav>
     </footer>
 
     <style>
       .site-header {
         display: flex;
-        justify-content: center;
-        padding: 0.9rem 1rem;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem clamp(1rem, 4vw, 2rem);
         border-bottom: 1.5px solid var(--line);
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 1.1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .site-nav a {
+        color: var(--fg-soft);
+        text-decoration: none;
+      }
+
+      .site-nav a:hover {
+        color: var(--fg);
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-top: 0.6rem;
+      }
+
+      .footer-links a {
+        color: var(--fg-soft);
+      }
+
+      @media (max-width: 480px) {
+        .site-nav {
+          font-size: 0.82rem;
+          gap: 0.75rem;
+        }
       }
 
       .site-logo {

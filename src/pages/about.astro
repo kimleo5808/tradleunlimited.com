@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="About Tradle Unlimited"
+  description="Who we are, why Tradle Unlimited exists, and where our trade data comes from."
+  path="/about/"
+>
+  <main class="seo">
+    <section>
+      <div class="wrap">
+        <h1>About Tradle Unlimited</h1>
+        <p>
+          Tradle Unlimited is a free, fan-made version of Tradle — the export
+          guessing game originally created by the OEC (Observatory of Economic
+          Complexity). We built it for one reason: one puzzle a day was never
+          enough.
+        </p>
+
+        <h2 style="--block: var(--tm-gold)"><span class="num">01</span>What we offer</h2>
+        <p>
+          An unlimited practice mode with 226 real economies in the answer pool,
+          plus a Daily tab that follows the same worldwide schedule as the
+          official puzzle. No account, no paywall, no play limits.
+        </p>
+
+        <h2 style="--block: var(--tm-teal)"><span class="num">02</span>Our relationship with the official Tradle</h2>
+        <p>
+          We are <strong>not affiliated with the OEC or Datawheel</strong>. The
+          original Tradle is open source under the MIT license, and this site is
+          an independent implementation inspired by it. We encourage everyone to
+          play the official game at
+          <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer">games.oec.world</a>.
+        </p>
+
+        <h2 style="--block: var(--tm-blue)"><span class="num">03</span>Where the data comes from</h2>
+        <p>
+          Every treemap is generated from BACI, the harmonized international
+          trade database maintained by CEPII, reflecting 2023 trade flows. Charts
+          are rendered by us at build time; errors and simplifications are our
+          own.
+        </p>
+
+        <h2 style="--block: var(--tm-coral)"><span class="num">04</span>Contact</h2>
+        <p>
+          Feedback, bug reports, or data corrections:
+          <a href="/contact/">contact us here</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

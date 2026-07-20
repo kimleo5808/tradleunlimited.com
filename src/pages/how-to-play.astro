@@ -1,0 +1,319 @@
+---
+/**
+ * /how-to-play/ — 按 docs/support-pages-blueprint.md §二
+ * 独家资产：智利实战示例局（真实数据走位）+ 接近度换算表
+ */
+import GuideLayout from "../layouts/GuideLayout.astro";
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Play Tradle",
+  description:
+    "Guess the mystery country from its export treemap in six tries, using distance, direction, and proximity clues.",
+  step: [
+    { "@type": "HowToStep", name: "Study the export treemap", text: "Identify the biggest product blocks — they are the country's economic fingerprint." },
+    { "@type": "HowToStep", name: "Enter an anchor guess", text: "Pick a central country on the most likely continent to calibrate distance and direction." },
+    { "@type": "HowToStep", name: "Follow the clues", text: "Each guess returns distance, a direction arrow, and a proximity percent. Move along the arrow, scaled by the distance." },
+    { "@type": "HowToStep", name: "Name the country within six guesses", text: "Reach 100% proximity to win. After the round, share your emoji grid." },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: "How many tries do you get in Tradle?", acceptedAnswer: { "@type": "Answer", text: "Six guesses per puzzle. Every guess must be a real country or territory, and each one returns distance, direction, and proximity clues." } },
+    { "@type": "Question", name: "What does the percentage mean in Tradle?", acceptedAnswer: { "@type": "Answer", text: "Proximity: how close your guess is to the answer, where 100% is a hit. It is computed from distance — each 1% equals roughly 200 km." } },
+    { "@type": "Question", name: "Does the direction arrow point from my guess or to it?", acceptedAnswer: { "@type": "Answer", text: "The arrow points from your guessed country toward the mystery country. An ↗ arrow means the answer lies northeast of your guess." } },
+    { "@type": "Question", name: "Can I play more than one Tradle round per day?", acceptedAnswer: { "@type": "Answer", text: "The official game is one puzzle per day, but Tradle Unlimited offers endless practice rounds with the same rules and real trade data." } },
+    { "@type": "Question", name: "What happens if I don't guess the country?", acceptedAnswer: { "@type": "Answer", text: "After the sixth miss the answer is revealed, so you always learn the country. Your streak resets, but practice rounds are one click away." } },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "How to Play Tradle", item: "https://tradleunlimited.com/how-to-play/" },
+  ],
+};
+---
+
+<GuideLayout
+  title="How to Play Tradle: Rules, Clues & Example Round"
+  description="Learn how to play Tradle in 2 minutes – the rules, how distance, direction and proximity clues work, plus a real example round walkthrough."
+  path="/how-to-play/"
+  kicker="HOW-TO GUIDE"
+  headline="How to Play Tradle: Rules, Clues, and a Real Example Round"
+  updated="July 20, 2026"
+  readingTime="6 min read"
+  schemas={[howToSchema, faqSchema, breadcrumbSchema]}
+>
+  <section>
+    <div class="wrap">
+      <p class="definition">
+        <strong>To play Tradle</strong>, look at a country's export treemap and
+        guess which country it is within six tries. After each guess you get the
+        distance, a direction arrow, and a proximity percentage that guide your
+        next move.
+      </p>
+      <div class="play-band">
+        <p>Fastest way to learn is to play a round.</p>
+        <a href="/">▶ Play Tradle Unlimited</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-gold)"><span class="num">01</span>The Rules at a Glance</h2>
+      <ul>
+        <li>One mystery country per round, shown only as its <strong>export treemap</strong>.</li>
+        <li><strong>Six guesses</strong>. Each must be a real country or territory.</li>
+        <li>Every guess returns three clues: distance, direction, and proximity.</li>
+        <li>Reach the country (100% proximity) and you win; miss six times and the answer is revealed.</li>
+        <li>Duplicate guesses are rejected, so every try carries information.</li>
+      </ul>
+      <p>
+        That's the whole rulebook. The skill is in reading the chart — a treemap
+        is a country's economic fingerprint, and no two are alike.
+      </p>
+
+      <h3>Reading the treemap before you guess</h3>
+      <p>
+        Spend your first ten seconds on the two or three biggest blocks. A chart
+        led by crude oil narrows the world to a couple dozen exporters; one led
+        by integrated circuits narrows it to a handful.
+      </p>
+      <p>
+        Then look at variety. Dozens of medium blocks with no dominant product
+        suggests a large, diversified economy like Germany or the United States.
+        Three giant blocks and little else points to a smaller or single-resource
+        exporter.
+      </p>
+      <p>
+        Finally, check the labels on mid-sized blocks. Products like
+        <em>coffee</em>, <em>cocoa beans</em>, <em>copper ore</em>, or
+        <em>diamonds</em> carry far more geographic information than generic
+        categories like <em>machinery</em>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-teal)"><span class="num">02</span>Understanding Your Three Clues</h2>
+
+      <figure>
+        <svg viewBox="0 0 440 120" width="440" height="120" role="img" aria-label="Anatomy of a Tradle guess row: country name, distance, direction arrow, and proximity percentage">
+          <rect x="10" y="34" width="170" height="40" rx="6" fill="#EFE9DB" stroke="#1E2A38" stroke-width="2"/>
+          <text x="24" y="59" font-family="sans-serif" font-weight="600" font-size="14" fill="#1E2A38">Brazil</text>
+          <rect x="188" y="34" width="104" height="40" rx="6" fill="#EFE9DB" stroke="#1E2A38" stroke-width="2"/>
+          <text x="240" y="59" text-anchor="middle" font-family="monospace" font-size="13" fill="#1E2A38">2,340km</text>
+          <rect x="300" y="34" width="56" height="40" rx="6" fill="#EFE9DB" stroke="#1E2A38" stroke-width="2"/>
+          <text x="328" y="60" text-anchor="middle" font-size="16">↙️</text>
+          <rect x="364" y="34" width="66" height="40" rx="6" fill="#E3B341" stroke="#1E2A38" stroke-width="2"/>
+          <text x="397" y="59" text-anchor="middle" font-family="monospace" font-size="13" fill="#1E2A38">88%</text>
+          <text x="95" y="20" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5A6774">your guess</text>
+          <text x="240" y="98" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5A6774">how far off</text>
+          <text x="328" y="20" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5A6774">which way</text>
+          <text x="397" y="98" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5A6774">how close</text>
+        </svg>
+        <figcaption>Every guess row answers three questions at once.</figcaption>
+      </figure>
+
+      <h3>Distance</h3>
+      <p>
+        The distance between your guess and the answer, measured between country
+        centers. Tap it to switch between kilometers and miles.
+      </p>
+      <p>
+        Because it's center-to-center, neighboring giants can still show a big
+        number — Russia's center sits thousands of kilometers from its European
+        borders. Treat distance as a radius, not a verdict.
+      </p>
+
+      <h3>The Direction Arrow</h3>
+      <p>
+        The arrow points <strong>from your guess toward the answer</strong>,
+        rounded to eight compass directions. Guess Brazil and see ↙️? Head
+        southwest — think Argentina or Chile.
+      </p>
+      <p>
+        The rounding matters: a "north" arrow covers everything within 22.5° of
+        due north. Combine two arrows from two different guesses and the overlap
+        usually pins the region exactly.
+      </p>
+
+      <h3>Proximity Percent</h3>
+      <p>
+        Proximity converts distance into a 0–100% score, using half of Earth's
+        circumference (20,000 km) as the zero point. The math gives you a handy
+        rule of thumb:
+      </p>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th>Proximity</th><th>Distance from answer</th><th>Read it as</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>99%</td><td>under 400 km</td><td>a neighboring country</td></tr>
+            <tr><td>95%</td><td>≈ 1,000 km</td><td>same region</td></tr>
+            <tr><td>90%</td><td>≈ 2,000 km</td><td>same continent, wrong corner</td></tr>
+            <tr><td>75%</td><td>≈ 5,000 km</td><td>a continent away</td></tr>
+            <tr><td>50%</td><td>≈ 10,000 km</td><td>wrong hemisphere</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        💡 <strong>Pro tip:</strong> every 1% of proximity ≈ 200 km. Jumping from
+        85% to 96% means you just closed about 2,200 km.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-blue)"><span class="num">03</span>A Real Example Round</h2>
+      <p>
+        Here's an actual round, solved in four guesses. The treemap showed one
+        huge teal block — <strong>copper ore, 29% of exports</strong> — plus
+        refined copper, fruit, and fish. Copper that dominant screams the Andes.
+      </p>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th>#</th><th>Guess</th><th>Distance</th><th>Arrow</th><th>Proximity</th><th>Thinking</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Brazil</td><td>2,890km</td><td>↙️</td><td>85%</td><td>anchor guess for South America</td></tr>
+            <tr><td>2</td><td>Peru</td><td>2,150km</td><td>⬇️</td><td>89%</td><td>copper country, but arrow says further south</td></tr>
+            <tr><td>3</td><td>Argentina</td><td>1,140km</td><td>⬅️</td><td>94%</td><td>west of Argentina leaves one candidate…</td></tr>
+            <tr><td>4</td><td><strong>Chile</strong></td><td>0km</td><td>🎉</td><td>100%</td><td>the world's largest copper exporter</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Notice the pattern: guess one buys information, guesses two and three
+        triangulate, guess four names the country. That rhythm wins most rounds.
+      </p>
+      <p>
+        Also notice what <em>didn't</em> happen: no guess was wasted on a hunch.
+        Peru was a reasonable copper answer, but the round was already won on
+        process — arrow plus distance eliminated everything else before the
+        final guess.
+      </p>
+      <p>
+        One more habit worth copying: after every round, win or lose, glance at
+        the answer's treemap for five seconds. That's how "copper equals Chile"
+        becomes reflex instead of trivia.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-coral)"><span class="num">04</span>Daily Puzzle or Unlimited Practice?</h2>
+      <p>
+        The official Tradle serves one worldwide puzzle per day. Our
+        <a href="/">Tradle Unlimited</a> adds an endless practice mode — same six
+        guesses, same clues, same real trade data — plus a Daily tab that follows
+        the official schedule.
+      </p>
+      <p>
+        New players improve fastest by running five to ten unlimited rounds
+        before touching the daily. Your streak will thank you.
+      </p>
+
+      <h3>Scoring, streaks, and the emoji grid</h3>
+      <p>
+        There's no point score in Tradle — your result is simply how many
+        guesses you needed, from 1/6 to 6/6, or X/6 for a miss. Streaks count
+        consecutive wins, and your guess distribution shows where you typically
+        close rounds out.
+      </p>
+      <p>
+        After each round you can copy a spoiler-free emoji grid: one row of five
+        squares per guess, where 🟩 marks each 20% of proximity and 🟨 a partial
+        10%. It tells the story of your round without revealing the answer —
+        which is exactly why these grids took over social feeds.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-moss)"><span class="num">05</span>Common Beginner Mistakes</h2>
+      <ul>
+        <li>
+          <strong>Guessing tiny neighbors first.</strong> Open with large,
+          central countries; save microstates for the endgame. Luxembourg as an
+          opener wastes the guess even when you're right about the region.
+        </li>
+        <li>
+          <strong>Ignoring the percentage.</strong> The arrow alone can mislead
+          across oceans — an ⬅️ from Portugal could mean the Azores or the
+          Caribbean. Always scale your jump by the distance.
+        </li>
+        <li>
+          <strong>Reading color, not size.</strong> Categories share colors
+          across countries, so a yellow-heavy chart isn't a country — the
+          <em>share</em> of each block is the real clue.
+        </li>
+        <li>
+          <strong>Burning guesses on hunches.</strong> With six tries, one
+          calibration guess is cheap insurance — going all-in on guess one is
+          not. Even experts anchor first.
+        </li>
+      </ul>
+      <p>
+        For deeper strategy — signature exports by region, opener patterns, and
+        economy-size reads — see the
+        <a href="/#tips">strategy section on the game page</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-plum)"><span class="num">06</span>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details>
+          <summary><h3>How many tries do you get in Tradle?</h3></summary>
+          <div><p>Six guesses per puzzle. Every guess must be a real country or territory, and each returns distance, direction, and proximity clues.</p></div>
+        </details>
+        <details>
+          <summary><h3>What does the percentage mean in Tradle?</h3></summary>
+          <div><p>It's proximity — how close your guess is, where 100% is a hit. Each 1% equals roughly 200 km, so 95% means about 1,000 km away.</p></div>
+        </details>
+        <details>
+          <summary><h3>Does the arrow point from my guess or to it?</h3></summary>
+          <div><p>From your guess toward the mystery country. An ↗ arrow on Brazil means the answer lies to Brazil's northeast.</p></div>
+        </details>
+        <details>
+          <summary><h3>Can I play more than one round per day?</h3></summary>
+          <div><p>The official game is one puzzle per day. <a href="/">Tradle Unlimited</a> gives you endless rounds with identical rules and data.</p></div>
+        </details>
+        <details>
+          <summary><h3>What happens if I don't guess the country?</h3></summary>
+          <div><p>After the sixth miss the answer is revealed, so you always learn something. Wondering where the game comes from? Read <a href="/what-is-tradle/">what is Tradle</a>.</p></div>
+        </details>
+        <details>
+          <summary><h3>Is Tradle hard?</h3></summary>
+          <div><p>Harder than Wordle or Worldle for most players, because a treemap doesn't visually resemble a country. It gets dramatically easier once you know a dozen signature exports — most regulars win the majority of their rounds within a couple of weeks.</p></div>
+        </details>
+        <details>
+          <summary><h3>What counts as a good Tradle score?</h3></summary>
+          <div><p>Solving in 3/6 or 4/6 is solid — it means one anchor guess plus clean triangulation. Consistent 2/6 results mean you're reading treemaps like an economist, and 1/6 is a mix of expertise and luck worth bragging about.</p></div>
+        </details>
+      </div>
+
+      <div class="play-band">
+        <p>Rules read. Time to put them to work.</p>
+        <a href="/">▶ Play Tradle Unlimited</a>
+      </div>
+    </div>
+  </section>
+</GuideLayout>

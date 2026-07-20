@@ -1,0 +1,289 @@
+---
+/**
+ * /what-is-tradle/ — 按 docs/support-pages-blueprint.md §三
+ * 主词 what is tradle；流量主力 tradle oec / oec tradle
+ * 事实已核对：2022-03 上线、Alexander Simoes（Datawheel CTO、OEC 联合创建者）、
+ * fork 自 Worldle、MIT 开源、数据 BACI。
+ */
+import GuideLayout from "../layouts/GuideLayout.astro";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "What Is Tradle? The OEC Trade Guessing Game, Explained",
+  description:
+    "Tradle is the OEC's daily game where you guess a country from its export treemap. Its history, creator, data source, and where to play unlimited.",
+  datePublished: "2026-07-20",
+  dateModified: "2026-07-20",
+  author: { "@type": "Organization", name: "Tradle Unlimited" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: "What is Tradle in one sentence?", acceptedAnswer: { "@type": "Answer", text: "Tradle is a free daily geography game by the OEC where you guess a country from a treemap of its exports in six tries." } },
+    { "@type": "Question", name: "What does OEC stand for in Tradle?", acceptedAnswer: { "@type": "Answer", text: "OEC is the Observatory of Economic Complexity, the trade-data visualization platform that created Tradle in March 2022." } },
+    { "@type": "Question", name: "Who invented Tradle?", acceptedAnswer: { "@type": "Answer", text: "Alexander Simoes, co-founder of the OEC and CTO of Datawheel, built Tradle in 2022 as an open-source fork of Worldle." } },
+    { "@type": "Question", name: "Is Tradle based on real data?", acceptedAnswer: { "@type": "Answer", text: "Yes. Every treemap is generated from BACI, a harmonized customs dataset covering trade between more than 200 economies." } },
+    { "@type": "Question", name: "Is there an unlimited version of Tradle?", acceptedAnswer: { "@type": "Answer", text: "Yes — Tradle Unlimited lets you play endless practice rounds plus the official daily puzzle, free and without an account." } },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "What Is Tradle", item: "https://tradleunlimited.com/what-is-tradle/" },
+  ],
+};
+---
+
+<GuideLayout
+  title="What Is Tradle? The OEC Trade Guessing Game, Explained"
+  description="Tradle is the OEC's daily game where you guess a country from its export treemap. Its history, creator, data source, and where to play unlimited."
+  path="/what-is-tradle/"
+  kicker="EXPLAINER"
+  headline="What Is Tradle? The OEC's Trade Guessing Game, Explained"
+  updated="July 20, 2026"
+  readingTime="5 min read"
+  schemas={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <section>
+    <div class="wrap">
+      <p class="definition">
+        <strong>Tradle</strong> is a free daily geography game created by the OEC
+        (Observatory of Economic Complexity) in which players guess a country
+        from a treemap of its exports, in six tries or fewer.
+      </p>
+      <p>
+        Think Wordle, but instead of five letters you get a colorful mosaic of
+        copper, cars, coffee, or microchips — and the answer is a country. It
+        launched in March 2022 and quickly became one of the most popular
+        geography games on the web.
+      </p>
+      <p>
+        What sets it apart from the hundreds of other Wordle spinoffs is the
+        substance underneath: every puzzle is a real chart of real customs data,
+        drawn from the same platform researchers and journalists use to study
+        world trade. You can genuinely get better at economics by playing it.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-gold)"><span class="num">01</span>Who Made Tradle?</h2>
+      <p>
+        Tradle was built by <strong>Alexander Simoes</strong>, co-creator of the
+        OEC and CTO of Datawheel, the data-visualization studio that runs the
+        platform. He adapted the open-source
+        <a href="https://worldle.teuteuf.fr/" rel="noopener noreferrer">Worldle</a>
+        formula — itself inspired by Wordle — swapping country silhouettes for
+        export treemaps.
+      </p>
+      <p>
+        The timing was no accident. In early 2022 the internet was in full
+        Wordle fever, and dozens of "-dle" spinoffs appeared — but most were
+        word games. Tradle stood out because its puzzle was built on a serious
+        dataset the OEC had been refining for a decade.
+      </p>
+      <p>
+        The game is <a href="https://github.com/alexandersimoes/tradle" rel="noopener noreferrer">open source under the MIT license</a>,
+        which is why several community versions exist, including this one. The
+        official edition lives at
+        <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer">games.oec.world</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-teal)"><span class="num">02</span>The Tradle Timeline</h2>
+      <figure>
+        <svg viewBox="0 0 460 150" width="460" height="150" role="img" aria-label="Timeline of Tradle: OEC founded 2011, Tradle launched March 2022, classroom and media adoption 2023, still a daily ritual worldwide in 2026">
+          <line x1="20" y1="70" x2="440" y2="70" stroke="#1E2A38" stroke-width="2"/>
+          <circle cx="50" cy="70" r="9" fill="#4A7FB5" stroke="#1E2A38" stroke-width="2"/>
+          <text x="50" y="44" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1E2A38">2011</text>
+          <text x="50" y="96" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">OEC platform</text>
+          <text x="50" y="109" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">launches</text>
+          <circle cx="180" cy="70" r="9" fill="#E3B341" stroke="#1E2A38" stroke-width="2"/>
+          <text x="180" y="44" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1E2A38">2022</text>
+          <text x="180" y="96" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">Tradle launches</text>
+          <text x="180" y="109" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">in March</text>
+          <circle cx="310" cy="70" r="9" fill="#E2694E" stroke="#1E2A38" stroke-width="2"/>
+          <text x="310" y="44" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1E2A38">2023</text>
+          <text x="310" y="96" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">media coverage &amp;</text>
+          <text x="310" y="109" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">classroom adoption</text>
+          <circle cx="420" cy="70" r="9" fill="#3E8E7E" stroke="#1E2A38" stroke-width="2"/>
+          <text x="420" y="44" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1E2A38">today</text>
+          <text x="420" y="96" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">a daily ritual</text>
+          <text x="420" y="109" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1E2A38">worldwide</text>
+        </svg>
+        <figcaption>From trade-data platform to daily puzzle phenomenon.</figcaption>
+      </figure>
+      <p>
+        The OEC itself predates the game by over a decade — it began at the MIT
+        Media Lab as a way to make world trade data explorable. Tradle turned
+        that same data into a two-minute morning habit.
+      </p>
+      <p>
+        By 2023 the game had crossed from puzzle community to mainstream: public
+        radio's Marketplace profiled how Tradle "brings the Wordle formula to
+        global exports", and economics instructors began publishing teaching
+        notes built around it. Within the OEC's own games lineup, Tradle remains
+        the flagship by a wide margin.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-blue)"><span class="num">03</span>How the Game Works</h2>
+      <p>
+        Each round shows an export treemap: every block is a product, sized by
+        its share of the country's exports. You have six guesses, and each one
+        returns the distance, a direction arrow, and a proximity percentage.
+      </p>
+      <p>
+        Winning is about recognizing economic fingerprints — copper for Chile,
+        cocoa for Côte d'Ivoire, semiconductors for Chinese Taipei — and
+        triangulating with the clues when the chart alone isn't enough.
+      </p>
+      <p>
+        Full rules, clue math, and a worked example round are in our
+        <a href="/how-to-play/">how to play Tradle guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-coral)"><span class="num">04</span>Tradle and the OEC: What's the Connection?</h2>
+      <p>
+        Searching for <strong>"Tradle OEC"</strong>? Here's the relationship in
+        plain terms: the OEC is the data platform, and Tradle is its game. Every
+        treemap in Tradle is an OEC visualization of real customs data.
+      </p>
+      <p>
+        The numbers come from <strong>BACI</strong>, a dataset maintained by the
+        French research center CEPII that harmonizes customs records for about
+        5,000 products traded between 200+ economies. When you play Tradle, you
+        are literally reading the same charts economists use.
+      </p>
+      <p>
+        Products are grouped using the Harmonized System (HS), the international
+        customs classification — that's why block labels read like
+        "Mineral fuels, oils &amp; waxes" rather than plain "oil". Each color
+        family in the treemap corresponds to one of 21 HS sections, from animal
+        products to precious metals.
+      </p>
+      <p>
+        That data link is also what makes the game educational rather than
+        trivia: the answer is always encoded in the economics. Learn more about
+        <a href="/#data">the trade data behind this site</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-teal)"><span class="num">05</span>Tradle vs Worldle vs Wordle</h2>
+      <p>
+        The family resemblance is real — each game borrows the six-guess,
+        share-your-grid formula — but the puzzle changes completely with each
+        generation.
+      </p>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th></th><th>Wordle</th><th>Worldle</th><th>Tradle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>You guess a…</td><td>5-letter word</td><td>country</td><td>country</td></tr>
+            <tr><td>The clue is…</td><td>letter colors</td><td>its silhouette</td><td>its export treemap</td></tr>
+            <tr><td>Skill tested</td><td>vocabulary</td><td>map shapes</td><td>economics + geography</td></tr>
+            <tr><td>Launched</td><td>2021</td><td>Jan 2022</td><td>Mar 2022</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Tradle is widely considered the hardest of the three, because a treemap
+        doesn't <em>look</em> like anything on a map. That difficulty is exactly
+        what makes an <a href="/">unlimited practice mode</a> worth having.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-moss)"><span class="num">06</span>Why Teachers Use Tradle in Class</h2>
+      <p>
+        Tradle has a devoted following among economics and geography teachers,
+        and it has been used as a classroom warm-up to build "geographic
+        literacy" in international trade courses.
+      </p>
+      <p>
+        The appeal is simple: students argue about whether a treemap is Ghana or
+        Côte d'Ivoire, and in doing so they learn export structures no lecture
+        could make stick. An unlimited mode makes it practical for a 40-minute
+        lesson — one shared daily puzzle doesn't survive contact with 30 students.
+      </p>
+      <p>
+        It also rewards exactly the reasoning economics courses try to teach:
+        forming a hypothesis from data, testing it, and updating on feedback.
+        Six guesses is a Bayesian updating exercise wearing a game's clothes.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-plum)"><span class="num">07</span>Play Tradle Without Limits</h2>
+      <p>
+        The official game gives you one country per day. If that's not enough —
+        for practice, for teaching, or because you're hooked —
+        <strong>Tradle Unlimited</strong> offers endless rounds with the same
+        rules and the same real data, plus the official daily puzzle in a
+        separate tab.
+      </p>
+      <div class="play-band">
+        <p>Free, no signup, 226 countries in the pool.</p>
+        <a href="/">▶ Play Tradle Unlimited</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="--block: var(--tm-gold)"><span class="num">08</span>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details>
+          <summary><h3>What is Tradle in one sentence?</h3></summary>
+          <div><p>Tradle is a free daily geography game by the OEC where you guess a country from a treemap of its exports in six tries.</p></div>
+        </details>
+        <details>
+          <summary><h3>What does OEC stand for?</h3></summary>
+          <div><p>The Observatory of Economic Complexity — a trade-data visualization platform launched in 2011, and the creator of Tradle.</p></div>
+        </details>
+        <details>
+          <summary><h3>Who invented Tradle?</h3></summary>
+          <div><p>Alexander Simoes, co-creator of the OEC and CTO of Datawheel, built it in March 2022 as an open-source fork of Worldle.</p></div>
+        </details>
+        <details>
+          <summary><h3>Is Tradle based on real data?</h3></summary>
+          <div><p>Yes — on BACI, a harmonized customs dataset covering roughly 5,000 products traded between 200+ economies. The <a href="/how-to-play/">clues you get each guess</a> are computed from real geography too.</p></div>
+        </details>
+        <details>
+          <summary><h3>Is there an unlimited version of Tradle?</h3></summary>
+          <div><p>Yes — <a href="/">Tradle Unlimited</a> offers endless practice rounds plus the official daily puzzle, free and without an account.</p></div>
+        </details>
+        <details>
+          <summary><h3>Is Tradle free to play?</h3></summary>
+          <div><p>Yes. The official daily game and Tradle Unlimited are both free in any modern browser, on desktop or mobile, with no download or registration required.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</GuideLayout>

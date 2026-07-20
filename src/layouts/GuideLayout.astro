@@ -1,0 +1,130 @@
+---
+/**
+ * 指南页布局：图集内页感 —— 面包屑 + kicker + Fraunces 大标题 + meta 行 + 分隔条
+ */
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  kicker: string; // 如 "HOW-TO GUIDE"
+  headline: string;
+  updated: string; // 如 "July 20, 2026"
+  readingTime: string; // 如 "6 min read"
+  schemas?: object[];
+}
+
+const { title, description, path, kicker, headline, updated, readingTime, schemas } =
+  Astro.props;
+---
+
+<BaseLayout title={title} description={description} path={path} schemas={schemas}>
+  <main>
+    <div class="guide-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">▸</span>
+          <span>Guides</span>
+        </nav>
+        <p class="kicker">{kicker}</p>
+        <h1>{headline}</h1>
+        <p class="meta">
+          Updated {updated} · {readingTime} · by the Tradle Unlimited team
+        </p>
+      </div>
+      <div class="divider" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <article class="seo guide-body">
+      <slot />
+    </article>
+  </main>
+
+  <style>
+    .guide-hero {
+      background: var(--bg-alt);
+      padding-top: 2rem;
+    }
+
+    .guide-hero .wrap {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 1rem 1.75rem;
+    }
+
+    .crumbs {
+      font-size: 0.82rem;
+      color: var(--fg-soft);
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .crumbs a {
+      color: var(--fg-soft);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--tm-coral);
+      margin: 0 0 0.5rem;
+    }
+
+    .guide-hero h1 {
+      font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+      font-weight: 900;
+      margin: 0 0 0.6rem;
+      line-height: 1.15;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--fg-soft);
+      margin: 0;
+    }
+
+    .guide-hero .divider {
+      padding-bottom: 0;
+    }
+  </style>
+</BaseLayout>
+
+<style is:global>
+  /* CTA 带：指南页的"去玩"入口 */
+  .play-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: var(--ink);
+    color: #f7f3ea;
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  :root[data-theme="dark"] .play-band {
+    border: 1.5px solid var(--line);
+  }
+
+  .play-band p {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .play-band a {
+    background: var(--tm-gold);
+    color: #1e2a38;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius);
+    white-space: nowrap;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  }
+</style>

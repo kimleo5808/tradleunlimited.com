@@ -1,0 +1,156 @@
+---
+/**
+ * 全站基础布局：head / 顶栏 / 页脚（含合规链接）
+ */
+import "@fontsource/fraunces/600.css";
+import "@fontsource/fraunces/900.css";
+import "@fontsource/instrument-sans/400.css";
+import "@fontsource/instrument-sans/600.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/tokens.css";
+import "../styles/content.css";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // 以 / 开头、以 / 结尾的路径
+  schemas?: object[];
+  noindex?: boolean;
+}
+
+const { title, description, path, schemas = [], noindex = false } = Astro.props;
+const canonical = `https://tradleunlimited.com${path}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {schemas.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="site-logo" aria-label="Tradle Unlimited home">
+        <span class="logo-blocks" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        TRADLE UNLIMITED
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/how-to-play/">How to Play</a>
+        <a href="/what-is-tradle/">What Is Tradle</a>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <p>
+        Tradle Unlimited is an unofficial fan-made version inspired by the
+        original
+        <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer"
+          >Tradle by OEC</a
+        >. Trade data: BACI (CEPII) / OEC public data.
+      </p>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </footer>
+
+    <style>
+      .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem clamp(1rem, 4vw, 2rem);
+        border-bottom: 1.5px solid var(--line);
+      }
+
+      .site-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 1.05rem;
+        letter-spacing: 0.04em;
+        color: var(--fg);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .logo-blocks {
+        display: inline-flex;
+        gap: 2px;
+      }
+
+      .logo-blocks i {
+        display: block;
+        height: 15px;
+        border-radius: 2px;
+      }
+
+      .logo-blocks i:nth-child(1) { width: 13px; background: var(--tm-gold); }
+      .logo-blocks i:nth-child(2) { width: 7px; background: var(--tm-teal); }
+      .logo-blocks i:nth-child(3) { width: 10px; background: var(--tm-coral); }
+      .logo-blocks i:nth-child(4) { width: 6px; background: var(--tm-blue); }
+
+      .site-nav {
+        display: flex;
+        gap: 1.1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .site-nav a {
+        color: var(--fg-soft);
+        text-decoration: none;
+      }
+
+      .site-nav a:hover {
+        color: var(--fg);
+      }
+
+      .site-footer {
+        border-top: 1.5px solid var(--line);
+        padding: 1.5rem 1rem 2rem;
+        text-align: center;
+        color: var(--fg-soft);
+        font-size: 0.85rem;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-top: 0.6rem;
+      }
+
+      .footer-links a {
+        color: var(--fg-soft);
+      }
+
+      @media (max-width: 480px) {
+        .site-nav {
+          font-size: 0.82rem;
+          gap: 0.75rem;
+        }
+      }
+    </style>
+  </body>
+</html>
