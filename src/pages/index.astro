@@ -5,6 +5,8 @@ import "@fontsource/instrument-sans/400.css";
 import "@fontsource/instrument-sans/600.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/tokens.css";
+import "../styles/game.css";
+import Game from "../components/game/Game";
 ---
 
 <!doctype html>
@@ -20,10 +22,99 @@ import "../styles/tokens.css";
     <link rel="canonical" href="https://tradleunlimited.com/" />
   </head>
   <body>
-    <main style="max-width: var(--max-game); margin: 0 auto; padding: 2rem 1rem;">
-      <h1>Tradle Unlimited</h1>
-      <p>Scaffold OK — game island coming in Phase 2.</p>
-      <img src="/treemaps/sachl.svg" alt="Sample export treemap" width="780" height="630" />
+    <header class="site-header">
+      <a href="/" class="site-logo" aria-label="Tradle Unlimited home">
+        <span class="logo-blocks" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        TRADLE UNLIMITED
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Tradle Unlimited — Guess Countries by Their Exports, No Daily Limit</h1>
+        <p class="hero-sub">
+          Play unlimited rounds of the export-treemap guessing game — free, no
+          signup, based on real OEC trade data.
+        </p>
+        <Game client:load />
+      </section>
+      <!-- SEO 内容区（H2-1 ~ H2-8）Phase 3 填充 -->
     </main>
+
+    <footer class="site-footer">
+      <p>
+        Tradle Unlimited is an unofficial fan-made version inspired by the
+        original
+        <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer"
+          >Tradle by OEC</a
+        >. Trade data: BACI / OEC public data.
+      </p>
+    </footer>
+
+    <style>
+      .site-header {
+        display: flex;
+        justify-content: center;
+        padding: 0.9rem 1rem;
+        border-bottom: 1.5px solid var(--line);
+      }
+
+      .site-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 1.15rem;
+        letter-spacing: 0.04em;
+        color: var(--fg);
+        text-decoration: none;
+      }
+
+      .logo-blocks {
+        display: inline-flex;
+        gap: 2px;
+      }
+
+      .logo-blocks i {
+        display: block;
+        height: 16px;
+        border-radius: 2px;
+      }
+
+      .logo-blocks i:nth-child(1) { width: 14px; background: var(--tm-gold); }
+      .logo-blocks i:nth-child(2) { width: 8px; background: var(--tm-teal); }
+      .logo-blocks i:nth-child(3) { width: 11px; background: var(--tm-coral); }
+      .logo-blocks i:nth-child(4) { width: 6px; background: var(--tm-blue); }
+
+      .hero {
+        padding: 1.25rem 1rem 2rem;
+      }
+
+      .hero h1 {
+        max-width: var(--max-content);
+        margin: 0 auto 0.4rem;
+        text-align: center;
+        font-size: clamp(1.25rem, 3.2vw, 1.8rem);
+        font-weight: 900;
+      }
+
+      .hero-sub {
+        max-width: var(--max-content);
+        margin: 0 auto 1.25rem;
+        text-align: center;
+        color: var(--fg-soft);
+      }
+
+      .site-footer {
+        border-top: 1.5px solid var(--line);
+        padding: 1.25rem 1rem 2rem;
+        text-align: center;
+        color: var(--fg-soft);
+        font-size: 0.85rem;
+      }
+    </style>
   </body>
 </html>

@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Tradle Unlimited — 游戏卡片样式
+   骨架 1:1 对齐官方（居中窄列 / 7列猜测网格 / 250ms 揭晓），皮肤用设计 Token
+   ========================================================================== */
+
+.tu-game {
+  position: relative;
+  max-width: var(--max-game);
+  margin: 0 auto;
+  padding: 1rem;
+  background: var(--bg);
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* --- 顶栏：模式 Tab + 统计 --- */
+.tu-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tu-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  padding: 2px;
+}
+
+.tu-tab {
+  border: 0;
+  background: transparent;
+  color: var(--fg-soft);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tu-tab-active {
+  background: var(--accent);
+  color: #1e2a38;
+}
+
+.tu-icon-btn {
+  border: 1.5px solid var(--fg);
+  background: transparent;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+.tu-prompt {
+  margin: 0.25rem 0 0.75rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* --- Treemap：固定宽高比占位，CLS≈0 --- */
+.tu-treemap {
+  aspect-ratio: 780 / 630;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.tu-treemap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tu-treemap-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--fg-soft);
+  padding: 1rem;
+  text-align: center;
+}
+
+/* --- 猜测行：7 列网格（3/2/1/1） --- */
+.tu-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.75rem 0;
+}
+
+.tu-row {
+  display: grid;
+  grid-template-columns: 3fr 2fr 1fr 1fr;
+  gap: 0.3rem;
+  height: 2.1rem;
+}
+
+.tu-row-empty {
+  display: block;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  border: 1px dashed var(--line);
+}
+
+.tu-row-running {
+  grid-template-columns: 6fr 1fr;
+}
+
+.tu-squares {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  font-size: 1.25rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.tu-square-reveal {
+  opacity: 0;
+  animation: tu-reveal 0.18s ease forwards;
+}
+
+.tu-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow: hidden;
+  animation: tu-reveal 0.18s ease;
+  border: 0;
+  color: var(--fg);
+  padding: 0 0.4rem;
+}
+
+.tu-cell-name {
+  justify-content: flex-start;
+  font-family: var(--font-body);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+  line-height: 2.1rem;
+}
+
+.tu-cell-distance {
+  cursor: pointer;
+}
+
+.tu-cell-won {
+  background: var(--accent);
+  color: #1e2a38;
+}
+
+.tu-pop {
+  animation: tu-reveal 0.18s ease, tu-pop 0.35s var(--ease-pop) 0.1s;
+}
+
+@keyframes tu-reveal {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tu-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* --- 输入区 --- */
+.tu-input-wrap {
+  position: relative;
+}
+
+.tu-input-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.tu-input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+
+.tu-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.tu-btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  color: var(--fg);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.tu-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tu-btn-guess {
+  background: var(--accent);
+  color: #1e2a38;
+  box-shadow: var(--shadow-hard);
+}
+
+.tu-btn-guess:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.tu-btn-share {
+  background: var(--success);
+  color: #fff;
+  border-color: var(--fg);
+}
+
+.tu-btn-next {
+  background: var(--accent);
+  color: #1e2a38;
+}
+
+.tu-btn-ghost {
+  background: transparent;
+}
+
+.tu-btn-skip {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.7rem;
+}
+
+/* --- 自动补全 --- */
+.tu-suggest {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.tu-suggest-item {
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tu-suggest-active {
+  background: var(--accent);
+  color: #1e2a38;
+}
+
+/* --- 终局区 --- */
+.tu-result {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--fg);
+  text-align: center;
+}
+
+.tu-result-won {
+  background: color-mix(in srgb, var(--success) 14%, var(--bg));
+}
+
+.tu-result-lost {
+  background: color-mix(in srgb, var(--danger) 12%, var(--bg));
+}
+
+.tu-result-title {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.tu-result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* --- Toast --- */
+.tu-toast {
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  animation: tu-reveal 0.18s ease;
+  white-space: nowrap;
+}
+
+/* --- 统计弹窗 --- */
+.tu-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 25, 33, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.tu-modal {
+  background: var(--bg);
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+  max-width: 380px;
+  width: 100%;
+}
+
+.tu-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tu-modal-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.tu-modal-close {
+  border: 0;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--fg);
+}
+
+.tu-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.tu-stats-grid strong {
+  display: block;
+  font-size: 1.4rem;
+  font-family: var(--font-mono);
+}
+
+.tu-stats-grid span {
+  font-size: 0.75rem;
+  color: var(--fg-soft);
+}
+
+.tu-modal h3 {
+  font-size: 0.95rem;
+  margin: 0.5rem 0;
+}
+
+.tu-dist-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.tu-dist-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  width: 1rem;
+}
+
+.tu-dist-bar {
+  background: var(--accent);
+  color: #1e2a38;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  min-width: 1.2rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  text-align: right;
+}
+
+/* --- 移动端 --- */
+@media (max-width: 480px) {
+  .tu-game {
+    padding: 0.75rem;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tu-cell {
+    font-size: 0.75rem;
+  }
+
+  .tu-btn-guess {
+    padding: 0.55rem 0.75rem;
+  }
+}

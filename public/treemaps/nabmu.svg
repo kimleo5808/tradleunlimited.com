@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 630" role="img" aria-label="Export treemap">
+<rect width="780" height="630" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="521.9" height="332.5" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
+<text x="260.9" y="159.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Mineral Fuels, Oils, Waxes, and its Distill…</text>
+<text x="260.9" y="183.4" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">35%</text>
+<rect x="0.0" y="333.5" width="521.9" height="296.5" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<text x="260.9" y="474.7" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Ships, boats, &amp; floating structures</text>
+<text x="260.9" y="498.9" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">32%</text>
+<rect x="522.9" y="0.0" width="257.1" height="414.1" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<text x="651.4" y="200.0" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Aircraft and Spacecra…</text>
+<text x="651.4" y="224.3" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">22%</text>
+<rect x="522.9" y="415.1" width="136.3" height="101.6" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
+<text x="591.0" y="460.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="15.1" fill="#ffffff">Machinery, mec…</text>
+<text x="591.0" y="478.9" text-anchor="middle" font-family="sans-serif" font-size="12.4" fill="#ffffff" fill-opacity="0.9">2.9%</text>
+<rect x="522.9" y="517.6" width="136.3" height="57.5" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<text x="591.0" y="551.7" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="15.1" fill="#ffffff">Beverages, spi…</text>
+<rect x="522.9" y="576.1" width="136.3" height="53.9" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<text x="591.0" y="608.4" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="15.1" fill="#ffffff">Railway and tr…</text>
+<rect x="660.2" y="415.1" width="60.3" height="90.8" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="721.5" y="415.1" width="58.5" height="90.8" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="660.2" y="506.9" width="54.2" height="51.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="715.4" y="506.9" width="33.3" height="51.7" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="749.7" y="506.9" width="30.3" height="51.7" fill="#C6A07A" stroke="#ffffff" stroke-width="1"/>
+<rect x="660.2" y="559.6" width="36.0" height="28.4" fill="#5BC6C6" stroke="#ffffff" stroke-width="1"/>
+<rect x="660.2" y="589.0" width="36.0" height="21.8" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="660.2" y="611.8" width="36.0" height="18.2" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="697.2" y="559.6" width="26.1" height="21.0" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="697.2" y="581.5" width="26.1" height="19.0" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="697.2" y="601.5" width="26.1" height="14.6" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="697.2" y="617.1" width="26.1" height="12.9" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="724.3" y="559.6" width="14.4" height="19.2" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
+<rect x="739.8" y="559.6" width="14.1" height="19.2" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="754.9" y="559.6" width="12.8" height="19.2" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="768.7" y="559.6" width="11.3" height="19.2" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="724.3" y="579.7" width="16.2" height="12.8" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
+<rect x="724.3" y="593.6" width="16.2" height="11.9" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="724.3" y="606.5" width="16.2" height="11.9" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="724.3" y="619.4" width="16.2" height="10.6" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.6" y="579.7" width="9.5" height="15.8" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="752.1" y="579.7" width="8.9" height="15.8" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="762.0" y="579.7" width="8.5" height="15.8" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
+<rect x="771.6" y="579.7" width="8.4" height="15.8" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.6" y="596.5" width="14.1" height="9.2" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.6" y="606.7" width="14.1" height="9.1" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.6" y="616.8" width="14.1" height="6.7" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.6" y="624.5" width="14.1" height="5.5" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
+<rect x="756.6" y="596.5" width="6.8" height="11.2" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="764.4" y="596.5" width="4.6" height="11.2" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="770.0" y="596.5" width="4.5" height="11.2" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
+<rect x="775.6" y="596.5" width="4.4" height="11.2" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
+<rect x="756.6" y="608.7" width="7.8" height="5.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="756.6" y="614.8" width="7.8" height="4.8" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="756.6" y="620.6" width="7.8" height="4.4" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="756.6" y="626.1" width="7.8" height="3.9" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
+<rect x="765.5" y="608.7" width="4.6" height="6.1" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
+<rect x="771.0" y="608.7" width="4.1" height="6.1" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
+<rect x="776.2" y="608.7" width="3.8" height="6.1" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
+<rect x="765.5" y="615.9" width="5.4" height="3.9" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="765.5" y="620.8" width="5.4" height="3.1" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="765.5" y="624.9" width="5.4" height="2.3" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="765.5" y="628.2" width="5.4" height="1.8" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="771.9" y="615.9" width="2.3" height="4.3" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="775.2" y="615.9" width="2.1" height="4.3" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="778.4" y="615.9" width="1.6" height="4.3" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="771.9" y="621.2" width="1.6" height="3.6" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="774.5" y="621.2" width="1.2" height="3.6" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="776.7" y="621.2" width="1.2" height="3.6" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="778.9" y="621.2" width="1.1" height="3.6" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
+</svg>
