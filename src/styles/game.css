@@ -445,19 +445,12 @@
   text-align: right;
 }
 
-/* --- 桌面端：treemap 高度按视口预算自适应，任何屏高都保证整卡进首屏 --- */
+/* --- 桌面端：整卡随视口高度等比缩放，treemap 永远铺满卡片全宽 --- */
 @media (min-width: 768px) {
-  .tu-treemap {
-    /* 高度按视口预算收缩；宽度随高度等比（0.7），居中无白边 */
+  .tu-game {
+    /* treemap 高度预算 → 反推卡片宽度（0.7 比例 + 卡片内边距与描边） */
     --tm-h: clamp(280px, calc(100vh - 530px), 476px);
-    aspect-ratio: auto;
-    height: var(--tm-h);
-    width: min(100%, calc(var(--tm-h) * 1.4286));
-    margin-inline: auto;
-  }
-
-  .tu-treemap img {
-    object-fit: contain;
+    max-width: min(var(--max-game), calc(var(--tm-h) * 1.4286 + 2rem + 4px));
   }
 }
 
