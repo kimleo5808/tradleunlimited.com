@@ -457,9 +457,13 @@ const breadcrumbSchema = {
 
     .btn-ghost { color: var(--fg); }
 
-    /* --- 近两月卡片 --- */
+    /* --- 近两月卡片：桌面端固定 4 列（容器加宽到 1020px） --- */
     .arch-month {
       padding: 1.5rem 0;
+    }
+
+    .arch-month .wrap {
+      max-width: 1020px;
     }
 
     .arch-month:nth-of-type(even) {
@@ -473,8 +477,21 @@ const breadcrumbSchema = {
 
     .ans-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      /* minmax(0,1fr)：防止 780px 图片内在尺寸撑破 1fr 轨道 */
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      .ans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .ans-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     .ans-card-past {
