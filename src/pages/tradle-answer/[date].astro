@@ -1,0 +1,550 @@
+---
+/**
+ * /tradle-answer/[date]/ — 每日答案详情页（docs/answer-detail-blueprint.md）
+ * 程序化生成：仅 date ≤ 今天(UTC)；每页内容以独有贸易数据驱动。
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const dataFile = (p: string) => resolve(`src/data/${p}`);
+
+interface CountryRow {
+  code: string;
+  name: string;
+  iso3: string | null;
+  oecKey: string | null;
+}
+
+interface Product {
+  section: string;
+  hs2: string;
+  value: number;
+}
+
+export async function getStaticPaths() {
+  const dataFileLocal = (p: string) => resolve(`src/data/${p}`);
+  const schedule: Record<string, string> = JSON.parse(
+    readFileSync(dataFileLocal("daily-schedule.json"), "utf8")
+  );
+  const countries: CountryRow[] = JSON.parse(
+    readFileSync(dataFileLocal("countries.json"), "utf8")
+  );
+  const byCode = new Map(countries.map((c) => [c.code.toLowerCase(), c]));
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  // 升序全排期（含未来）用于编号；页面只生成 ≤ 今天
+  const allDates = Object.keys(schedule).sort();
+  const pastDates = allDates.filter((d) => d <= todayStr);
+
+  // 同国出现历史（仅历史部分）
+  const appearancesByCode = new Map<string, string[]>();
+  for (const d of pastDates) {
+    const code = schedule[d]!;
+    if (!appearancesByCode.has(code)) appearancesByCode.set(code, []);
+    appearancesByCode.get(code)!.push(d);
+  }
+
+  // 贸易数据缓存
+  const tradeCache = new Map<string, { total: number; products: Product[] } | null>();
+  const tradeOf = (oecKey: string) => {
+    if (!tradeCache.has(oecKey)) {
+      try {
+        tradeCache.set(
+          oecKey,
+          JSON.parse(readFileSync(dataFileLocal(`trade/${oecKey}.json`), "utf8"))
+        );
+      } catch {
+        tradeCache.set(oecKey, null);
+      }
+    }
+    return tradeCache.get(oecKey)!;
+  };
+
+  return pastDates
+    .map((date, i) => {
+      const country = byCode.get(schedule[date]!);
+      if (!country?.oecKey) return null;
+      const trade = tradeOf(country.oecKey);
+      if (!trade) return null;
+      const top5 = trade.products.slice(0, 5).map((p) => ({
+        hs2: p.hs2,
+        section: p.section,
+        share: (p.value / trade.total) * 100,
+        value: p.value,
+      }));
+      return {
+        params: { date },
+        props: {
+          date,
+          number: allDates.indexOf(date) + 1,
+          country,
+          total: trade.total,
+          top5,
+          appearances: appearancesByCode.get(schedule[date]!) ?? [],
+          prevDate: i > 0 ? pastDates[i - 1] : null,
+          nextDate: i < pastDates.length - 1 ? pastDates[i + 1] : null,
+        },
+      };
+    })
+    .filter((x) => x != null);
+}
+
+interface Props {
+  date: string;
+  number: number;
+  country: CountryRow;
+  total: number;
+  top5: { hs2: string; section: string; share: number; value: number }[];
+  appearances: string[];
+  prevDate: string | null;
+  nextDate: string | null;
+}
+
+const { date, number, country, total, top5, appearances, prevDate, nextDate } =
+  Astro.props;
+
+const CONTINENTS: Record<string, string> = {
+  af: "Africa",
+  as: "Asia",
+  eu: "Europe",
+  na: "North America",
+  oc: "Oceania",
+  sa: "South America",
+  xx: "the Southern Territories",
+};
+const continent = CONTINENTS[country.oecKey!.slice(0, 2)] ?? "the world";
+
+const labelOf = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+const dateLabel = labelOf(date);
+const shortLabel = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+const fmtB = (v: number) =>
+  v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
+const totalB = fmtB(total);
+const topShare = top5[0]?.share ?? 0;
+
+// 指纹解读分支模板（数据驱动，避免千页一面）
+const fingerprint =
+  topShare >= 50
+    ? `This is a textbook single-engine economy: ${top5[0]!.hs2} alone accounts for ${topShare.toFixed(0)}% of everything ${country.name} sells abroad. When one block swallows half the treemap, the candidate list collapses fast.`
+    : topShare >= 25
+      ? `${country.name}'s chart is led by ${top5[0]!.hs2} at ${topShare.toFixed(0)}%, but the supporting blocks matter just as much — the combination is what makes this fingerprint readable.`
+      : `No single product dominates ${country.name}'s exports — the top category holds just ${topShare.toFixed(0)}%. A mosaic this diversified usually signals a larger, industrialized economy.`;
+
+const solvePath =
+  topShare >= 40
+    ? `Lead with the giant block. ${top5[0]!.hs2} narrows the world to a short list of exporters; one anchor guess in ${continent} plus the distance clue should close it within three tries.`
+    : `Start from geography rather than a single product. Anchor with a central country in ${continent}, then use the arrow and the mid-sized blocks — ${top5[1]?.hs2 ?? "the secondary categories"} is the tiebreaker between lookalike neighbors.`;
+
+const nth = (n: number) => {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
+};
+const appearanceIndex = appearances.indexOf(date) + 1;
+const otherAppearances = appearances.filter((d) => d !== date);
+
+const pageTitle = `Tradle #${number} Answer & Hints – ${dateLabel}`;
+const pageDesc = `The Tradle answer for ${dateLabel} (puzzle #${number}) with spoiler-safe hints first: continent, first letter, and top export — plus a full data analysis.`;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: pageTitle,
+  description: pageDesc,
+  datePublished: date,
+  dateModified: date,
+  author: { "@type": "Organization", name: "Tradle Unlimited" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: `What was the Tradle answer on ${dateLabel}?`, acceptedAnswer: { "@type": "Answer", text: `The answer to Tradle #${number} on ${dateLabel} was ${country.name}, recognizable by ${top5[0]?.hs2 ?? "its exports"} at ${topShare.toFixed(0)}% of its export treemap.` } },
+    { "@type": "Question", name: `What number is the ${dateLabel} Tradle puzzle?`, acceptedAnswer: { "@type": "Answer", text: `It is puzzle #${number}, counted from the first Tradle on June 14, 2022. One puzzle is released per UTC day.` } },
+    { "@type": "Question", name: "Can I still play this puzzle?", acceptedAnswer: { "@type": "Answer", text: "The official daily is one-per-day, but you can practice countries like this anytime in Tradle Unlimited's free practice mode — no signup needed." } },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Tradle Answers Archive", item: "https://tradleunlimited.com/tradle-answer-archive/" },
+    { "@type": "ListItem", position: 3, name: `Tradle #${number} – ${dateLabel}`, item: `https://tradleunlimited.com/tradle-answer/${date}/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  path={`/tradle-answer/${date}/`}
+  schemas={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <main>
+    <section class="det-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">▸</span>
+          <a href="/tradle-answer-archive/">Archive</a>
+          <span aria-hidden="true">▸</span>
+          <span>#{number}</span>
+        </nav>
+        <h1>Tradle #{number} Answer &amp; Hints — {dateLabel}</h1>
+        <p class="det-sub">
+          Stuck on the {dateLabel} Tradle? Climb the hint ladder first — the full
+          answer and a data breakdown of its export fingerprint are one click below.
+        </p>
+
+        <div class="ans-card-today">
+          <div class="ans-card-head">
+            <span class="ans-date">{date}</span>
+            <span class="ans-tag">Puzzle #{number}</span>
+          </div>
+
+          <div class="hints">
+            <details class="hint">
+              <summary>Hint 1 — Continent</summary>
+              <p>This country is in <strong>{continent}</strong>.</p>
+            </details>
+            <details class="hint">
+              <summary>Hint 2 — First letter</summary>
+              <p>Its name starts with <strong>{country.name[0]}</strong>.</p>
+            </details>
+            <details class="hint">
+              <summary>Hint 3 — Top export</summary>
+              <p>
+                Its biggest export category is
+                <strong>{top5[0]?.hs2}</strong> (total exports {totalB}).
+              </p>
+            </details>
+          </div>
+
+          <details class="reveal">
+            <summary>▓▓ Click to reveal the Tradle #{number} answer ▓▓</summary>
+            <div class="reveal-body">
+              <p class="reveal-name">{country.name}</p>
+              <img
+                src={`/treemaps/${country.oecKey}.svg`}
+                alt={`Export treemap of ${country.name}`}
+                width="780"
+                height="546"
+                loading="lazy"
+                decoding="async"
+              />
+              <a class="reveal-play" href="/">▶ Practice countries like this in Tradle Unlimited</a>
+            </div>
+          </details>
+        </div>
+
+        <nav class="det-nav" aria-label="Adjacent puzzles">
+          {prevDate ? (
+            <a href={`/tradle-answer/${prevDate}/`}>← {shortLabel(prevDate)}</a>
+          ) : (
+            <span />
+          )}
+          <a href="/tradle-answer-archive/">All answers</a>
+          {nextDate ? (
+            <a href={`/tradle-answer/${nextDate}/`}>{shortLabel(nextDate)} →</a>
+          ) : (
+            <a href="/tradle-answer-today/">Today's answer →</a>
+          )}
+        </nav>
+      </div>
+    </section>
+
+    <div class="seo">
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-gold)"><span class="num">01</span>Why {country.name}? The Export Fingerprint</h2>
+          <p>{fingerprint}</p>
+          <div class="table-scroll">
+            <table class="compare">
+              <thead>
+                <tr><th>#</th><th>Export category</th><th>Value</th><th>Share</th></tr>
+              </thead>
+              <tbody>
+                {top5.map((p, i) => (
+                  <tr>
+                    <td>{i + 1}</td>
+                    <td>{p.hs2}</td>
+                    <td>{fmtB(p.value)}</td>
+                    <td>{p.share.toFixed(1)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Total exports: <strong>{totalB}</strong> (BACI, 2023 trade flows).
+            The treemap you played is drawn from exactly these numbers.
+          </p>
+          <p>
+            Together the top five categories cover
+            {top5.reduce((s, p) => s + p.share, 0).toFixed(0)}% of
+            {country.name}'s export basket — the rest of the chart splinters
+            into the small mosaic blocks along the edge. In Tradle terms: the
+            skill was recognizing the big blocks, not memorizing the fringe.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-teal)"><span class="num">02</span>How to Solve It</h2>
+          <p>{solvePath}</p>
+          <p>
+            If you used the hint ladder above, the ideal exit was Hint
+            {topShare >= 40 ? "3 — the top export practically names the country" : "1 — geography narrows this one faster than products do"}.
+            Every 1% of proximity equals roughly 200 km, so read your percentage
+            as a radius, not a verdict.
+          </p>
+          <p>
+            The general method — anchor guess, arrow, proximity math — is covered
+            in our <a href="/how-to-play/">how to play Tradle guide</a>, and the
+            signature-exports cheat sheet lives in the
+            <a href="/#tips">strategy section</a>.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-blue)"><span class="num">03</span>{country.name} in Tradle History</h2>
+          <p>
+            This was the <strong>{nth(appearanceIndex)}</strong> time
+            {country.name} appeared as a Tradle answer
+            {otherAppearances.length > 0
+              ? ` — it has come up ${appearances.length} times in total:`
+              : " — its debut in the rotation."}
+          </p>
+          {otherAppearances.length > 0 && (
+            <ul class="det-appearances">
+              {appearances.map((d) => (
+                <li>
+                  {d === date ? (
+                    <strong>{shortLabel(d)} (this puzzle)</strong>
+                  ) : (
+                    <a href={`/tradle-answer/${d}/`}>{shortLabel(d)}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p>
+            Repeats are part of the game — learn this fingerprint now and the
+            next appearance is a free win. Browse the
+            <a href="/tradle-answer-archive/">full Tradle answers archive</a> for
+            more patterns.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-coral)"><span class="num">04</span>Frequently Asked Questions</h2>
+          <div class="faq">
+            <details>
+              <summary><h3>What was the Tradle answer on {dateLabel}?</h3></summary>
+              <div><p>{country.name} — puzzle #{number}, recognizable by {top5[0]?.hs2} at {topShare.toFixed(0)}% of its export treemap.</p></div>
+            </details>
+            <details>
+              <summary><h3>What number is this puzzle?</h3></summary>
+              <div><p>#{number}, counted from the first Tradle on June 14, 2022. One puzzle is released per UTC day, worldwide.</p></div>
+            </details>
+            <details>
+              <summary><h3>Can I still play this puzzle?</h3></summary>
+              <div><p>The official daily has moved on, but you can practice this country and 225 others anytime in <a href="/">Tradle Unlimited</a> — free, no signup.</p></div>
+            </details>
+          </div>
+
+          <div class="play-band">
+            <p>Need today's puzzle instead?</p>
+            <a href="/tradle-answer-today/">Tradle Answer Today →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <style>
+    .wrap {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .det-hero {
+      padding: 1.5rem 0 2rem;
+    }
+
+    .crumbs {
+      font-size: 0.82rem;
+      color: var(--fg-soft);
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .crumbs a { color: var(--fg-soft); }
+
+    .det-hero h1 {
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 900;
+      margin: 0 0 0.4rem;
+    }
+
+    .det-sub {
+      color: var(--fg-soft);
+      margin: 0 0 1.25rem;
+      max-width: 620px;
+    }
+
+    /* 答案卡（与 today 页同款视觉） */
+    .ans-card-today {
+      background: var(--bg);
+      border: 2px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 1.1rem 1.25rem;
+      max-width: 620px;
+    }
+
+    .ans-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .ans-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--accent);
+      color: #1e2a38;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .ans-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--fg-soft);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hints {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hint {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .hint summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.55rem 0.8rem;
+      list-style: none;
+    }
+
+    .hint summary::-webkit-details-marker { display: none; }
+
+    .hint summary::before {
+      content: "▸ ";
+      color: var(--tm-teal);
+    }
+
+    .hint[open] summary::before { content: "▾ "; }
+
+    .hint p {
+      margin: 0;
+      padding: 0 0.8rem 0.6rem;
+    }
+
+    .reveal summary {
+      cursor: pointer;
+      list-style: none;
+      text-align: center;
+      background: var(--accent);
+      color: #1e2a38;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .reveal summary::-webkit-details-marker { display: none; }
+
+    .reveal[open] summary {
+      box-shadow: none;
+      transform: translateY(2px);
+    }
+
+    .reveal-body {
+      text-align: center;
+      padding-top: 1rem;
+    }
+
+    .reveal-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.8rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .reveal-body img {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .reveal-play {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+    }
+
+    .det-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      max-width: 620px;
+      margin-top: 1rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .det-appearances {
+      columns: 3;
+      max-width: 480px;
+    }
+
+    @media (max-width: 560px) {
+      .det-appearances { columns: 2; }
+    }
+  </style>
+</BaseLayout>

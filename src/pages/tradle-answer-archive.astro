@@ -167,7 +167,7 @@ const breadcrumbSchema = {
             <div class="month-clip">
               <div class="ans-grid">
                 {byMonth.get(ym)!.map((e) => (
-                  <article class="ans-card-past">
+                  <a class="ans-card-past" href={`/tradle-answer/${e.date}/`}>
                     <span class="ans-date">{e.date}</span>
                     {e.country.oecKey && (
                       <img
@@ -181,7 +181,7 @@ const breadcrumbSchema = {
                     )}
                     <h3>{e.country.name}</h3>
                     {e.topExport && <p class="ans-meta">Top export: {e.topExport}</p>}
-                  </article>
+                  </a>
                 ))}
               </div>
             </div>
@@ -206,7 +206,7 @@ const breadcrumbSchema = {
                     <div class="month-clip">
                       <div class="ans-grid">
                         {byMonth.get(ym)!.map((e) => (
-                          <article class="ans-card-past ans-card-compact">
+                          <a class="ans-card-past ans-card-compact" href={`/tradle-answer/${e.date}/`}>
                             <span class="ans-date">{e.date}</span>
                             {e.country.oecKey && (
                               <img
@@ -219,7 +219,7 @@ const breadcrumbSchema = {
                               />
                             )}
                             <h4>{e.country.name}</h4>
-                          </article>
+                          </a>
                         ))}
                       </div>
                     </div>
@@ -531,12 +531,15 @@ const breadcrumbSchema = {
     }
 
     .ans-card-past {
+      display: block;
       background: var(--bg);
       border: 1.5px solid var(--fg);
       border-radius: var(--radius);
       box-shadow: var(--shadow-hard);
       padding: 0.8rem;
       transition: transform 0.12s ease;
+      color: var(--fg);
+      text-decoration: none;
     }
 
     .ans-card-past:hover { transform: translateY(-2px); }

@@ -183,6 +183,9 @@ const breadcrumbSchema = {
                   />
                 )}
                 <a class="reveal-play" href="/">▶ Play today's puzzle yourself</a>
+                <a class="reveal-analysis" href={`/tradle-answer/${today.date}/`}>
+                  Read the full analysis of today's answer →
+                </a>
               </div>
             </details>
           </div>
@@ -662,6 +665,12 @@ const breadcrumbSchema = {
       display: inline-block;
       margin-top: 0.75rem;
       font-weight: 600;
+    }
+
+    .reveal-analysis {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
     }
 
     /* --- 倒计时 --- */
