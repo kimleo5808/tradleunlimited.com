@@ -56,6 +56,14 @@ const canonical = `https://tradleunlimited.com${path}`;
     {schemas.map((s) => (
       <script type="application/ld+json" set:html={JSON.stringify(s)} />
     ))}
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-2ZTS4P3NLW"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2ZTS4P3NLW');
+    </script>
   </head>
   <body>
     <header class="site-header">
