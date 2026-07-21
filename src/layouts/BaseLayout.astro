@@ -9,6 +9,7 @@ import "@fontsource/instrument-sans/600.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/tokens.css";
 import "../styles/content.css";
+import SiteFooter from "../components/SiteFooter.astro";
 
 interface Props {
   title: string;
@@ -83,21 +84,7 @@ const canonical = `https://tradleunlimited.com${path}`;
 
     <slot />
 
-    <footer class="site-footer">
-      <p>
-        Tradle Unlimited is an unofficial fan-made version inspired by the
-        original
-        <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer"
-          >Tradle by OEC</a
-        >. Trade data: BACI (CEPII) / OEC public data.
-      </p>
-      <nav class="footer-links" aria-label="Legal">
-        <a href="/about/">About</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-        <a href="/contact/">Contact</a>
-      </nav>
-    </footer>
+    <SiteFooter />
 
     <style>
       .site-header {
@@ -152,25 +139,6 @@ const canonical = `https://tradleunlimited.com${path}`;
 
       .site-nav a:hover {
         color: var(--fg);
-      }
-
-      .site-footer {
-        border-top: 1.5px solid var(--line);
-        padding: 1.5rem 1rem 2rem;
-        text-align: center;
-        color: var(--fg-soft);
-        font-size: 0.85rem;
-      }
-
-      .footer-links {
-        display: flex;
-        justify-content: center;
-        gap: 1.25rem;
-        margin-top: 0.6rem;
-      }
-
-      .footer-links a {
-        color: var(--fg-soft);
       }
 
       @media (max-width: 480px) {

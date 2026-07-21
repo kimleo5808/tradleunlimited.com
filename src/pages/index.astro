@@ -9,6 +9,7 @@ import "../styles/game.css";
 import "../styles/content.css";
 import Game from "../components/game/Game";
 import SeoContent from "../components/seo/SeoContent.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 
 const webAppSchema = {
   "@context": "https://schema.org",
@@ -196,21 +197,7 @@ const faqSchema = {
       <SeoContent />
     </main>
 
-    <footer class="site-footer">
-      <p>
-        Tradle Unlimited is an unofficial fan-made version inspired by the
-        original
-        <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer"
-          >Tradle by OEC</a
-        >. Trade data: BACI / OEC public data.
-      </p>
-      <nav class="footer-links" aria-label="Legal">
-        <a href="/about/">About</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-        <a href="/contact/">Contact</a>
-      </nav>
-    </footer>
+    <SiteFooter />
 
     <style>
       .site-header {
@@ -236,17 +223,6 @@ const faqSchema = {
 
       .site-nav a:hover {
         color: var(--fg);
-      }
-
-      .footer-links {
-        display: flex;
-        justify-content: center;
-        gap: 1.25rem;
-        margin-top: 0.6rem;
-      }
-
-      .footer-links a {
-        color: var(--fg-soft);
       }
 
       @media (max-width: 480px) {
@@ -339,14 +315,6 @@ const faqSchema = {
 
       .scroll-hint a:hover {
         color: var(--fg);
-      }
-
-      .site-footer {
-        border-top: 1.5px solid var(--line);
-        padding: 1.25rem 1rem 2rem;
-        text-align: center;
-        color: var(--fg-soft);
-        font-size: 0.85rem;
       }
 
       /* 桌面端标题/副题强制单行（body 前缀防打包器 @media 重排失效） */

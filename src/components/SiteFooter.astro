@@ -1,0 +1,217 @@
+---
+/**
+ * 全站 Footer：四栏（品牌/Play/Learn/Recent Answers）+ 底部条
+ * Recent Answers 构建期从排期表取最近 5 天，日更自动刷新。
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const schedule: Record<string, string> = JSON.parse(
+  readFileSync(resolve("src/data/daily-schedule.json"), "utf8")
+);
+const todayStr = new Date().toISOString().slice(0, 10);
+const recentDates = Object.keys(schedule)
+  .filter((d) => d <= todayStr)
+  .sort()
+  .reverse()
+  .slice(0, 5);
+
+const shortLabel = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "short",
+    day: "numeric",
+  });
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class="foot-divider" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="/" class="foot-logo" aria-label="Tradle Unlimited home">
+        <span class="foot-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        TRADLE UNLIMITED
+      </a>
+      <p class="foot-tag">
+        Guess countries by their export treemaps — unlimited practice, the
+        daily puzzle, and every answer since 2022.
+      </p>
+      <p class="foot-disclaimer">
+        Unofficial fan-made version inspired by the original
+        <a href="https://games.oec.world/en/tradle/" rel="noopener noreferrer">Tradle by OEC</a>.
+      </p>
+    </div>
+
+    <nav class="foot-col" aria-label="Play">
+      <h2>Play</h2>
+      <a href="/">Unlimited Game</a>
+      <a href="/">Daily Puzzle</a>
+      <a href="/tradle-answer-today/">Today's Answer</a>
+      <a href="/tradle-answer-archive/">Answer Archive</a>
+    </nav>
+
+    <nav class="foot-col" aria-label="Learn">
+      <h2>Learn</h2>
+      <a href="/how-to-play/">How to Play</a>
+      <a href="/what-is-tradle/">What Is Tradle</a>
+      <a href="/#tips">Strategy Tips</a>
+    </nav>
+
+    <nav class="foot-col" aria-label="Recent answers">
+      <h2>Recent Answers</h2>
+      {recentDates.map((d) => (
+        <a href={`/tradle-answer/${d}/`}>{shortLabel(d)}</a>
+      ))}
+      <a class="foot-more" href="/tradle-answer-archive/">View all →</a>
+    </nav>
+  </div>
+
+  <div class="foot-bottom">
+    <p>
+      © {year} tradleunlimited.com · Trade data:
+      <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" rel="noopener noreferrer">BACI (CEPII)</a>
+      / OEC public data
+    </p>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg-alt);
+    margin-top: 2rem;
+  }
+
+  .foot-divider {
+    display: flex;
+    gap: 3px;
+    height: 6px;
+  }
+
+  .foot-divider i:nth-child(1) { flex: 3; background: var(--tm-gold); }
+  .foot-divider i:nth-child(2) { flex: 2; background: var(--tm-teal); }
+  .foot-divider i:nth-child(3) { flex: 4; background: var(--tm-blue); }
+  .foot-divider i:nth-child(4) { flex: 1; background: var(--tm-coral); }
+  .foot-divider i:nth-child(5) { flex: 2; background: var(--tm-moss); }
+  .foot-divider i:nth-child(6) { flex: 1; background: var(--tm-plum); }
+
+  .foot-grid {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 2rem 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .foot-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .foot-blocks {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .foot-blocks i {
+    display: block;
+    height: 13px;
+    border-radius: 2px;
+  }
+
+  .foot-blocks i:nth-child(1) { width: 11px; background: var(--tm-gold); }
+  .foot-blocks i:nth-child(2) { width: 6px; background: var(--tm-teal); }
+  .foot-blocks i:nth-child(3) { width: 9px; background: var(--tm-coral); }
+  .foot-blocks i:nth-child(4) { width: 5px; background: var(--tm-blue); }
+
+  .foot-tag {
+    font-size: 0.85rem;
+    color: var(--fg-soft);
+    margin: 0.6rem 0 0.5rem;
+    line-height: 1.55;
+  }
+
+  .foot-disclaimer {
+    font-size: 0.78rem;
+    color: var(--fg-soft);
+    margin: 0;
+  }
+
+  .foot-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .foot-col h2 {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    margin: 0 0 0.3rem;
+  }
+
+  .foot-col a {
+    font-size: 0.88rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .foot-col a:hover {
+    text-decoration: underline;
+  }
+
+  .foot-more {
+    color: var(--fg-soft) !important;
+    font-size: 0.82rem !important;
+  }
+
+  .foot-bottom {
+    border-top: 1px solid var(--line);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--fg-soft);
+  }
+
+  .foot-bottom p {
+    margin: 0 0 0.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .footer-links a {
+    color: var(--fg-soft);
+  }
+
+  @media (max-width: 760px) {
+    .foot-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .foot-brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
