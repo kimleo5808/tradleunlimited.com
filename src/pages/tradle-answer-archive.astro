@@ -163,24 +163,29 @@ const breadcrumbSchema = {
       <section class="arch-month">
         <div class="wrap">
           <h2 class="arch-month-title">Tradle Answers — {ymLabel(ym)}</h2>
-          <div class="ans-grid">
-            {byMonth.get(ym)!.map((e) => (
-              <article class="ans-card-past">
-                <span class="ans-date">{e.date}</span>
-                {e.country.oecKey && (
-                  <img
-                    src={`/treemaps/${e.country.oecKey}.svg`}
-                    alt={`Export treemap of ${e.country.name}`}
-                    width="780"
-                    height="546"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                <h3>{e.country.name}</h3>
-                {e.topExport && <p class="ans-meta">Top export: {e.topExport}</p>}
-              </article>
-            ))}
+          <div class={`month-block${byMonth.get(ym)!.length <= 10 ? " no-clip" : ""}`}>
+            <div class="month-clip">
+              <div class="ans-grid">
+                {byMonth.get(ym)!.map((e) => (
+                  <article class="ans-card-past">
+                    <span class="ans-date">{e.date}</span>
+                    {e.country.oecKey && (
+                      <img
+                        src={`/treemaps/${e.country.oecKey}.svg`}
+                        alt={`Export treemap of ${e.country.name}`}
+                        width="780"
+                        height="546"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                    <h3>{e.country.name}</h3>
+                    {e.topExport && <p class="ans-meta">Top export: {e.topExport}</p>}
+                  </article>
+                ))}
+              </div>
+            </div>
+            <button type="button" class="month-more">Show More ▾</button>
           </div>
         </div>
       </section>
@@ -197,11 +202,29 @@ const breadcrumbSchema = {
               {byYear.get(y)!.map((ym) => (
                 <div class="arch-mini-month">
                   <h3>{ymLabel(ym)} Tradle Answers</h3>
-                  <ul class="arch-rows">
-                    {byMonth.get(ym)!.map((e) => (
-                      <li><span class="arch-d">{e.date.slice(8)}</span>{e.country.name}</li>
-                    ))}
-                  </ul>
+                  <div class={`month-block${byMonth.get(ym)!.length <= 10 ? " no-clip" : ""}`}>
+                    <div class="month-clip">
+                      <div class="ans-grid">
+                        {byMonth.get(ym)!.map((e) => (
+                          <article class="ans-card-past ans-card-compact">
+                            <span class="ans-date">{e.date}</span>
+                            {e.country.oecKey && (
+                              <img
+                                src={`/treemaps/${e.country.oecKey}.svg`}
+                                alt={`Export treemap of ${e.country.name}`}
+                                width="780"
+                                height="546"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            )}
+                            <h4>{e.country.name}</h4>
+                          </article>
+                        ))}
+                      </div>
+                    </div>
+                    <button type="button" class="month-more">Show More ▾</button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -380,6 +403,19 @@ const breadcrumbSchema = {
     </div>
   </main>
 
+  <script is:inline>
+    (function () {
+      document.querySelectorAll(".month-block:not(.no-clip)").forEach(function (block) {
+        var btn = block.querySelector(".month-more");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var open = block.classList.toggle("open");
+          btn.textContent = open ? "Show Less ▴" : "Show More ▾";
+        });
+      });
+    })();
+  </script>
+
   <style>
     .wrap {
       max-width: var(--max-content);
@@ -543,6 +579,10 @@ const breadcrumbSchema = {
       padding: 1.75rem 0 2.25rem;
     }
 
+    .arch-older .wrap {
+      max-width: 1020px;
+    }
+
     .arch-older h2 {
       font-size: 1.25rem;
       margin: 0 0 0.9rem;
@@ -590,23 +630,95 @@ const breadcrumbSchema = {
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--fg-soft);
-      margin: 0.9rem 0 0.4rem;
+      margin: 1.1rem 0 0.6rem;
     }
 
-    .arch-rows {
-      list-style: none;
+    /* 老条目紧凑卡片：日期 + 缩略图 + 国名 */
+    .ans-card-compact {
+      padding: 0.6rem;
+    }
+
+    .ans-card-compact .ans-date {
+      font-size: 0.72rem;
+      padding: 0.1rem 0.4rem;
+    }
+
+    .ans-card-compact img {
+      margin: 0.45rem 0 0.4rem;
+    }
+
+    .ans-card-compact h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
       margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 0.15rem 1rem;
-      font-size: 0.9rem;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .arch-d {
-      font-family: var(--font-mono);
-      color: var(--fg-soft);
-      margin-right: 0.5rem;
+    /* --- 月度折叠：默认露约两行半 + 渐隐遮罩 + Show More --- */
+    .month-clip {
+      max-height: 580px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .month-clip::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 110px;
+      background: linear-gradient(to bottom, transparent, var(--month-fade, var(--bg)));
+      pointer-events: none;
+    }
+
+    .arch-month:nth-of-type(even) .month-clip {
+      --month-fade: var(--bg-alt);
+    }
+
+    .month-block.open .month-clip {
+      max-height: none;
+    }
+
+    .month-block.open .month-clip::after {
+      display: none;
+    }
+
+    .month-more {
+      display: block;
+      margin: 0.75rem auto 0;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 1.2rem;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      cursor: pointer;
+    }
+
+    .month-more:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* 不足两行半的月份：JS 会隐藏按钮并解除裁剪 */
+    .month-block.no-clip .month-clip {
+      max-height: none;
+    }
+
+    .month-block.no-clip .month-clip::after {
+      display: none;
+    }
+
+    .month-block.no-clip .month-more {
+      display: none;
     }
   </style>
 </BaseLayout>
