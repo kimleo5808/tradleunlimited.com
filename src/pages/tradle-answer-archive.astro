@@ -1,0 +1,595 @@
+---
+/**
+ * /tradle-answer-archive/ — 完整答案档案（docs/archive-page-blueprint.md）
+ * 严格过滤 date <= 今天(UTC)，未来答案绝不输出。
+ * 近两月 = 缩略图卡片；更早 = 按年折叠的紧凑文本行。
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const dataFile = (p: string) => resolve(`src/data/${p}`);
+
+interface CountryRow {
+  code: string;
+  name: string;
+  iso3: string | null;
+  oecKey: string | null;
+}
+
+const schedule: Record<string, string> = JSON.parse(
+  readFileSync(dataFile("daily-schedule.json"), "utf8")
+);
+const countries: CountryRow[] = JSON.parse(
+  readFileSync(dataFile("countries.json"), "utf8")
+);
+const byCode = new Map(countries.map((c) => [c.code.toLowerCase(), c]));
+
+const todayStr = new Date().toISOString().slice(0, 10);
+
+interface Entry {
+  date: string;
+  country: CountryRow;
+  topExport?: string;
+}
+
+// 全部历史条目（含今天），降序；未来日期一律排除
+const entries: Entry[] = Object.keys(schedule)
+  .filter((d) => d <= todayStr)
+  .sort()
+  .reverse()
+  .map((date) => ({ date, country: byCode.get(schedule[date]!)! }))
+  .filter((e) => e.country);
+
+// 统计（独家数据资产）
+const totalPuzzles = entries.length;
+const countryCounts = new Map<string, { c: CountryRow; n: number }>();
+for (const e of entries) {
+  const cur = countryCounts.get(e.country.code) ?? { c: e.country, n: 0 };
+  cur.n++;
+  countryCounts.set(e.country.code, cur);
+}
+const uniqueCountries = countryCounts.size;
+const topFrequent = [...countryCounts.values()]
+  .sort((a, b) => b.n - a.n)
+  .slice(0, 10);
+
+// 月份分组（降序）
+const ymLabel = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "long",
+    year: "numeric",
+  });
+
+const byMonth = new Map<string, Entry[]>();
+for (const e of entries) {
+  const ym = e.date.slice(0, 7);
+  if (!byMonth.has(ym)) byMonth.set(ym, []);
+  byMonth.get(ym)!.push(e);
+}
+const months = [...byMonth.keys()]; // 已按条目顺序 = 降序
+
+// 近两个月带缩略图卡片，且补充主力出口
+const recentMonths = months.slice(0, 2);
+for (const ym of recentMonths) {
+  for (const e of byMonth.get(ym)!) {
+    if (!e.country.oecKey) continue;
+    try {
+      const trade = JSON.parse(
+        readFileSync(dataFile(`trade/${e.country.oecKey}.json`), "utf8")
+      );
+      e.topExport = trade.products?.[0]?.hs2;
+    } catch { /* 无数据则不显示出口行 */ }
+  }
+}
+
+// 更早月份按年分组
+const olderMonths = months.slice(2);
+const byYear = new Map<string, string[]>();
+for (const ym of olderMonths) {
+  const y = ym.slice(0, 4);
+  if (!byYear.has(y)) byYear.set(y, []);
+  byYear.get(y)!.push(ym);
+}
+const years = [...byYear.keys()];
+const currentYear = todayStr.slice(0, 4);
+
+const pageTitle = "Tradle Answers Archive – Every Daily Answer Since 2022";
+const pageDesc =
+  "Browse every Tradle answer ever – the complete archive since June 2022, with export charts, monthly lists, and stats on the most frequent countries.";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Tradle Answers Archive – Every Daily Answer Since 2022",
+  description: pageDesc,
+  datePublished: "2026-07-21",
+  dateModified: todayStr,
+  author: { "@type": "Organization", name: "Tradle Unlimited" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: "Does this archive contain every Tradle answer?", acceptedAnswer: { "@type": "Answer", text: `Yes — every daily answer from the first puzzle on June 14, 2022 through today, ${totalPuzzles} puzzles in total, updated automatically each day.` } },
+    { "@type": "Question", name: "How often is the archive updated?", acceptedAnswer: { "@type": "Answer", text: "Daily. When the puzzle rolls over at midnight UTC, the newest answer joins the archive automatically as part of the same rebuild that updates our answer page." } },
+    { "@type": "Question", name: "Do Tradle answers repeat?", acceptedAnswer: { "@type": "Answer", text: `Yes. With ${uniqueCountries} countries used across ${totalPuzzles} puzzles, repeats are mathematically guaranteed — some favorites have appeared many times, occasionally even on consecutive days.` } },
+    { "@type": "Question", name: "Can I see future Tradle answers here?", acceptedAnswer: { "@type": "Answer", text: "No. The archive only lists puzzles up to the current UTC day. For the live puzzle, use our hints-first answer page instead of a spoiler." } },
+    { "@type": "Question", name: "Why do older entries have no chart?", acceptedAnswer: { "@type": "Answer", text: "To keep the page fast. The most recent two months include each country's export treemap; earlier entries are compact text rows covering the full history." } },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Tradle Answers Archive", item: "https://tradleunlimited.com/tradle-answer-archive/" },
+  ],
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  path="/tradle-answer-archive/"
+  schemas={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <main>
+    <!-- ============ 首屏：档案功能区 ============ -->
+    <section class="arch-hero">
+      <div class="wrap">
+        <h1>Tradle Answer Archive — Every Answer Since June 2022</h1>
+        <p class="arch-sub">
+          The complete record of Tradle answers, one per UTC day, updated
+          automatically. Recent months include each country's export chart.
+        </p>
+        <div class="arch-stats" role="list">
+          <div role="listitem"><strong>{totalPuzzles.toLocaleString("en-US")}</strong><span>puzzles</span></div>
+          <div role="listitem"><strong>{uniqueCountries}</strong><span>countries used</span></div>
+          <div role="listitem"><strong>Jun 14, 2022</strong><span>first puzzle</span></div>
+        </div>
+        <p class="arch-ctas">
+          <a class="btn-gold" href="/tradle-answer-today/">Today's answer &amp; hints</a>
+          <a class="btn-ghost" href="/">▶ Play Tradle Unlimited</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 近两月：卡片 -->
+    {recentMonths.map((ym) => (
+      <section class="arch-month">
+        <div class="wrap">
+          <h2 class="arch-month-title">Tradle Answers — {ymLabel(ym)}</h2>
+          <div class="ans-grid">
+            {byMonth.get(ym)!.map((e) => (
+              <article class="ans-card-past">
+                <span class="ans-date">{e.date}</span>
+                {e.country.oecKey && (
+                  <img
+                    src={`/treemaps/${e.country.oecKey}.svg`}
+                    alt={`Export treemap of ${e.country.name}`}
+                    width="780"
+                    height="546"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <h3>{e.country.name}</h3>
+                {e.topExport && <p class="ans-meta">Top export: {e.topExport}</p>}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <!-- 更早：按年折叠的紧凑行 -->
+    <section class="arch-older">
+      <div class="wrap">
+        <h2>Earlier Tradle Answers</h2>
+        {years.map((y) => (
+          <details class="arch-year" open={y === currentYear}>
+            <summary>{y} <span class="arch-year-count">({byYear.get(y)!.reduce((n, ym) => n + byMonth.get(ym)!.length, 0)} puzzles)</span></summary>
+            <div class="arch-year-body">
+              {byYear.get(y)!.map((ym) => (
+                <div class="arch-mini-month">
+                  <h3>{ymLabel(ym)} Tradle Answers</h3>
+                  <ul class="arch-rows">
+                    {byMonth.get(ym)!.map((e) => (
+                      <li><span class="arch-d">{e.date.slice(8)}</span>{e.country.name}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============ SEO 内容区 ============ -->
+    <div class="seo">
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-gold)"><span class="num">01</span>What Is This Tradle Answers Archive?</h2>
+          <p class="definition">
+            This is a complete, automatically updated archive of
+            <strong>Tradle answers</strong> — every mystery country from the
+            game's first puzzle in June 2022 through today, organized by month
+            with export charts for recent entries.
+          </p>
+          <p>
+            Most players land here for one of two reasons: they missed a day and
+            want to know what the answer was, or they're studying past Tradle
+            answers to get better at reading export treemaps. The archive serves
+            both without making you scroll through social feeds or forum
+            threads.
+          </p>
+          <p>
+            For the current puzzle, this page deliberately shows nothing — use
+            the <a href="/tradle-answer-today/">Tradle answer today page</a>
+            instead, which walks you up a spoiler-safe hint ladder before any
+            reveal.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-teal)"><span class="num">02</span>The Most Frequent Tradle Answers</h2>
+          <p>
+            With {totalPuzzles.toLocaleString("en-US")} puzzles drawn from
+            {uniqueCountries} countries, some answers keep coming back. Counted
+            across the entire history, these are the countries the game loves
+            most:
+          </p>
+          <div class="table-scroll">
+            <table class="compare">
+              <thead>
+                <tr><th>#</th><th>Country</th><th>Times used</th></tr>
+              </thead>
+              <tbody>
+                {topFrequent.map((t, i) => (
+                  <tr><td>{i + 1}</td><td>{t.c.name}</td><td>{t.n}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            If you're building a mental shortlist for tough days, start with
+            these — statistically, they're the Tradle answers you'll meet again
+            first.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-blue)"><span class="num">03</span>How to Use the Archive to Get Better</h2>
+          <p>
+            Random browsing is fun, but the archive rewards a little structure.
+            Three exercises that turn past Tradle answers into practice
+            material:
+          </p>
+          <ul>
+            <li>
+              <strong>Cover-and-guess.</strong> In the recent months above, look
+              only at a card's treemap thumbnail and guess before reading the
+              name. It's the daily puzzle with unlimited retries.
+            </li>
+            <li>
+              <strong>Spot the fingerprint.</strong> When a country surprises
+              you, open its chart and find the one block you should have
+              recognized — cocoa, copper, microchips, crude oil.
+            </li>
+            <li>
+              <strong>Track the repeats.</strong> Skim a full month and note
+              which continents dominate. The schedule leans on mid-sized,
+              guessable economies far more than microstates.
+            </li>
+          </ul>
+          <p>
+            Pair the archive with our
+            <a href="/how-to-play/">how to play Tradle guide</a> and a few
+            rounds of <a href="/">unlimited practice</a>, and the answers page
+            becomes a victory lap instead of a lifeline.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-coral)"><span class="num">04</span>Do Tradle Answers Repeat?</h2>
+          <p>
+            Yes — and the numbers above prove it. The game has used
+            {uniqueCountries} distinct countries across
+            {totalPuzzles.toLocaleString("en-US")} days, which means the average
+            country has already appeared several times, and the schedule has
+            even served the same country on back-to-back days.
+          </p>
+          <p>
+            That's good news for learners: the pool of realistic Tradle answers
+            is smaller than the world map suggests. Master the hundred or so
+            economies the schedule actually favors, and most mornings the chart
+            will look familiar.
+          </p>
+          <p>
+            It also means yesterday's answer is never "wasted knowledge" — the
+            same treemap will come around again, sometimes within weeks.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-moss)"><span class="num">05</span>Where the Data Comes From</h2>
+          <p>
+            The list of past Tradle answers is read from the same public
+            schedule the daily game follows, keyed to UTC dates — not from
+            crowd reports, so there are no gaps and no transcription errors.
+            New entries join automatically right after each day's rollover.
+          </p>
+          <p>
+            The export charts are rendered by us from BACI, the harmonized
+            customs dataset maintained by CEPII, covering roughly 5,000 products
+            traded between 200+ economies. It's the same source that powers the
+            game itself, which is why the archived charts match what you played.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-plum)"><span class="num">06</span>Frequently Asked Questions</h2>
+          <div class="faq">
+            <details>
+              <summary><h3>Does this archive contain every Tradle answer?</h3></summary>
+              <div><p>Yes — all {totalPuzzles.toLocaleString("en-US")} daily puzzles from June 14, 2022 through today, updated automatically every day.</p></div>
+            </details>
+            <details>
+              <summary><h3>How often is the archive updated?</h3></summary>
+              <div><p>Daily, right after the midnight-UTC rollover — the same automated rebuild that refreshes <a href="/tradle-answer-today/">today's answer page</a>.</p></div>
+            </details>
+            <details>
+              <summary><h3>Do Tradle answers repeat?</h3></summary>
+              <div><p>Frequently. {uniqueCountries} countries cover the whole history, so repeats are guaranteed — see the most-frequent table above for the biggest offenders.</p></div>
+            </details>
+            <details>
+              <summary><h3>Can I see future Tradle answers here?</h3></summary>
+              <div><p>No — the archive stops at the current UTC day by design. We publish nothing about upcoming puzzles.</p></div>
+            </details>
+            <details>
+              <summary><h3>Why do older entries have no chart?</h3></summary>
+              <div><p>Page weight. Cards with treemaps cover the most recent two months; everything older is a fast, compact text row — the full history still loads in one page.</p></div>
+            </details>
+            <details>
+              <summary><h3>Is this an official Tradle resource?</h3></summary>
+              <div><p>No, we're an unofficial fan site — read <a href="/what-is-tradle/">what is Tradle</a> for the game's origins at the OEC.</p></div>
+            </details>
+          </div>
+
+          <div class="play-band">
+            <p>Done browsing history? Go make some.</p>
+            <a href="/">▶ Play Tradle Unlimited</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <style>
+    .wrap {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .arch-hero {
+      padding: 2rem 0 1.75rem;
+      text-align: center;
+    }
+
+    .arch-hero h1 {
+      font-size: clamp(1.35rem, 3.2vw, 2rem);
+      font-weight: 900;
+      margin: 0 0 0.4rem;
+    }
+
+    .arch-sub {
+      color: var(--fg-soft);
+      margin: 0 auto 1.25rem;
+      max-width: 600px;
+    }
+
+    .arch-stats {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .arch-stats div {
+      background: var(--bg-alt);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.5rem 1rem;
+      min-width: 110px;
+    }
+
+    .arch-stats strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+    }
+
+    .arch-stats span {
+      font-size: 0.72rem;
+      color: var(--fg-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .arch-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0 0;
+    }
+
+    .btn-gold,
+    .btn-ghost {
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #1e2a38;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .btn-ghost { color: var(--fg); }
+
+    /* --- 近两月卡片 --- */
+    .arch-month {
+      padding: 1.5rem 0;
+    }
+
+    .arch-month:nth-of-type(even) {
+      background: var(--bg-alt);
+    }
+
+    .arch-month-title {
+      font-size: 1.25rem;
+      margin: 0 0 1rem;
+    }
+
+    .ans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .ans-card-past {
+      background: var(--bg);
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      padding: 0.8rem;
+      transition: transform 0.12s ease;
+    }
+
+    .ans-card-past:hover { transform: translateY(-2px); }
+
+    .ans-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--accent);
+      color: #1e2a38;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .ans-card-past img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin: 0.55rem 0 0.5rem;
+    }
+
+    .ans-card-past h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 0 0 0.15rem;
+    }
+
+    .ans-meta {
+      font-size: 0.8rem;
+      color: var(--fg-soft);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* --- 更早年份 --- */
+    .arch-older {
+      padding: 1.75rem 0 2.25rem;
+    }
+
+    .arch-older h2 {
+      font-size: 1.25rem;
+      margin: 0 0 0.9rem;
+    }
+
+    .arch-year {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 0.6rem;
+      background: var(--bg);
+    }
+
+    .arch-year summary {
+      cursor: pointer;
+      list-style: none;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.7rem 1rem;
+    }
+
+    .arch-year summary::-webkit-details-marker { display: none; }
+
+    .arch-year summary::before {
+      content: "▸ ";
+      color: var(--tm-gold);
+    }
+
+    .arch-year[open] summary::before { content: "▾ "; }
+
+    .arch-year-count {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: var(--fg-soft);
+    }
+
+    .arch-year-body {
+      padding: 0 1rem 0.9rem;
+    }
+
+    .arch-mini-month h3 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--fg-soft);
+      margin: 0.9rem 0 0.4rem;
+    }
+
+    .arch-rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.15rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .arch-d {
+      font-family: var(--font-mono);
+      color: var(--fg-soft);
+      margin-right: 0.5rem;
+    }
+  </style>
+</BaseLayout>
