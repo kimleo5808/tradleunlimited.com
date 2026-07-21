@@ -19,8 +19,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
 .tu-tabs {
@@ -57,10 +57,18 @@
   cursor: pointer;
 }
 
+/* 提示语并入顶栏行（Tab 与统计按钮之间），不再单独占一行 */
 .tu-prompt {
-  margin: 0.25rem 0 0.75rem;
+  flex: 1;
+  margin: 0;
   text-align: center;
   font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--fg-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 /* --- Treemap：固定宽高比占位，CLS≈0 --- */
@@ -441,7 +449,7 @@
 @media (min-width: 768px) {
   .tu-treemap {
     /* 高度按视口预算收缩；宽度随高度等比（0.7），居中无白边 */
-    --tm-h: clamp(260px, calc(100vh - 575px), 476px);
+    --tm-h: clamp(280px, calc(100vh - 530px), 476px);
     aspect-ratio: auto;
     height: var(--tm-h);
     width: min(100%, calc(var(--tm-h) * 1.4286));
@@ -468,8 +476,12 @@
     margin: 0.5rem 0;
   }
 
+}
+
+/* 窄屏放不下整句提示语时隐藏（H1 已传达玩法） */
+@media (max-width: 640px) {
   .tu-prompt {
-    margin: 0.15rem 0 0.5rem;
+    display: none;
   }
 }
 

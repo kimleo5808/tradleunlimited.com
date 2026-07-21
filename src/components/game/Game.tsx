@@ -201,6 +201,7 @@ export default function Game() {
             Daily
           </button>
         </div>
+        <p class="tu-prompt">Guess which country exports these products!</p>
         <button
           type="button"
           class="tu-icon-btn"
@@ -213,8 +214,6 @@ export default function Game() {
           📊
         </button>
       </div>
-
-      <p class="tu-prompt">Guess which country exports these products!</p>
 
       <div class="tu-treemap">
         {target ? (
