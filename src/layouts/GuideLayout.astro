@@ -12,14 +12,30 @@ interface Props {
   headline: string;
   updated: string; // 如 "July 20, 2026"
   readingTime: string; // 如 "6 min read"
+  keywords?: string;
   schemas?: object[];
 }
 
-const { title, description, path, kicker, headline, updated, readingTime, schemas } =
-  Astro.props;
+const {
+  title,
+  description,
+  path,
+  kicker,
+  headline,
+  updated,
+  readingTime,
+  keywords,
+  schemas,
+} = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} path={path} schemas={schemas}>
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  keywords={keywords}
+  schemas={schemas}
+>
   <main>
     <div class="guide-hero">
       <div class="wrap">
