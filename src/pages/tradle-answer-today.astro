@@ -1,0 +1,784 @@
+---
+/**
+ * /tradle-answer-today/ — 每日答案页（docs/answer-page-blueprint.md）
+ * 构建时计算"今天"（UTC）；GitHub Actions 每日触发 Cloudflare 重建实现日更。
+ * 首屏 = 答案功能区（提示阶梯 + 遮罩揭示 + 倒计时 + 往期卡片），SEO 内容在下。
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// 构建产物中 import.meta.url 指向 dist 内 chunk，必须从项目根（cwd）解析数据文件
+const dataFile = (p: string) => resolve(`src/data/${p}`);
+
+interface CountryRow {
+  code: string;
+  name: string;
+  iso3: string | null;
+  oecKey: string | null;
+}
+
+const schedule: Record<string, string> = JSON.parse(
+  readFileSync(dataFile("daily-schedule.json"), "utf8")
+);
+const countries: CountryRow[] = JSON.parse(
+  readFileSync(dataFile("countries.json"), "utf8")
+);
+const byCode = new Map(countries.map((c) => [c.code.toLowerCase(), c]));
+
+const CONTINENTS: Record<string, string> = {
+  af: "Africa",
+  as: "Asia",
+  eu: "Europe",
+  na: "North America",
+  oc: "Oceania",
+  sa: "South America",
+  xx: "the Southern Territories",
+};
+
+interface DayAnswer {
+  date: string; // yyyy-MM-dd
+  dateLabel: string;
+  country: CountryRow;
+  continent: string;
+  topExport: string;
+  totalB: string;
+}
+
+function labelOf(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function answerFor(date: string): DayAnswer | null {
+  const code = schedule[date];
+  const country = code ? byCode.get(code) : undefined;
+  if (!country?.oecKey) return null;
+  let topExport = "—";
+  let totalB = "";
+  try {
+    const trade = JSON.parse(
+      readFileSync(dataFile(`trade/${country.oecKey}.json`), "utf8")
+    );
+    topExport = trade.products?.[0]?.hs2 ?? "—";
+    totalB = `$${(trade.total / 1e9).toFixed(1)}B`;
+  } catch {
+    /* 无贸易文件时提示降级 */
+  }
+  return {
+    date,
+    dateLabel: labelOf(date),
+    country,
+    continent: CONTINENTS[country.oecKey.slice(0, 2)] ?? "the world",
+    topExport,
+    totalB,
+  };
+}
+
+const now = new Date();
+const todayStr = now.toISOString().slice(0, 10);
+const today = answerFor(todayStr);
+
+const recent: DayAnswer[] = [];
+for (let i = 1; recent.length < 9 && i <= 20; i++) {
+  const d = new Date(now.getTime() - i * 86_400_000).toISOString().slice(0, 10);
+  const a = answerFor(d);
+  if (a) recent.push(a);
+}
+
+const pageTitle = "Tradle Answer Today – Daily Hints & Answer (Updated Daily)";
+const pageDesc =
+  "Stuck on today's Tradle? Get the Tradle answer today with spoiler-free hints first – continent, first letter, top export – plus a full answer archive.";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: `Tradle Answer Today – ${today?.dateLabel ?? todayStr}`,
+  description: pageDesc,
+  datePublished: "2026-07-21",
+  dateModified: todayStr,
+  author: { "@type": "Organization", name: "Tradle Unlimited" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: "What time does the Tradle answer change?", acceptedAnswer: { "@type": "Answer", text: "A new puzzle goes live at midnight UTC every day, and this page updates with the new Tradle answer shortly after. That's 8 PM Eastern or 5 PM Pacific the previous evening." } },
+    { "@type": "Question", name: "Is the Tradle answer the same for everyone?", acceptedAnswer: { "@type": "Answer", text: "Yes. The daily Tradle uses one worldwide answer per UTC day, so the answer shown here matches what every player sees on the official schedule." } },
+    { "@type": "Question", name: "How do I see the answer without spoiling the puzzle?", acceptedAnswer: { "@type": "Answer", text: "Use the hint ladder first: continent, then first letter, then the country's top export. The full answer stays hidden until you deliberately click to reveal it." } },
+    { "@type": "Question", name: "Can I find older Tradle answers?", acceptedAnswer: { "@type": "Answer", text: "Yes — the recent answers grid on this page lists the last nine days with each country's export chart. Older entries roll off as new puzzles arrive." } },
+    { "@type": "Question", name: "Is this an official Tradle site?", acceptedAnswer: { "@type": "Answer", text: "No. Tradle Unlimited is an unofficial fan site. The original Tradle is made by the OEC; our daily answer follows the same public schedule the game uses." } },
+    { "@type": "Question", name: "What if the answer looks wrong?", acceptedAnswer: { "@type": "Answer", text: "Answers come from the game's own public schedule, keyed to UTC dates. If your local date differs from the UTC date, check whether you're seeing yesterday's or tomorrow's puzzle." } },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Tradle Answer Today", item: "https://tradleunlimited.com/tradle-answer-today/" },
+  ],
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  path="/tradle-answer-today/"
+  schemas={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <main>
+    <!-- ============ 首屏：答案功能区 ============ -->
+    <section class="ans-hero">
+      <div class="wrap">
+        <h1>Tradle Answer Today — {today?.dateLabel ?? "Daily"}</h1>
+        <p class="ans-sub">
+          Spoiler-safe hints first, the full Tradle answer today one click away —
+          updated every day at midnight UTC.
+        </p>
+
+        {today ? (
+          <div class="ans-card ans-card-today">
+            <div class="ans-card-head">
+              <span class="ans-date">{today.date}</span>
+              <span class="ans-tag">Today's Puzzle</span>
+            </div>
+
+            <div class="hints">
+              <details class="hint">
+                <summary>Hint 1 — Continent</summary>
+                <p>The mystery country is in <strong>{today.continent}</strong>.</p>
+              </details>
+              <details class="hint">
+                <summary>Hint 2 — First letter</summary>
+                <p>Its name starts with <strong>{today.country.name[0]}</strong>.</p>
+              </details>
+              <details class="hint">
+                <summary>Hint 3 — Top export</summary>
+                <p>
+                  Its biggest export category is
+                  <strong>{today.topExport}</strong>{today.totalB && ` (total exports ${today.totalB})`}.
+                </p>
+              </details>
+            </div>
+
+            <details class="reveal">
+              <summary>▓▓ Click to reveal today's Tradle answer ▓▓</summary>
+              <div class="reveal-body">
+                <p class="reveal-name">{today.country.name}</p>
+                {today.country.oecKey && (
+                  <img
+                    src={`/treemaps/${today.country.oecKey}.svg`}
+                    alt={`Export treemap of ${today.country.name}`}
+                    width="780"
+                    height="546"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <a class="reveal-play" href="/">▶ Play today's puzzle yourself</a>
+              </div>
+            </details>
+          </div>
+        ) : (
+          <div class="ans-card ans-card-today">
+            <p style="margin:0">
+              Today's schedule entry isn't available yet — play
+              <a href="/">Tradle Unlimited</a> while we update.
+            </p>
+          </div>
+        )}
+
+        <div class="countdown" data-countdown>
+          <p class="countdown-label">Next Tradle puzzle unlocks in</p>
+          <div class="countdown-grid" aria-hidden="true">
+            <div><strong data-cd-h>–</strong><span>Hours</span></div>
+            <div><strong data-cd-m>–</strong><span>Minutes</span></div>
+            <div><strong data-cd-s>–</strong><span>Seconds</span></div>
+          </div>
+          <noscript><p>A new puzzle arrives at 00:00 UTC every day.</p></noscript>
+        </div>
+
+        <p class="ans-ctas">
+          <a class="btn-gold" href="/">▶ Play today's puzzle</a>
+          <a class="btn-ghost" href="/">♾ Practice Unlimited</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 往期答案卡片 ============ -->
+    <section class="ans-recent">
+      <div class="wrap">
+        <h2>Recent Tradle Answers</h2>
+        <p class="ans-recent-sub">
+          The last nine daily answers, each with its export fingerprint.
+        </p>
+        <div class="ans-grid">
+          {recent.map((a) => (
+            <article class="ans-card ans-card-past">
+              <span class="ans-date">{a.date}</span>
+              {a.country.oecKey && (
+                <img
+                  src={`/treemaps/${a.country.oecKey}.svg`}
+                  alt={`Export treemap of ${a.country.name}`}
+                  width="780"
+                  height="546"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <h3>{a.country.name}</h3>
+              <p class="ans-meta">Top export: {a.topExport}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEO 内容区 ============ -->
+    <div class="seo">
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-gold)"><span class="num">01</span>What Is the Tradle Answer Today?</h2>
+          <p class="definition">
+            The <strong>Tradle answer today</strong> is the single mystery country
+            that every player worldwide is trying to identify from its export
+            treemap — one shared answer per UTC day, revealed here with
+            spoiler-safe hints.
+          </p>
+          <p>
+            Tradle gives you six guesses to name a country from a chart of its
+            exports. When the chart stumps you, this page is the safety net: the
+            Tradle answer today, three graded hints, and the recent archive, all
+            in one place.
+          </p>
+          <p>
+            We publish the answer alongside the country's actual export chart,
+            so even when you look it up, you learn the pattern — and next time a
+            copper-heavy or cocoa-heavy treemap appears, you won't need us.
+          </p>
+          <p>
+            Unlike forum threads or social feeds where the Tradle answer today
+            arrives late, wrong, or wrapped in spoilers for other games, this
+            page is generated directly from the puzzle schedule the game itself
+            follows. One page, one purpose, zero noise.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-teal)"><span class="num">02</span>Reading Today's Answer Chart</h2>
+          <p>
+            When you reveal the Tradle answer today, we show the country's full
+            export treemap next to its name. That chart is worth ten seconds of
+            your attention, because it explains <em>why</em> the answer is what
+            it is.
+          </p>
+          <p>
+            Each colored block is a product category sized by its share of
+            exports. A single dominant block means a resource-driven economy; a
+            dense mosaic of small blocks means a diversified one. These are the
+            fingerprints the game is really testing you on.
+          </p>
+          <p>
+            The same goes for the recent answers grid — nine days of countries
+            with their charts side by side is a compact course in economic
+            geography. Skim it once a week and treemaps start reading like
+            flags.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-blue)"><span class="num">03</span>How Our Tradle Hints Work</h2>
+          <p>
+            Most players don't actually want the Tradle answer today handed to
+            them — they want a nudge. That's why the answer card uses a
+            three-step hint ladder instead of printing the country in plain text.
+          </p>
+
+          <h3>Hint 1 — The continent</h3>
+          <p>
+            The gentlest clue. Knowing the continent cuts 226 possible countries
+            down to a few dozen, but leaves all the satisfying deduction to you.
+          </p>
+
+          <h3>Hint 2 — The first letter</h3>
+          <p>
+            Combined with the continent, the first letter usually narrows the
+            field to a handful of candidates. This is the hint that most often
+            triggers the "of course!" moment.
+          </p>
+
+          <h3>Hint 3 — The top export</h3>
+          <p>
+            The strongest hint short of the name. A country's biggest export
+            category is its economic signature — if Hint 3 doesn't give it away,
+            the reveal button is right below.
+          </p>
+
+          <p>
+            Each hint sits in its own collapsed panel, so you can't accidentally
+            read further than you meant to. The full Tradle answer today stays
+            masked until you deliberately click it.
+          </p>
+          <p>
+            The ladder order mirrors how strong solvers actually think: place
+            the region first, shortlist by name, confirm with the economy. Climb
+            only as far as you need — most days, one rung is enough.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-coral)"><span class="num">04</span>When Does the Tradle Answer Change?</h2>
+          <p>
+            The puzzle rolls over at <strong>midnight UTC</strong>, and the
+            Tradle answer today changes with it. Because of time zones, "today"
+            might not match your local calendar:
+          </p>
+          <div class="table-scroll">
+            <table class="compare">
+              <thead>
+                <tr><th>Your location</th><th>New puzzle goes live</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>London (BST)</td><td>1:00 AM</td></tr>
+                <tr><td>New York (EDT)</td><td>8:00 PM the evening before</td></tr>
+                <tr><td>Los Angeles (PDT)</td><td>5:00 PM the evening before</td></tr>
+                <tr><td>Sydney (AEST)</td><td>10:00 AM</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            If the answer here doesn't match your game, you're almost certainly
+            straddling the UTC boundary — the countdown above shows exactly how
+            long the current answer remains valid.
+          </p>
+          <p>
+            A practical habit for late-evening players in the Americas: check
+            the date badge on the answer card before you trust it. If the badge
+            already shows tomorrow's date, the Tradle answer today for
+            <em>your</em> session is the previous entry in the recent answers
+            grid below it.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-moss)"><span class="num">05</span>How to Use Hints Without Spoiling the Fun</h2>
+          <p>
+            A daily streak is worth protecting, and looking up the Tradle answer
+            today doesn't have to end it. A workflow that keeps the game fun:
+          </p>
+          <ul>
+            <li><strong>Burn two guesses first.</strong> An anchor guess plus one correction teaches you more than any hint.</li>
+            <li><strong>Open Hint 1 only when stuck.</strong> Continent plus your distance clues usually solves it.</li>
+            <li><strong>Save the reveal for guess six.</strong> Losing a streak to stubbornness helps nobody — that's what this page is for.</li>
+            <li><strong>Study the treemap after.</strong> Win or lose, ten seconds with the answer's chart makes tomorrow easier.</li>
+          </ul>
+          <p>
+            If you find yourself here every single day, consider a few practice
+            rounds — our <a href="/#tips">Tradle strategy guide</a> covers the
+            signature exports that make charts readable at a glance.
+          </p>
+          <p>
+            And no, checking the Tradle answer today is not cheating. It's a
+            single-player puzzle; the only scoreboard is your own. Using a hint
+            to keep a 200-day streak alive beats abandoning the game in
+            frustration every time.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-plum)"><span class="num">06</span>How We Know the Answer Is Correct</h2>
+          <p>
+            The daily Tradle follows a public schedule of countries keyed to UTC
+            dates. This page reads the same schedule the game itself uses, so
+            the Tradle answer today shown here is the answer, not a guess or a
+            crowd report.
+          </p>
+          <p>
+            The export charts come from BACI, the harmonized customs dataset
+            maintained by CEPII covering trade between 200+ economies — the same
+            source behind the official game's treemaps. When the schedule
+            extends, this page extends with it automatically.
+          </p>
+          <p>
+            The update itself is automated: a scheduled job rebuilds this page
+            right after the UTC rollover, so the Tradle answer today is in place
+            before most players wake up. No manual posting, no waiting for
+            someone to solve it first, no transcription errors.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-gold)"><span class="num">07</span>More Than Answers: Learn the Patterns</h2>
+          <p>
+            Answer pages get you through today; pattern reading gets you through
+            every day after. Start with the
+            <a href="/how-to-play/">how to play Tradle guide</a> — rules, clue
+            math, and a worked example round — then drill with unlimited
+            practice puzzles.
+          </p>
+          <p>
+            After a week, you'll recognize that dominant copper means Chile,
+            cocoa means West Africa, and a wall of semiconductors means East
+            Asia. The Tradle answer today becomes something you check to
+            celebrate, not to survive.
+          </p>
+          <p>
+            A good weekly rhythm: play the daily first thing, run two or three
+            unlimited rounds when you miss, and skim the recent answers grid on
+            this page over the weekend. That loop turns a hint site into a
+            training program — and it costs you about ten minutes a week.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-teal)"><span class="num">08</span>Frequently Asked Questions</h2>
+          <div class="faq">
+            <details>
+              <summary><h3>What time does the Tradle answer change?</h3></summary>
+              <div><p>At midnight UTC every day, and this page updates with the new Tradle answer today shortly after. That's 8 PM Eastern or 5 PM Pacific the evening before.</p></div>
+            </details>
+            <details>
+              <summary><h3>Is the Tradle answer the same for everyone?</h3></summary>
+              <div><p>Yes — the daily game uses one worldwide answer per UTC day, so what you see here matches every player's puzzle on the official schedule.</p></div>
+            </details>
+            <details>
+              <summary><h3>How do I see the answer without spoiling the puzzle?</h3></summary>
+              <div><p>Climb the hint ladder — continent, first letter, top export — and only click the masked reveal if you still need it. Nothing is shown until you ask for it.</p></div>
+            </details>
+            <details>
+              <summary><h3>Can I find older Tradle answers?</h3></summary>
+              <div><p>The recent answers grid above lists the last nine days, each with its export chart. Older entries roll off as new puzzles arrive.</p></div>
+            </details>
+            <details>
+              <summary><h3>Is this an official Tradle site?</h3></summary>
+              <div><p>No — we're an unofficial fan site. The original game is by the OEC; read <a href="/what-is-tradle/">what is Tradle</a> for the full story.</p></div>
+            </details>
+            <details>
+              <summary><h3>What if the answer looks wrong?</h3></summary>
+              <div><p>Check the UTC boundary first: if it's evening in the Americas or morning in Asia-Pacific, your game may already be on a different UTC day than your calendar.</p></div>
+            </details>
+            <details>
+              <summary><h3>Is checking the Tradle answer today cheating?</h3></summary>
+              <div><p>It's a single-player puzzle, so the only standard is your own. Most players use the hint ladder to rescue a streak, then study the revealed chart so tomorrow needs no help at all.</p></div>
+            </details>
+            <details>
+              <summary><h3>Do the hints spoil other days' puzzles?</h3></summary>
+              <div><p>No. Every hint and reveal on this page refers only to the current UTC day, and past answers appear only in the clearly-labeled recent grid — nothing about future puzzles is shown.</p></div>
+            </details>
+          </div>
+
+          <div class="play-band">
+            <p>Got the Tradle answer today? Come earn tomorrow's.</p>
+            <a href="/">▶ Play Tradle Unlimited</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var h = document.querySelector("[data-cd-h]");
+      var m = document.querySelector("[data-cd-m]");
+      var s = document.querySelector("[data-cd-s]");
+      if (!h || !m || !s) return;
+      function tick() {
+        var now = new Date();
+        var next = new Date(now);
+        next.setUTCHours(24, 0, 0, 0);
+        var diff = Math.max(0, next.getTime() - now.getTime());
+        h.textContent = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        m.textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
+        s.textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+
+  <style>
+    .wrap {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* --- 首屏功能区 --- */
+    .ans-hero {
+      padding: 2rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .ans-hero h1 {
+      font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+      font-weight: 900;
+      margin: 0 0 0.4rem;
+    }
+
+    .ans-sub {
+      color: var(--fg-soft);
+      margin: 0 auto 1.5rem;
+      max-width: 560px;
+    }
+
+    .ans-card {
+      background: var(--bg);
+      border: 2px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      text-align: left;
+    }
+
+    .ans-card-today {
+      padding: 1.1rem 1.25rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .ans-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .ans-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--accent);
+      color: #1e2a38;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .ans-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--fg-soft);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hints {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hint {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .hint summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.55rem 0.8rem;
+      list-style: none;
+    }
+
+    .hint summary::-webkit-details-marker { display: none; }
+
+    .hint summary::before {
+      content: "▸ ";
+      color: var(--tm-teal);
+    }
+
+    .hint[open] summary::before { content: "▾ "; }
+
+    .hint p {
+      margin: 0;
+      padding: 0 0.8rem 0.6rem;
+    }
+
+    .reveal {
+      border-radius: var(--radius);
+    }
+
+    .reveal summary {
+      cursor: pointer;
+      list-style: none;
+      text-align: center;
+      background: var(--accent);
+      color: #1e2a38;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .reveal summary::-webkit-details-marker { display: none; }
+
+    .reveal[open] summary {
+      box-shadow: none;
+      transform: translateY(2px);
+    }
+
+    .reveal-body {
+      text-align: center;
+      padding-top: 1rem;
+    }
+
+    .reveal-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.8rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .reveal-body img {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .reveal-play {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* --- 倒计时 --- */
+    .countdown {
+      margin: 1.5rem auto 0;
+    }
+
+    .countdown-label {
+      color: var(--fg-soft);
+      font-size: 0.9rem;
+      margin: 0 0 0.5rem;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .countdown-grid div {
+      background: var(--bg-alt);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.9rem;
+      min-width: 72px;
+    }
+
+    .countdown-grid strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+    }
+
+    .countdown-grid span {
+      font-size: 0.7rem;
+      color: var(--fg-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .ans-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0 0;
+    }
+
+    .btn-gold,
+    .btn-ghost {
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #1e2a38;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .btn-ghost { color: var(--fg); }
+
+    /* --- 往期卡片 --- */
+    .ans-recent {
+      background: var(--bg-alt);
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+
+    .ans-recent h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+      margin: 0 0 0.3rem;
+    }
+
+    .ans-recent-sub {
+      color: var(--fg-soft);
+      margin: 0 0 1.25rem;
+    }
+
+    .ans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.9rem;
+      text-align: left;
+    }
+
+    .ans-card-past {
+      padding: 0.8rem;
+      border-width: 1.5px;
+      box-shadow: var(--shadow-hard);
+      transition: transform 0.12s ease;
+    }
+
+    .ans-card-past:hover { transform: translateY(-2px); }
+
+    .ans-card-past img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin: 0.55rem 0 0.5rem;
+    }
+
+    .ans-card-past h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 0 0 0.15rem;
+    }
+
+    .ans-meta {
+      font-size: 0.8rem;
+      color: var(--fg-soft);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</BaseLayout>
