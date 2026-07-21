@@ -15,8 +15,9 @@ import { hierarchy, treemap, treemapSquarify } from "d3-hierarchy";
 
 const IN_DIR = path.resolve("src/data/trade");
 const OUT_DIR = path.resolve("public/treemaps");
+// 视口比例对齐官方（高 = 宽 × 0.7），保证 1366×768 桌面首屏能容纳完整游戏卡片
 const W = 780;
-const H = 630;
+const H = 546;
 
 /**
  * HS92 21 个 Section 的配色。

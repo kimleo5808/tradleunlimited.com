@@ -222,7 +222,7 @@ export default function Game() {
             src={treemapSrc(target)}
             alt="Export treemap of the mystery country"
             width="780"
-            height="630"
+            height="546"
             decoding="async"
           />
         ) : (

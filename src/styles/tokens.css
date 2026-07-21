@@ -17,6 +17,8 @@
   --tm-plum: #8e6c9e;
   --tm-moss: #7a8b5a;
   --line: #d8d0bf;
+  /* 正文链接色：比 --tm-blue 深，保证纸底上对比度 ≥4.5:1（WCAG AA） */
+  --link: #2d5c8f;
 
   /* 语义别名 */
   --bg: var(--paper);
@@ -53,6 +55,7 @@
   --ink: #e8e4d8;
   --ink-soft: #9aa4ae;
   --line: #333d49;
+  --link: #7fabd9;
   color-scheme: dark;
 }
 
@@ -63,6 +66,7 @@
     --ink: #e8e4d8;
     --ink-soft: #9aa4ae;
     --line: #333d49;
+    --link: #7fabd9;
     color-scheme: dark;
   }
 }
@@ -106,7 +110,7 @@ h4 {
 }
 
 a {
-  color: var(--tm-blue);
+  color: var(--link);
   text-underline-offset: 2px;
 }
 

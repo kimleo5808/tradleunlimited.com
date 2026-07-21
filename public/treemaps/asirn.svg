@@ -1,118 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 630" role="img" aria-label="Export treemap">
-<rect width="780" height="630" fill="#ffffff"/>
-<rect x="0.0" y="0.0" width="286.1" height="286.7" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
-<text x="143.1" y="136.4" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Plastics &amp; articles the…</text>
-<text x="143.1" y="160.6" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">17%</text>
-<rect x="0.0" y="287.7" width="286.1" height="180.9" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<text x="143.1" y="371.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Ores, Slag and Ash</text>
-<text x="143.1" y="395.4" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">11%</text>
-<rect x="0.0" y="469.7" width="286.1" height="160.3" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<text x="143.1" y="542.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Mineral Fuels, Oils, Wa…</text>
-<text x="143.1" y="567.1" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">9.4%</text>
-<rect x="287.1" y="0.0" width="191.4" height="223.8" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<text x="382.8" y="104.9" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Organic chemica…</text>
-<text x="382.8" y="129.1" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">8.8%</text>
-<rect x="479.5" y="0.0" width="160.4" height="223.8" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<text x="559.7" y="105.7" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="17.8" fill="#ffffff">Edible fruits,…</text>
-<text x="559.7" y="127.3" text-anchor="middle" font-family="sans-serif" font-size="14.6" fill="#ffffff" fill-opacity="0.9">7.4%</text>
-<rect x="640.9" y="0.0" width="139.1" height="223.8" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="710.4" y="106.5" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="15.5" fill="#ffffff">Iron &amp; steel</text>
-<text x="710.4" y="125.2" text-anchor="middle" font-family="sans-serif" font-size="12.7" fill="#ffffff" fill-opacity="0.9">6.4%</text>
-<rect x="287.1" y="224.8" width="167.5" height="169.5" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="370.9" y="303.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.6" fill="#ffffff">Copper articles</text>
-<text x="370.9" y="325.6" text-anchor="middle" font-family="sans-serif" font-size="15.3" fill="#ffffff" fill-opacity="0.9">5.8%</text>
-<rect x="287.1" y="395.3" width="167.5" height="125.7" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="370.9" y="451.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.6" fill="#ffffff">Aluminum artic…</text>
-<text x="370.9" y="474.2" text-anchor="middle" font-family="sans-serif" font-size="15.3" fill="#ffffff" fill-opacity="0.9">4.3%</text>
-<rect x="287.1" y="522.0" width="167.5" height="108.0" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<text x="370.9" y="569.5" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.6" fill="#ffffff">Salt, sulphur,…</text>
-<text x="370.9" y="592.0" text-anchor="middle" font-family="sans-serif" font-size="15.3" fill="#ffffff" fill-opacity="0.9">3.7%</text>
-<rect x="455.7" y="224.8" width="93.8" height="131.0" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<text x="502.6" y="286.7" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.4" fill="#ffffff">Live animals</text>
-<text x="502.6" y="299.3" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#ffffff" fill-opacity="0.9">2.5%</text>
-<rect x="550.5" y="224.8" width="92.7" height="131.0" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="596.8" y="286.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.3" fill="#ffffff">Zinc articles</text>
-<text x="596.8" y="299.2" text-anchor="middle" font-family="sans-serif" font-size="8.4" fill="#ffffff" fill-opacity="0.9">2.5%</text>
-<rect x="644.1" y="224.8" width="77.2" height="131.0" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<text x="682.8" y="286.9" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Edible veget…</text>
-<text x="682.8" y="299.0" text-anchor="middle" font-family="sans-serif" font-size="8.2" fill="#ffffff" fill-opacity="0.9">2.1%</text>
-<rect x="722.4" y="224.8" width="57.6" height="131.0" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="455.7" y="356.9" width="94.6" height="76.7" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
-<text x="503.0" y="391.5" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.5" fill="#ffffff">Ceramic produc…</text>
-<text x="503.0" y="404.3" text-anchor="middle" font-family="sans-serif" font-size="8.6" fill="#ffffff" fill-opacity="0.9">1.5%</text>
-<rect x="455.7" y="434.5" width="94.6" height="70.8" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<text x="503.0" y="466.3" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.5" fill="#ffffff">Preparations o…</text>
-<text x="503.0" y="479.0" text-anchor="middle" font-family="sans-serif" font-size="8.6" fill="#ffffff" fill-opacity="0.9">1.4%</text>
-<rect x="455.7" y="506.3" width="94.6" height="65.9" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<text x="503.0" y="535.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.5" fill="#ffffff">Fish, Crustace…</text>
-<text x="503.0" y="548.3" text-anchor="middle" font-family="sans-serif" font-size="8.6" fill="#ffffff" fill-opacity="0.9">1.3%</text>
-<rect x="455.7" y="573.2" width="94.6" height="56.8" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="551.3" y="356.9" width="63.5" height="84.0" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="615.7" y="356.9" width="54.9" height="84.0" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="671.7" y="356.9" width="54.6" height="84.0" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="727.2" y="356.9" width="52.8" height="84.0" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
-<rect x="551.3" y="441.9" width="63.3" height="53.5" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="551.3" y="496.4" width="63.3" height="48.9" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="551.3" y="546.3" width="63.3" height="43.8" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
-<rect x="551.3" y="591.1" width="63.3" height="38.9" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="615.5" y="441.9" width="42.9" height="54.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="659.5" y="441.9" width="38.2" height="54.7" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="698.7" y="441.9" width="28.9" height="54.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="728.6" y="441.9" width="26.1" height="54.7" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="755.6" y="441.9" width="24.4" height="54.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="615.5" y="497.6" width="42.8" height="29.7" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
-<rect x="615.5" y="528.3" width="42.8" height="27.5" fill="#EFA0A6" stroke="#ffffff" stroke-width="1"/>
-<rect x="615.5" y="556.8" width="42.8" height="24.4" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="615.5" y="582.2" width="42.8" height="23.6" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="615.5" y="606.7" width="42.8" height="23.3" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="659.4" y="497.6" width="25.6" height="35.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="686.0" y="497.6" width="25.5" height="35.4" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
-<rect x="712.5" y="497.6" width="22.6" height="35.4" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="736.1" y="497.6" width="22.2" height="35.4" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="759.3" y="497.6" width="20.7" height="35.4" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="659.4" y="534.1" width="34.2" height="20.4" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="659.4" y="555.4" width="34.2" height="20.2" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="659.4" y="576.6" width="34.2" height="17.8" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="659.4" y="595.4" width="34.2" height="16.9" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="659.4" y="613.3" width="34.2" height="16.7" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="694.6" y="534.1" width="19.0" height="28.1" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="714.6" y="534.1" width="16.3" height="28.1" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="732.0" y="534.1" width="15.4" height="28.1" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
-<rect x="748.4" y="534.1" width="15.4" height="28.1" fill="#C6A07A" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.7" y="534.1" width="15.3" height="28.1" fill="#5BC6C6" stroke="#ffffff" stroke-width="1"/>
-<rect x="694.6" y="563.1" width="23.6" height="17.7" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="694.6" y="581.8" width="23.6" height="16.5" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="694.6" y="599.3" width="23.6" height="15.7" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="694.6" y="615.9" width="23.6" height="14.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.2" y="563.1" width="15.6" height="21.3" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="735.8" y="563.1" width="15.3" height="21.3" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="752.1" y="563.1" width="15.2" height="21.3" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="768.3" y="563.1" width="11.7" height="21.3" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.2" y="585.4" width="21.6" height="11.3" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.2" y="597.7" width="21.6" height="11.0" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.2" y="609.8" width="21.6" height="9.8" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.2" y="620.5" width="21.6" height="9.5" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="741.8" y="585.4" width="10.8" height="18.7" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="753.6" y="585.4" width="8.6" height="18.7" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="763.2" y="585.4" width="8.4" height="18.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="772.6" y="585.4" width="7.4" height="18.7" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="741.8" y="605.1" width="11.1" height="11.8" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="741.8" y="617.9" width="11.1" height="5.7" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="741.8" y="624.6" width="11.1" height="5.4" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="753.9" y="605.1" width="9.6" height="6.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="753.9" y="612.2" width="9.6" height="5.9" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="753.9" y="619.1" width="9.6" height="5.0" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="753.9" y="625.2" width="9.6" height="4.8" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.5" y="605.1" width="5.3" height="8.1" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="770.8" y="605.1" width="4.7" height="8.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="776.5" y="605.1" width="3.5" height="8.1" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.5" y="614.2" width="4.6" height="5.9" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="770.1" y="614.2" width="4.5" height="5.9" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="775.6" y="614.2" width="4.4" height="5.9" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.5" y="621.1" width="5.0" height="4.7" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.5" y="626.7" width="5.0" height="3.3" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="770.6" y="621.1" width="4.6" height="2.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="770.6" y="624.5" width="4.6" height="2.3" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="770.6" y="627.8" width="4.6" height="2.2" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="776.1" y="621.1" width="2.4" height="3.9" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 546" role="img" aria-label="Export treemap">
+<rect width="780" height="546" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="286.1" height="248.4" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
+<text x="143.1" y="117.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Plastics &amp; articles the…</text>
+<text x="143.1" y="141.4" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">17%</text>
+<rect x="0.0" y="249.4" width="286.1" height="156.7" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
+<text x="143.1" y="320.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Ores, Slag and Ash</text>
+<text x="143.1" y="345.0" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">11%</text>
+<rect x="0.0" y="407.2" width="286.1" height="138.8" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
+<text x="143.1" y="469.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Mineral Fuels, Oils, Wa…</text>
+<text x="143.1" y="493.8" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">9.4%</text>
+<rect x="287.1" y="0.0" width="151.8" height="244.3" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<text x="363.0" y="116.3" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="16.9" fill="#ffffff">Organic chemic…</text>
+<text x="363.0" y="136.7" text-anchor="middle" font-family="sans-serif" font-size="13.8" fill="#ffffff" fill-opacity="0.9">8.8%</text>
+<rect x="440.0" y="0.0" width="127.2" height="244.3" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<text x="503.6" y="117.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="14.1" fill="#ffffff">Edible fruits,…</text>
+<text x="503.6" y="134.3" text-anchor="middle" font-family="sans-serif" font-size="11.6" fill="#ffffff" fill-opacity="0.9">7.4%</text>
+<rect x="568.2" y="0.0" width="110.3" height="244.3" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<text x="623.3" y="117.9" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.3" fill="#ffffff">Iron &amp; steel</text>
+<text x="623.3" y="132.7" text-anchor="middle" font-family="sans-serif" font-size="10.1" fill="#ffffff" fill-opacity="0.9">6.4%</text>
+<rect x="679.5" y="0.0" width="100.5" height="244.3" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<text x="729.7" y="118.3" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="11.2" fill="#ffffff">Copper articles</text>
+<text x="729.7" y="131.8" text-anchor="middle" font-family="sans-serif" font-size="9.2" fill="#ffffff" fill-opacity="0.9">5.8%</text>
+<rect x="287.1" y="245.3" width="149.1" height="122.3" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<text x="361.7" y="300.7" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="16.6" fill="#ffffff">Aluminum artic…</text>
+<text x="361.7" y="320.7" text-anchor="middle" font-family="sans-serif" font-size="13.6" fill="#ffffff" fill-opacity="0.9">4.3%</text>
+<rect x="287.1" y="368.6" width="149.1" height="105.1" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
+<text x="361.7" y="415.4" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="16.6" fill="#ffffff">Salt, sulphur,…</text>
+<text x="361.7" y="435.4" text-anchor="middle" font-family="sans-serif" font-size="13.6" fill="#ffffff" fill-opacity="0.9">3.7%</text>
+<rect x="287.1" y="474.7" width="149.1" height="71.3" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<text x="361.7" y="504.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="16.6" fill="#ffffff">Live animals</text>
+<text x="361.7" y="524.6" text-anchor="middle" font-family="sans-serif" font-size="13.6" fill="#ffffff" fill-opacity="0.9">2.5%</text>
+<rect x="437.2" y="245.3" width="107.8" height="97.5" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<text x="491.1" y="289.9" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.0" fill="#ffffff">Zinc articles</text>
+<text x="491.1" y="304.4" text-anchor="middle" font-family="sans-serif" font-size="9.8" fill="#ffffff" fill-opacity="0.9">2.5%</text>
+<rect x="437.2" y="343.9" width="107.8" height="81.3" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<text x="491.1" y="380.3" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.0" fill="#ffffff">Edible vegetab…</text>
+<text x="491.1" y="394.8" text-anchor="middle" font-family="sans-serif" font-size="9.8" fill="#ffffff" fill-opacity="0.9">2.1%</text>
+<rect x="437.2" y="426.2" width="107.8" height="60.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<text x="491.1" y="452.3" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.0" fill="#ffffff">Inorganic chem…</text>
+<text x="491.1" y="466.8" text-anchor="middle" font-family="sans-serif" font-size="9.8" fill="#ffffff" fill-opacity="0.9">1.6%</text>
+<rect x="437.2" y="487.8" width="107.8" height="58.2" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
+<text x="491.1" y="521.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.0" fill="#ffffff">Ceramic produc…</text>
+<rect x="546.1" y="245.3" width="65.4" height="88.5" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="612.5" y="245.3" width="60.9" height="88.5" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="674.4" y="245.3" width="52.5" height="88.5" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="727.9" y="245.3" width="52.1" height="88.5" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="546.1" y="334.8" width="70.7" height="56.5" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="546.1" y="392.3" width="70.7" height="56.1" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="546.1" y="449.4" width="70.7" height="54.3" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
+<rect x="546.1" y="504.7" width="70.7" height="41.3" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="617.8" y="334.8" width="46.2" height="58.0" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="664.9" y="334.8" width="41.4" height="58.0" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
+<rect x="707.3" y="334.8" width="36.7" height="58.0" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="745.0" y="334.8" width="35.0" height="58.0" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="617.8" y="393.8" width="44.9" height="40.2" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="617.8" y="435.0" width="44.9" height="30.5" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="617.8" y="466.5" width="44.9" height="27.5" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="617.8" y="495.0" width="44.9" height="25.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="617.8" y="521.6" width="44.9" height="24.4" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
+<rect x="663.7" y="393.8" width="25.8" height="39.4" fill="#EFA0A6" stroke="#ffffff" stroke-width="1"/>
+<rect x="690.5" y="393.8" width="22.8" height="39.4" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="714.3" y="393.8" width="22.1" height="39.4" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="737.4" y="393.8" width="21.8" height="39.4" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="760.2" y="393.8" width="19.8" height="39.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="663.7" y="434.3" width="31.4" height="24.9" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
+<rect x="663.7" y="460.1" width="31.4" height="22.0" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="663.7" y="483.1" width="31.4" height="21.6" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="663.7" y="505.7" width="31.4" height="20.2" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="663.7" y="526.9" width="31.4" height="19.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="696.1" y="434.3" width="18.5" height="32.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="715.6" y="434.3" width="16.3" height="32.1" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="733.0" y="434.3" width="15.5" height="32.1" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="749.5" y="434.3" width="15.3" height="32.1" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="765.8" y="434.3" width="14.2" height="32.1" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="696.1" y="467.4" width="25.0" height="15.8" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
+<rect x="696.1" y="484.2" width="25.0" height="14.9" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
+<rect x="696.1" y="500.1" width="25.0" height="14.8" fill="#C6A07A" stroke="#ffffff" stroke-width="1"/>
+<rect x="696.1" y="515.9" width="25.0" height="14.8" fill="#5BC6C6" stroke="#ffffff" stroke-width="1"/>
+<rect x="696.1" y="531.7" width="25.0" height="14.3" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="722.1" y="467.4" width="15.0" height="22.3" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="738.2" y="467.4" width="14.3" height="22.3" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="753.4" y="467.4" width="12.8" height="22.3" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="767.2" y="467.4" width="12.8" height="22.3" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="722.1" y="490.7" width="18.8" height="14.9" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="722.1" y="506.6" width="18.8" height="14.8" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="722.1" y="522.4" width="18.8" height="11.4" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="722.1" y="534.8" width="18.8" height="11.2" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.9" y="490.7" width="13.1" height="15.7" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
+<rect x="756.1" y="490.7" width="11.6" height="15.7" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
+<rect x="768.7" y="490.7" width="11.3" height="15.7" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.9" y="507.4" width="10.7" height="16.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="753.7" y="507.4" width="8.5" height="16.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="763.2" y="507.4" width="8.4" height="16.1" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="772.6" y="507.4" width="7.4" height="16.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.9" y="524.5" width="11.0" height="10.1" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.9" y="535.6" width="11.0" height="4.8" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="741.9" y="541.4" width="11.0" height="4.6" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="754.0" y="524.5" width="9.6" height="5.2" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="754.0" y="530.7" width="9.6" height="5.0" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="754.0" y="536.7" width="9.6" height="4.2" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="754.0" y="541.9" width="9.6" height="4.1" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="764.6" y="524.5" width="5.3" height="6.9" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
+<rect x="770.8" y="524.5" width="4.6" height="6.9" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="776.5" y="524.5" width="3.5" height="6.9" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
+<rect x="764.6" y="532.4" width="5.7" height="4.0" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="764.6" y="537.3" width="5.7" height="3.9" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="764.6" y="542.2" width="5.7" height="3.8" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="771.3" y="532.4" width="4.5" height="4.4" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
+<rect x="776.8" y="532.4" width="3.2" height="4.4" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="771.3" y="537.7" width="4.2" height="2.1" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="771.3" y="540.9" width="4.2" height="2.1" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="771.3" y="544.0" width="4.2" height="2.0" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="776.5" y="537.7" width="2.2" height="3.6" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
 </svg>

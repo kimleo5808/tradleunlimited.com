@@ -1,84 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 630" role="img" aria-label="Export treemap">
-<rect width="780" height="630" fill="#ffffff"/>
-<rect x="0.0" y="0.0" width="401.1" height="429.7" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<text x="200.5" y="207.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Tobacco &amp; substitutes</text>
-<text x="200.5" y="232.1" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">35%</text>
-<rect x="0.0" y="430.7" width="401.1" height="199.3" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<text x="200.5" y="523.3" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Ores, Slag and Ash</text>
-<text x="200.5" y="547.6" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">16%</text>
-<rect x="402.1" y="0.0" width="212.0" height="309.1" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="508.1" y="147.5" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Nickel articles</text>
-<text x="508.1" y="171.8" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">13%</text>
-<rect x="615.1" y="0.0" width="164.9" height="309.1" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<text x="697.5" y="148.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.3" fill="#ffffff">Beverages, spi…</text>
-<text x="697.5" y="170.3" text-anchor="middle" font-family="sans-serif" font-size="15.0" fill="#ffffff" fill-opacity="0.9">10%</text>
-<rect x="402.1" y="310.1" width="163.8" height="170.4" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
-<text x="484.0" y="388.9" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.2" fill="#ffffff">Wood, wood art…</text>
-<text x="484.0" y="410.9" text-anchor="middle" font-family="sans-serif" font-size="14.9" fill="#ffffff" fill-opacity="0.9">5.7%</text>
-<rect x="402.1" y="481.4" width="163.8" height="148.6" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<text x="484.0" y="549.4" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.2" fill="#ffffff">Fish, Crustace…</text>
-<text x="484.0" y="571.4" text-anchor="middle" font-family="sans-serif" font-size="14.9" fill="#ffffff" fill-opacity="0.9">5.0%</text>
-<rect x="566.9" y="310.1" width="74.9" height="115.3" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="604.4" y="364.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Copper arti…</text>
-<text x="604.4" y="376.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" fill="#ffffff" fill-opacity="0.9">1.8%</text>
-<rect x="642.8" y="310.1" width="73.7" height="115.3" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<text x="679.7" y="364.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Pharmaceuti…</text>
-<text x="679.7" y="376.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" fill="#ffffff" fill-opacity="0.9">1.8%</text>
-<rect x="717.5" y="310.1" width="62.5" height="115.3" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="566.9" y="426.4" width="89.7" height="68.4" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<text x="611.8" y="457.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Sugars &amp; confe…</text>
-<text x="611.8" y="469.2" text-anchor="middle" font-family="sans-serif" font-size="8.2" fill="#ffffff" fill-opacity="0.9">1.3%</text>
-<rect x="566.9" y="495.8" width="89.7" height="67.7" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<text x="611.8" y="526.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Mineral Fuels,…</text>
-<text x="611.8" y="538.2" text-anchor="middle" font-family="sans-serif" font-size="8.2" fill="#ffffff" fill-opacity="0.9">1.3%</text>
-<rect x="566.9" y="564.4" width="89.7" height="65.6" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="611.8" y="593.7" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Iron &amp; steel</text>
-<text x="611.8" y="605.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" fill="#ffffff" fill-opacity="0.9">1.2%</text>
-<rect x="657.6" y="426.4" width="46.3" height="85.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="704.9" y="426.4" width="38.9" height="85.4" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<rect x="744.8" y="426.4" width="35.2" height="85.4" fill="#C6A07A" stroke="#ffffff" stroke-width="1"/>
-<rect x="657.6" y="512.8" width="48.3" height="36.9" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="657.6" y="550.7" width="48.3" height="32.4" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="657.6" y="584.1" width="48.3" height="23.5" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="657.6" y="608.6" width="48.3" height="21.4" fill="#5BC6C6" stroke="#ffffff" stroke-width="1"/>
-<rect x="706.9" y="512.8" width="24.7" height="33.4" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="732.6" y="512.8" width="24.2" height="33.4" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="757.8" y="512.8" width="22.2" height="33.4" fill="#EFA0A6" stroke="#ffffff" stroke-width="1"/>
-<rect x="706.9" y="547.1" width="20.7" height="34.2" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="728.6" y="547.1" width="19.9" height="34.2" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="749.5" y="547.1" width="15.7" height="34.2" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="766.2" y="547.1" width="13.8" height="34.2" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="706.9" y="582.4" width="24.4" height="18.0" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="706.9" y="601.4" width="24.4" height="15.1" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="706.9" y="617.6" width="24.4" height="12.4" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
-<rect x="732.3" y="582.4" width="18.8" height="13.0" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
-<rect x="732.3" y="596.4" width="18.8" height="12.8" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="732.3" y="610.2" width="18.8" height="10.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="732.3" y="621.9" width="18.8" height="8.1" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="752.1" y="582.4" width="9.3" height="13.8" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="762.4" y="582.4" width="9.2" height="13.8" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="772.6" y="582.4" width="7.4" height="13.8" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="752.1" y="597.2" width="7.1" height="10.2" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="760.2" y="597.2" width="6.4" height="10.2" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
-<rect x="767.6" y="597.2" width="5.9" height="10.2" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="774.5" y="597.2" width="5.5" height="10.2" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="752.1" y="608.4" width="8.4" height="6.7" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="752.1" y="616.1" width="8.4" height="6.5" fill="#C65B5B" stroke="#ffffff" stroke-width="1"/>
-<rect x="752.1" y="623.6" width="8.4" height="6.4" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="761.5" y="608.4" width="6.0" height="6.6" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="768.5" y="608.4" width="6.0" height="6.6" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="775.4" y="608.4" width="4.6" height="6.6" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="761.5" y="616.0" width="5.8" height="4.5" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
-<rect x="761.5" y="621.6" width="5.8" height="4.2" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="761.5" y="626.8" width="5.8" height="3.2" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="768.3" y="616.0" width="3.9" height="4.6" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="773.1" y="616.0" width="3.2" height="4.6" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
-<rect x="777.3" y="616.0" width="2.7" height="4.6" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="768.3" y="621.7" width="4.7" height="2.6" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="768.3" y="625.3" width="4.7" height="2.0" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="768.3" y="628.3" width="4.7" height="1.7" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="774.0" y="621.7" width="1.4" height="3.6" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
-<rect x="776.3" y="621.7" width="1.3" height="3.6" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
-<rect x="778.7" y="621.7" width="1.3" height="3.6" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="774.0" y="626.2" width="1.9" height="1.9" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 546" role="img" aria-label="Export treemap">
+<rect width="780" height="546" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="401.1" height="372.3" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<text x="200.5" y="179.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Tobacco &amp; substitutes</text>
+<text x="200.5" y="203.4" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">35%</text>
+<rect x="0.0" y="373.3" width="401.1" height="172.7" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
+<text x="200.5" y="452.7" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Ores, Slag and Ash</text>
+<text x="200.5" y="476.9" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">16%</text>
+<rect x="402.1" y="0.0" width="212.0" height="267.8" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<text x="508.1" y="126.9" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Nickel articles</text>
+<text x="508.1" y="151.1" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">13%</text>
+<rect x="615.1" y="0.0" width="164.9" height="267.8" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<text x="697.5" y="127.5" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.3" fill="#ffffff">Beverages, spi…</text>
+<text x="697.5" y="149.7" text-anchor="middle" font-family="sans-serif" font-size="15.0" fill="#ffffff" fill-opacity="0.9">10%</text>
+<rect x="402.1" y="268.8" width="163.8" height="147.6" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
+<text x="484.0" y="336.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.2" fill="#ffffff">Wood, wood art…</text>
+<text x="484.0" y="358.2" text-anchor="middle" font-family="sans-serif" font-size="14.9" fill="#ffffff" fill-opacity="0.9">5.7%</text>
+<rect x="402.1" y="417.4" width="163.8" height="128.6" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<text x="484.0" y="475.3" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="18.2" fill="#ffffff">Fish, Crustace…</text>
+<text x="484.0" y="497.4" text-anchor="middle" font-family="sans-serif" font-size="14.9" fill="#ffffff" fill-opacity="0.9">5.0%</text>
+<rect x="566.9" y="268.8" width="74.9" height="99.8" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<text x="604.4" y="315.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Copper arti…</text>
+<text x="604.4" y="327.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" fill="#ffffff" fill-opacity="0.9">1.8%</text>
+<rect x="642.8" y="268.8" width="73.7" height="99.8" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<text x="679.7" y="315.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Pharmaceuti…</text>
+<text x="679.7" y="327.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" fill="#ffffff" fill-opacity="0.9">1.8%</text>
+<rect x="717.5" y="268.8" width="62.5" height="99.8" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="566.9" y="369.6" width="89.7" height="59.2" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<text x="611.8" y="402.7" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Sugars &amp; confe…</text>
+<rect x="566.9" y="429.8" width="89.7" height="58.5" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
+<text x="611.8" y="462.5" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Mineral Fuels,…</text>
+<rect x="566.9" y="489.3" width="89.7" height="56.7" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<text x="611.8" y="521.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="10.0" fill="#ffffff">Iron &amp; steel</text>
+<rect x="657.6" y="369.6" width="46.3" height="73.9" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="704.9" y="369.6" width="38.9" height="73.9" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
+<rect x="744.8" y="369.6" width="35.2" height="73.9" fill="#C6A07A" stroke="#ffffff" stroke-width="1"/>
+<rect x="657.6" y="444.5" width="48.3" height="31.9" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="657.6" y="477.4" width="48.3" height="28.0" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="657.6" y="506.4" width="48.3" height="20.2" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="657.6" y="527.6" width="48.3" height="18.4" fill="#5BC6C6" stroke="#ffffff" stroke-width="1"/>
+<rect x="706.9" y="444.5" width="24.7" height="28.8" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="732.6" y="444.5" width="24.2" height="28.8" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="757.8" y="444.5" width="22.2" height="28.8" fill="#EFA0A6" stroke="#ffffff" stroke-width="1"/>
+<rect x="706.9" y="474.3" width="30.2" height="20.3" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="706.9" y="495.6" width="30.2" height="19.5" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="706.9" y="516.1" width="30.2" height="15.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="706.9" y="532.5" width="30.2" height="13.5" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="738.0" y="474.3" width="15.8" height="23.9" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="754.9" y="474.3" width="13.3" height="23.9" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="769.1" y="474.3" width="10.9" height="23.9" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
+<rect x="738.0" y="499.2" width="11.4" height="18.4" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
+<rect x="750.4" y="499.2" width="11.2" height="18.4" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
+<rect x="762.6" y="499.2" width="9.4" height="18.4" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="773.0" y="499.2" width="7.0" height="18.4" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="738.0" y="518.7" width="12.1" height="9.1" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="738.0" y="528.7" width="12.1" height="9.0" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="738.0" y="538.8" width="12.1" height="7.2" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
+<rect x="751.1" y="518.7" width="8.9" height="7.0" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="751.1" y="526.6" width="8.9" height="6.3" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
+<rect x="751.1" y="533.9" width="8.9" height="5.7" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
+<rect x="751.1" y="540.6" width="8.9" height="5.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="761.0" y="518.7" width="5.8" height="8.2" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="767.8" y="518.7" width="5.6" height="8.2" fill="#C65B5B" stroke="#ffffff" stroke-width="1"/>
+<rect x="774.5" y="518.7" width="5.5" height="8.2" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="761.0" y="527.9" width="7.5" height="4.5" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
+<rect x="761.0" y="533.3" width="7.5" height="4.5" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="761.0" y="538.8" width="7.5" height="3.4" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="761.0" y="543.2" width="7.5" height="2.8" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
+<rect x="769.5" y="527.9" width="3.5" height="5.9" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="773.9" y="527.9" width="2.6" height="5.9" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="777.6" y="527.9" width="2.4" height="5.9" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
+<rect x="769.5" y="534.8" width="3.2" height="3.9" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
+<rect x="773.6" y="534.8" width="2.7" height="3.9" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
+<rect x="777.3" y="534.8" width="2.7" height="3.9" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="769.5" y="539.6" width="2.8" height="2.9" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="769.5" y="543.5" width="2.8" height="2.5" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
+<rect x="773.3" y="539.6" width="2.8" height="1.5" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
+<rect x="773.3" y="542.1" width="2.8" height="1.5" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
+<rect x="773.3" y="544.6" width="2.8" height="1.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
+<rect x="777.1" y="539.6" width="1.4" height="2.0" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
 </svg>
