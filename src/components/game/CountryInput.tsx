@@ -1,8 +1,10 @@
 /**
- * 国家输入框 + 自动补全（前缀优先，↑↓ 选择，Enter 提交，Esc 关闭）
+ * 国家输入框 + 自动补全
+ * - 聚焦即弹全量国家列表（带 iso2 代码，滚动浏览），输入时过滤
+ * - ↑↓ 选择，Enter 提交，Esc 关闭
  */
-import { useEffect, useRef, useState } from "preact/hooks";
-import { suggestCountries, type Country } from "../../lib/countries";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { countries, suggestCountries, type Country } from "../../lib/countries";
 
 interface Props {
   disabled: boolean;
@@ -16,6 +18,12 @@ export function CountryInput({ disabled, onSubmit }: Props) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  const allSorted = useMemo(
+    () => [...countries].sort((a, b) => a.name.localeCompare(b.name)),
+    []
+  );
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -25,12 +33,30 @@ export function CountryInput({ disabled, onSubmit }: Props) {
     return () => document.removeEventListener("click", onDocClick);
   }, []);
 
+  // 键盘导航时保持选中项在可视区
+  useEffect(() => {
+    if (active < 0) return;
+    listRef.current
+      ?.children[active]?.scrollIntoView({ block: "nearest" });
+  }, [active]);
+
+  const showList = (v: string) => {
+    if (v.trim()) {
+      const s = suggestCountries(v, 8);
+      setItems(s);
+      setActive(s.length ? 0 : -1);
+      setOpen(s.length > 0);
+    } else {
+      // 空输入：浏览模式，全量列表，不预选（防误提交）
+      setItems(allSorted);
+      setActive(-1);
+      setOpen(true);
+    }
+  };
+
   const update = (v: string) => {
     setValue(v);
-    const s = v.trim() ? suggestCountries(v, 5) : [];
-    setItems(s);
-    setActive(s.length ? 0 : -1);
-    setOpen(s.length > 0);
+    showList(v);
   };
 
   const submit = (name?: string) => {
@@ -51,7 +77,7 @@ export function CountryInput({ disabled, onSubmit }: Props) {
       setOpen(true);
     } else if (e.key === "ArrowUp" && items.length) {
       e.preventDefault();
-      setActive((a) => (a - 1 + items.length) % items.length);
+      setActive((a) => (a <= 0 ? items.length - 1 : a - 1));
       setOpen(true);
     } else if (e.key === "Enter") {
       e.preventDefault();
@@ -79,6 +105,7 @@ export function CountryInput({ disabled, onSubmit }: Props) {
           role="combobox"
           aria-autocomplete="list"
           onInput={(e) => update((e.target as HTMLInputElement).value)}
+          onFocus={() => showList(value)}
           onKeyDown={onKeyDown}
         />
         <button
@@ -91,7 +118,7 @@ export function CountryInput({ disabled, onSubmit }: Props) {
         </button>
       </div>
       {open && (
-        <ul class="tu-suggest" role="listbox">
+        <ul class="tu-suggest" role="listbox" ref={listRef}>
           {items.map((c, i) => (
             <li
               key={c.code}
@@ -101,6 +128,7 @@ export function CountryInput({ disabled, onSubmit }: Props) {
               onMouseEnter={() => setActive(i)}
               onClick={() => submit(c.name)}
             >
+              <span class="tu-suggest-code" aria-hidden="true">{c.code}</span>
               {c.name}
             </li>
           ))}

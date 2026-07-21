@@ -272,12 +272,29 @@
   border: 1.5px solid var(--fg);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
+  max-height: min(300px, 42vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .tu-suggest-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
   padding: 0.4rem 0.6rem;
   border-radius: 4px;
   cursor: pointer;
+}
+
+.tu-suggest-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg-soft);
+  min-width: 1.6em;
+}
+
+.tu-suggest-active .tu-suggest-code {
+  color: inherit;
 }
 
 .tu-suggest-active {
