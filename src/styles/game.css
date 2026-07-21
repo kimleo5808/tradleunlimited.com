@@ -420,19 +420,26 @@
   text-align: right;
 }
 
-/* --- 矮视口紧凑模式（1366×768 笔记本等）：treemap 按剩余空间收缩 --- */
-@media (min-width: 768px) and (max-height: 850px) {
-  .tu-game {
-    padding: 0.75rem 1rem;
-  }
-
+/* --- 桌面端：treemap 高度按视口预算自适应，任何屏高都保证整卡进首屏 --- */
+@media (min-width: 768px) {
   .tu-treemap {
+    /* 高度按视口预算收缩；宽度随高度等比（0.7），居中无白边 */
+    --tm-h: clamp(260px, calc(100vh - 575px), 476px);
     aspect-ratio: auto;
-    height: min(367px, calc(100vh - 500px));
+    height: var(--tm-h);
+    width: min(100%, calc(var(--tm-h) * 1.4286));
+    margin-inline: auto;
   }
 
   .tu-treemap img {
     object-fit: contain;
+  }
+}
+
+/* --- 矮视口（1366×768 笔记本等）额外收紧行高与留白 --- */
+@media (min-width: 768px) and (max-height: 850px) {
+  .tu-game {
+    padding: 0.75rem 1rem;
   }
 
   .tu-row {

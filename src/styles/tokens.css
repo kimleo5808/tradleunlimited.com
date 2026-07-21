@@ -39,7 +39,7 @@
   --shadow-hard: 0 2px 0 var(--ink);
   --shadow-card: 3px 3px 0 var(--ink);
   --max-content: 720px;
-  --max-game: 560px;
+  --max-game: 720px;
 
   /* --- 动效 --- */
   --reveal-step: 250ms; /* 猜测行逐格揭晓步长（对齐官方 SQUARE_ANIMATION_LENGTH） */
