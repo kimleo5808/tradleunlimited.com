@@ -5,6 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
+  countryUrl,
   formatExportsTotal,
   getCountryByCode,
   getCountryByName,
@@ -384,6 +385,9 @@ export default function Game({ dailyMap }: Props) {
               won={status === "won"}
               theme={resolvedTheme}
             />
+            <a class="tu-btn tu-btn-ghost" href={countryUrl(target.name)}>
+              Export profile →
+            </a>
             {target.iso3 && (
               <a
                 class="tu-btn tu-btn-ghost"
@@ -391,7 +395,7 @@ export default function Game({ dailyMap }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View exports ↗
+                OEC ↗
               </a>
             )}
             {mode === "unlimited" && (

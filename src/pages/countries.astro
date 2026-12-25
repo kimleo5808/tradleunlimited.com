@@ -1,0 +1,421 @@
+---
+/**
+ * /countries/ — 226 国出口图鉴总目录（Export Atlas）
+ * 按大洲分组展示 226 国排名、出口总额与第一大出口品；
+ * 内置轻量即时检索（支持按国名或出口品关键词过滤，无 JS 时完整可浏览）。
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { countryUrl, formatExportsTotal } from "../lib/countries";
+import type { ServerCountry } from "../lib/schedule";
+
+const dataFile = (p: string) => resolve(`src/data/${p}`);
+
+const allCountries: ServerCountry[] = JSON.parse(
+  readFileSync(dataFile("countries.json"), "utf8")
+);
+const pool = allCountries.filter((c) => c.oecKey != null);
+
+const ranked = [...pool].sort(
+  (a, b) => (b.exportsTotal ?? 0) - (a.exportsTotal ?? 0)
+);
+const rankByCode = new Map(ranked.map((c, i) => [c.code.toLowerCase(), i + 1]));
+
+const CONTINENT_ORDER = [
+  { key: "eu", label: "Europe" },
+  { key: "as", label: "Asia" },
+  { key: "af", label: "Africa" },
+  { key: "na", label: "North America" },
+  { key: "sa", label: "South America" },
+  { key: "oc", label: "Oceania" },
+  { key: "xx", label: "Other Territories" },
+];
+
+interface AtlasItem {
+  code: string;
+  name: string;
+  url: string;
+  continentKey: string;
+  rank: number;
+  total: number;
+  totalStr: string;
+  topExport: string;
+  searchText: string;
+}
+
+const items: AtlasItem[] = pool
+  .map((c) => {
+    let topExport = "—";
+    let top3Text = "";
+    let total = c.exportsTotal ?? 0;
+    try {
+      const trade = JSON.parse(
+        readFileSync(dataFile(`trade/${c.oecKey}.json`), "utf8")
+      );
+      topExport = trade.products?.[0]?.hs2 ?? "—";
+      top3Text = (trade.products ?? [])
+        .slice(0, 3)
+        .map((p: { hs2?: string; section?: string }) => `${p.hs2 ?? ""} ${p.section ?? ""}`)
+        .join(" ");
+      if (!total && typeof trade.total === "number") total = trade.total;
+    } catch {
+      /* 忽略 */
+    }
+    const cKey = c.oecKey!.slice(0, 2);
+    return {
+      code: c.code,
+      name: c.name,
+      url: countryUrl(c.name),
+      continentKey: CONTINENT_ORDER.some((g) => g.key === cKey) ? cKey : "xx",
+      rank: rankByCode.get(c.code.toLowerCase()) ?? pool.length,
+      total,
+      totalStr: formatExportsTotal(total),
+      topExport,
+      searchText: `${c.name} ${c.code} ${top3Text}`.toLowerCase(),
+    };
+  })
+  .sort((a, b) => b.total - a.total);
+
+const groups = CONTINENT_ORDER.map((g) => ({
+  ...g,
+  items: items.filter((i) => i.continentKey === g.key),
+})).filter((g) => g.items.length > 0);
+
+const pageTitle = "World Export Atlas — All 226 Countries & Treemaps | Tradle Unlimited";
+const pageDesc =
+  "Browse and search all 226 economies in Tradle Unlimited by country name or top export product — global ranks, export totals, and interactive treemaps.";
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "World Export Atlas — 226 Countries",
+  description: pageDesc,
+  url: "https://tradleunlimited.com/countries/",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Export Atlas", item: "https://tradleunlimited.com/countries/" },
+  ],
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  path="/countries/"
+  keywords="country exports list, world export atlas, tradle countries, export treemap by country, top exports by country"
+  schemas={[collectionSchema, breadcrumbSchema]}
+>
+  <main>
+    <section class="atlas-hero">
+      <div class="wrap">
+        <h1>World Export Atlas — All {items.length} Tradle Countries</h1>
+        <p class="atlas-sub">
+          Filter by country name or signature export (try <em>copper</em>,{" "}
+          <em>cocoa</em>, <em>cars</em>, or <em>oil</em>), then open any profile
+          for its interactive treemap and Top 10 breakdown.
+        </p>
+
+        <div class="atlas-controls">
+          <input
+            type="search"
+            id="atlas-search"
+            class="atlas-search"
+            placeholder="Search country or product (e.g. Chile, cocoa, electronics)..."
+            aria-label="Filter countries or export products"
+          />
+          <div class="atlas-pills" role="group" aria-label="Filter by region">
+            <button type="button" class="atlas-pill active" data-region="all">
+              All ({items.length})
+            </button>
+            {groups.map((g) => (
+              <button type="button" class="atlas-pill" data-region={g.key}>
+                {g.label} ({g.items.length})
+              </button>
+            ))}
+          </div>
+          <p class="atlas-count" id="atlas-count" aria-live="polite">
+            Showing {items.length} economies, sorted by export volume
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="atlas-body">
+      <div class="wrap">
+        {groups.map((g) => (
+          <section class="atlas-group" data-group={g.key}>
+            <h2>
+              {g.label} <span class="atlas-group-n">({g.items.length})</span>
+            </h2>
+            <div class="atlas-grid">
+              {g.items.map((c) => (
+                <a
+                  class="atlas-card"
+                  href={c.url}
+                  data-search={c.searchText}
+                  data-region={c.continentKey}
+                >
+                  <div class="atlas-card-top">
+                    <strong>{c.name}</strong>
+                    <span class="atlas-rank">#{c.rank}</span>
+                  </div>
+                  <p class="atlas-val">{c.totalStr}</p>
+                  <p class="atlas-exp">{c.topExport}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <p class="atlas-empty" id="atlas-empty" hidden>
+          No matching countries or export products. Try another keyword.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById("atlas-search");
+      var pills = document.querySelectorAll(".atlas-pill");
+      var groups = document.querySelectorAll(".atlas-group");
+      var countEl = document.getElementById("atlas-count");
+      var emptyEl = document.getElementById("atlas-empty");
+      if (!input) return;
+
+      var region = "all";
+
+      function apply() {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        groups.forEach(function (sec) {
+          var gKey = sec.getAttribute("data-group");
+          var regionOk = region === "all" || gKey === region;
+          var cards = sec.querySelectorAll(".atlas-card");
+          var gShown = 0;
+          cards.forEach(function (card) {
+            var match =
+              regionOk &&
+              (!q || (card.getAttribute("data-search") || "").indexOf(q) !== -1);
+            card.hidden = !match;
+            if (match) gShown++;
+          });
+          sec.hidden = gShown === 0;
+          shown += gShown;
+        });
+        if (countEl) {
+          countEl.textContent =
+            "Showing " + shown + " econom" + (shown === 1 ? "y" : "ies");
+        }
+        if (emptyEl) emptyEl.hidden = shown > 0;
+      }
+
+      input.addEventListener("input", apply);
+      pills.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          region = btn.getAttribute("data-region") || "all";
+          pills.forEach(function (p) {
+            p.classList.toggle("active", p === btn);
+          });
+          apply();
+        });
+      });
+    })();
+  </script>
+
+  <style>
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .atlas-hero {
+      padding: 2rem 0 1.5rem;
+      background: var(--bg-alt);
+      border-bottom: 1.5px solid var(--line);
+      text-align: center;
+    }
+
+    .atlas-hero h1 {
+      font-size: clamp(1.35rem, 3.2vw, 2.05rem);
+      font-weight: 900;
+      margin: 0 0 0.45rem;
+    }
+
+    .atlas-sub {
+      color: var(--fg-soft);
+      max-width: 640px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .atlas-controls {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .atlas-search {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .atlas-search:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .atlas-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+    }
+
+    .atlas-pill {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border: 1.5px solid var(--line);
+      border-radius: 99px;
+      background: var(--bg);
+      color: var(--fg-soft);
+      cursor: pointer;
+    }
+
+    .atlas-pill.active {
+      background: var(--accent);
+      border-color: var(--fg);
+      color: #1e2a38;
+    }
+
+    .atlas-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--fg-soft);
+      margin: 0.7rem 0 0;
+    }
+
+    .atlas-body {
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .atlas-group {
+      margin-bottom: 2rem;
+    }
+
+    .atlas-group h2 {
+      font-size: 1.25rem;
+      margin: 0 0 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .atlas-group-n {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--fg-soft);
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 920px) {
+      .atlas-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .atlas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 400px) {
+      .atlas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .atlas-card {
+      display: block;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.8rem;
+      color: var(--fg);
+      text-decoration: none;
+      transition: border-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .atlas-card:hover {
+      border-color: var(--fg);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .atlas-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .atlas-card-top strong {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .atlas-rank {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-soft);
+      flex-shrink: 0;
+    }
+
+    .atlas-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 0.2rem 0 0.15rem;
+      color: var(--link);
+    }
+
+    .atlas-exp {
+      font-size: 0.78rem;
+      color: var(--fg-soft);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .atlas-empty {
+      text-align: center;
+      color: var(--fg-soft);
+      padding: 2rem 0;
+    }
+  </style>
+</BaseLayout>

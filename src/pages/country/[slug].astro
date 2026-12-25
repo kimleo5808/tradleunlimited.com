@@ -1,0 +1,846 @@
+---
+/**
+ * /country/[slug]/ — 226 国长青出口图鉴页（Trade Atlas）
+ * 每页围绕唯一国家的真实贸易数据构建：交互式 treemap、全球出口排名、Top 10 品类表、
+ * 大类占比条、Tradle 辨识攻略、历史出现日期互链、最近 4 个邻国对比互链与数据驱动 FAQ。
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import "../../styles/game.css";
+import { TreemapView } from "../../components/game/TreemapView";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { countrySlug, countryUrl, formatExportsTotal } from "../../lib/countries";
+import {
+  DIRECTION_ARROWS,
+  formatDistance,
+  getCompassDirection,
+  getDistance,
+  type Direction,
+} from "../../lib/geo";
+import {
+  getDatesUpTo,
+  getScheduleCode,
+  getUtcTodayString,
+  type ServerCountry,
+} from "../../lib/schedule";
+
+interface ProductRow {
+  sectionId: number;
+  section: string;
+  hs2Id: number;
+  hs2: string;
+  value: number;
+}
+
+interface TradeFile {
+  oecKey: string;
+  name: string;
+  year: number;
+  total: number;
+  products: ProductRow[];
+}
+
+interface NeighborInfo {
+  name: string;
+  slug: string;
+  distanceKm: string;
+  direction: Direction;
+  exportsTotal: number;
+  topExport: string;
+}
+
+interface SectionSummary {
+  sectionId: number;
+  section: string;
+  share: number;
+  value: number;
+}
+
+interface PageProps {
+  country: ServerCountry;
+  slug: string;
+  continent: string;
+  rank: number;
+  poolSize: number;
+  year: number;
+  total: number;
+  productCount: number;
+  top10: (ProductRow & { share: number })[];
+  topSections: SectionSummary[];
+  appearances: string[];
+  neighbors: NeighborInfo[];
+}
+
+export async function getStaticPaths() {
+  const dataFile = (p: string) => resolve(`src/data/${p}`);
+  const allCountries: ServerCountry[] = JSON.parse(
+    readFileSync(dataFile("countries.json"), "utf8")
+  );
+  const pool = allCountries.filter((c) => c.oecKey != null);
+
+  // 全球出口总额排名（降序）
+  const ranked = [...pool].sort(
+    (a, b) => (b.exportsTotal ?? 0) - (a.exportsTotal ?? 0)
+  );
+  const rankByCode = new Map(ranked.map((c, i) => [c.code.toLowerCase(), i + 1]));
+
+  // 加载全部 226 国贸易文件（用于本页 Top 10 + 邻国主打出口）
+  const tradeByKey = new Map<string, TradeFile>();
+  for (const c of pool) {
+    try {
+      const t: TradeFile = JSON.parse(
+        readFileSync(dataFile(`trade/${c.oecKey}.json`), "utf8")
+      );
+      tradeByKey.set(c.oecKey!, t);
+    } catch {
+      /* 忽略缺失 */
+    }
+  }
+
+  // 统计每个国家在历史每日排期中的全部出现日期（仅 ≤ 今天）
+  const todayStr = getUtcTodayString();
+  const pastDates = getDatesUpTo(todayStr);
+  const appearancesByCode = new Map<string, string[]>();
+  for (const d of pastDates) {
+    const code = getScheduleCode(d);
+    if (!code) continue;
+    if (!appearancesByCode.has(code)) appearancesByCode.set(code, []);
+    appearancesByCode.get(code)!.push(d);
+  }
+
+  const CONTINENTS: Record<string, string> = {
+    af: "Africa",
+    as: "Asia",
+    eu: "Europe",
+    na: "North America",
+    oc: "Oceania",
+    sa: "South America",
+    xx: "Southern Territories",
+  };
+
+  return pool
+    .map((country) => {
+      const trade = tradeByKey.get(country.oecKey!);
+      if (!trade || trade.total <= 0) return null;
+
+      const slug = countrySlug(country.name);
+      const top10 = trade.products.slice(0, 10).map((p) => ({
+        ...p,
+        share: (p.value / trade.total) * 100,
+      }));
+
+      // 按 HS Section 聚合前 5 大产业板块
+      const secMap = new Map<number, { sectionId: number; section: string; value: number }>();
+      for (const p of trade.products) {
+        const cur = secMap.get(p.sectionId) ?? {
+          sectionId: p.sectionId,
+          section: p.section,
+          value: 0,
+        };
+        cur.value += p.value;
+        secMap.set(p.sectionId, cur);
+      }
+      const topSections: SectionSummary[] = [...secMap.values()]
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 5)
+        .map((s) => ({
+          ...s,
+          share: (s.value / trade.total) * 100,
+        }));
+
+      // 计算地理距离最近的 4 个可玩邻国（含方位与主力出口）
+      const neighbors: NeighborInfo[] = pool
+        .filter((other) => other.code !== country.code && tradeByKey.has(other.oecKey!))
+        .map((other) => {
+          const dist = getDistance(
+            { lat: country.lat, lng: country.lng },
+            { lat: other.lat, lng: other.lng }
+          );
+          const otherTrade = tradeByKey.get(other.oecKey!)!;
+          return {
+            dist,
+            name: other.name,
+            slug: countrySlug(other.name),
+            distanceKm: formatDistance(dist, "km"),
+            direction: getCompassDirection(
+              { lat: country.lat, lng: country.lng },
+              { lat: other.lat, lng: other.lng }
+            ),
+            exportsTotal: otherTrade.total,
+            topExport: otherTrade.products[0]?.hs2 ?? "—",
+          };
+        })
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 4)
+        .map(({ dist: _d, ...rest }) => rest);
+
+      return {
+        params: { slug },
+        props: {
+          country,
+          slug,
+          continent: CONTINENTS[country.oecKey!.slice(0, 2)] ?? "World",
+          rank: rankByCode.get(country.code.toLowerCase()) ?? pool.length,
+          poolSize: pool.length,
+          year: trade.year,
+          total: trade.total,
+          productCount: trade.products.length,
+          top10,
+          topSections,
+          appearances: (appearancesByCode.get(country.code.toLowerCase()) ?? []).slice().reverse(),
+          neighbors,
+        },
+      };
+    })
+    .filter((x) => x != null);
+}
+
+const {
+  country,
+  slug,
+  continent,
+  rank,
+  poolSize,
+  year,
+  total,
+  productCount,
+  top10,
+  topSections,
+  appearances,
+  neighbors,
+} = Astro.props as PageProps;
+
+const SECTION_COLORS: Record<number, string> = {
+  1: "#E46A63",
+  2: "#E5BE42",
+  3: "#D1A96E",
+  4: "#E08644",
+  5: "#8C5332",
+  6: "#C84B82",
+  7: "#A54B9A",
+  8: "#A87C4F",
+  9: "#9A7448",
+  10: "#C4B26C",
+  11: "#2F9E6E",
+  12: "#6AB56E",
+  13: "#D06A52",
+  14: "#C79A2B",
+  15: "#D4653B",
+  16: "#2E7BB8",
+  17: "#4B5CA5",
+  18: "#6D5CAE",
+  19: "#9E3A3A",
+  20: "#6A7A8C",
+  21: "#9A7E8E",
+};
+
+const totalStr = formatExportsTotal(total);
+const top1 = top10[0];
+const top2 = top10[1];
+const top3Share = top10.slice(0, 3).reduce((sum, p) => sum + p.share, 0);
+const topShare = top1?.share ?? 0;
+
+const economyProfile =
+  topShare >= 50
+    ? `${country.name} has a highly concentrated export economy: ${top1!.hs2} alone accounts for ${topShare.toFixed(1)}% of its ${totalStr} in annual goods exports. In a Tradle round, that single oversized block immediately separates it from diversified peers.`
+    : topShare >= 25
+      ? `${country.name}'s ${totalStr} export basket is anchored by ${top1!.hs2} (${topShare.toFixed(1)}%), supported by ${top2 ? `${top2.hs2} (${top2.share.toFixed(1)}%)` : "secondary industries"}. Together, its top three product groups represent ${top3Share.toFixed(0)}% of outbound trade.`
+      : `${country.name} exports a broadly diversified mix totaling ${totalStr} across ${productCount} product groups. Its single largest category — ${top1?.hs2 ?? "its top product"} — holds just ${topShare.toFixed(1)}%, creating a dense, mosaic-like treemap.`;
+
+const scaleHint =
+  total >= 200e9
+    ? `At ${totalStr} (ranked #${rank} globally), its sheer export total immediately places it among the world's largest trading powers.`
+    : total >= 25e9
+      ? `Its ${totalStr} export total (#${rank} globally) signals a mid-to-large regional economy — large enough to show dozens of visible blocks.`
+      : total >= 2e9
+        ? `An export total of ${totalStr} (#${rank} globally) narrows the field to smaller regional exporters; pay attention to the two or three signature commodities.`
+        : `With ${totalStr} in total goods exports (#${rank} globally), this is a small economy or territory — check the total-exports bar first to rule out larger neighbors.`;
+
+const shortDate = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+
+const pageTitle = `${country.name} Exports Treemap & Top Products (${year}) – Tradle Atlas`;
+const pageDesc = `Explore ${country.name}'s ${totalStr} export treemap (#${rank} of ${poolSize}): top product ${top1?.hs2 ?? "exports"} (${topShare.toFixed(1)}%), Top 10 categories, nearby economies, and Tradle clues.`;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: `${country.name} Exports — Interactive Treemap & Trade Profile`,
+  description: pageDesc,
+  datePublished: "2026-12-25",
+  dateModified: getUtcTodayString(),
+  author: { "@type": "Organization", name: "Tradle Unlimited" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: `What is ${country.name}'s top export?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `${country.name}'s #1 export category is ${top1?.hs2 ?? "goods"} (${top1?.section ?? "trade"}), totaling ${top1 ? formatExportsTotal(top1.value) : totalStr} or ${topShare.toFixed(1)}% of its ${totalStr} in ${year} goods exports.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: `How much does ${country.name} export per year?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `According to ${year} BACI harmonized customs data, ${country.name} exported ${totalStr} in goods across ${productCount} HS2 product categories, ranking #${rank} out of ${poolSize} economies in our atlas.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: `How can I recognize ${country.name} in Tradle?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `Look for a total export volume around ${totalStr}, led by ${top1?.hs2 ?? "its primary sector"} (${topShare.toFixed(1)}%)${top2 ? ` alongside ${top2.hs2} (${top2.share.toFixed(1)}%)` : ""}. Geographically, anchor your guesses in ${continent}.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: `Has ${country.name} appeared as a daily Tradle answer?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text:
+          appearances.length > 0
+            ? `Yes — ${country.name} has been the daily Tradle answer ${appearances.length} time${appearances.length === 1 ? "" : "s"}, most recently on ${shortDate(appearances[0]!)}.`
+            : `${country.name} has not yet appeared in the daily Tradle schedule to date, though it is part of the 226-economy Tradle Unlimited practice pool.`,
+      },
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Export Atlas", item: "https://tradleunlimited.com/countries/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: country.name,
+      item: `https://tradleunlimited.com${countryUrl(country.name)}`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  path={`/country/${slug}/`}
+  keywords={`${country.name.toLowerCase()} exports, ${country.name.toLowerCase()} export treemap, what does ${country.name.toLowerCase()} export, tradle ${country.name.toLowerCase()}`}
+  schemas={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <main>
+    <!-- ============ 首屏：国家图鉴卡片 + 交互式 Treemap ============ -->
+    <section class="cty-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">▸</span>
+          <a href="/countries/">Export Atlas</a>
+          <span aria-hidden="true">▸</span>
+          <span>{country.name}</span>
+        </nav>
+
+        <div class="cty-badges">
+          <span class="cty-badge cty-badge-gold">{continent}</span>
+          <span class="cty-badge">Rank #{rank} / {poolSize}</span>
+          <span class="cty-badge">{country.code}{country.iso3 ? ` · ${country.iso3}` : ""}</span>
+        </div>
+
+        <h1>{country.name} Exports — Interactive Treemap &amp; Trade Profile</h1>
+        <p class="cty-sub">
+          Hover or tap any colored block below to inspect all {productCount} HS2
+          export categories behind {country.name}'s Tradle chart.
+        </p>
+
+        <div class="cty-kpis" role="list">
+          <div role="listitem">
+            <strong>{totalStr}</strong>
+            <span>Exports ({year})</span>
+          </div>
+          <div role="listitem">
+            <strong>#{rank}</strong>
+            <span>Global rank</span>
+          </div>
+          <div role="listitem">
+            <strong>{topShare.toFixed(1)}%</strong>
+            <span>Top category share</span>
+          </div>
+          <div role="listitem">
+            <strong>{productCount}</strong>
+            <span>Product groups</span>
+          </div>
+        </div>
+
+        <div class="cty-chart-card">
+          <div class="tu-treemap-bar">
+            <span>
+              {country.name} exports: <strong>{totalStr}</strong>
+            </span>
+            <span class="tu-treemap-year">Inspect blocks · BACI {year}</span>
+          </div>
+          <TreemapView
+            client:visible
+            src={`/treemaps/${country.oecKey}.svg`}
+            alt={`Interactive export treemap of ${country.name}`}
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 正文：数据驱动分析 ============ -->
+    <div class="seo">
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-gold)"><span class="num">01</span>Top 10 Exports of {country.name}</h2>
+          <p class="definition">{economyProfile}</p>
+
+          <h3>Major Export Sectors</h3>
+          <div class="sec-bars">
+            {topSections.map((s) => (
+              <div class="sec-bar-row">
+                <div class="sec-bar-label">
+                  <span
+                    class="sec-dot"
+                    style={`background:${SECTION_COLORS[s.sectionId] ?? "#6A7A8C"}`}
+                    aria-hidden="true"
+                  />
+                  <span>{s.section}</span>
+                </div>
+                <div class="sec-bar-track" aria-hidden="true">
+                  <div
+                    class="sec-bar-fill"
+                    style={`width:${Math.max(2, Math.min(100, s.share)).toFixed(1)}%;background:${SECTION_COLORS[s.sectionId] ?? "#6A7A8C"}`}
+                  />
+                </div>
+                <span class="sec-bar-val">{s.share.toFixed(1)}%</span>
+              </div>
+            ))}
+          </div>
+
+          <h3>Top 10 Product Categories (HS2)</h3>
+          <div class="table-scroll">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Product category</th>
+                  <th>Sector</th>
+                  <th>Value</th>
+                  <th>Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                {top10.map((p, i) => (
+                  <tr>
+                    <td>{i + 1}</td>
+                    <td>{p.hs2}</td>
+                    <td>
+                      <span
+                        class="sec-dot"
+                        style={`background:${SECTION_COLORS[p.sectionId] ?? "#6A7A8C"}`}
+                        aria-hidden="true"
+                      />{" "}
+                      {p.section}
+                    </td>
+                    <td>{formatExportsTotal(p.value)}</td>
+                    <td>{p.share.toFixed(1)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Source: <strong>BACI (CEPII)</strong> harmonized international customs
+            records ({year} trade flows, HS 1992 classification).
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-teal)"><span class="num">02</span>How to Spot {country.name} in Tradle</h2>
+          <p>{scaleHint}</p>
+          <ul>
+            <li>
+              <strong>Primary fingerprint:</strong> look for{" "}
+              <em>{top1?.hs2}</em> ({topShare.toFixed(1)}%) as the anchor block
+              in the {top1?.section} color family.
+            </li>
+            {top2 && (
+              <li>
+                <strong>Secondary tiebreaker:</strong>{" "}
+                <em>{top2.hs2}</em> ({top2.share.toFixed(1)}%) helps separate{" "}
+                {country.name} from lookalike economies in {continent}.
+              </li>
+            )}
+            <li>
+              <strong>Geographic anchor:</strong> open with a central country in{" "}
+              {continent} and scale your jump using the 200 km per 1% proximity
+              rule of thumb (see <a href="/how-to-play/">full clue math</a>).
+            </li>
+          </ul>
+          <div class="play-band">
+            <p>Ready to test your eye on 226 export treemaps?</p>
+            <a href="/">▶ Play Tradle Unlimited</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-blue)"><span class="num">03</span>{country.name} in Tradle Daily History</h2>
+          {appearances.length > 0 ? (
+            <>
+              <p>
+                {country.name} has been featured as the daily Tradle puzzle{" "}
+                <strong>
+                  {appearances.length} time{appearances.length === 1 ? "" : "s"}
+                </strong>
+                . Click any date for the puzzle breakdown and hint ladder:
+              </p>
+              <ul class="cty-dates">
+                {appearances.map((d) => (
+                  <li>
+                    <a href={`/tradle-answer/${d}/`}>{shortDate(d)}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p>
+              {country.name} has not yet appeared in the daily Tradle rotation to
+              date, but it is part of the 226-country{" "}
+              <a href="/">Tradle Unlimited</a> practice pool. Check{" "}
+              <a href="/tradle-answer-today/">today's Tradle answer</a> or browse
+              the <a href="/tradle-answer-archive/">complete archive</a>.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-coral)"><span class="num">04</span>Compare Nearby Economies</h2>
+          <p>
+            In Tradle, nearby countries often trip up players who rely on
+            distance clues alone. Compare {country.name} with its four closest
+            neighbors in the atlas:
+          </p>
+          <div class="nbr-grid">
+            {neighbors.map((n) => (
+              <a class="nbr-card" href={`/country/${n.slug}/`}>
+                <div class="nbr-head">
+                  <strong>{n.name}</strong>
+                  <span class="nbr-dist">
+                    {n.distanceKm} {DIRECTION_ARROWS[n.direction]}
+                  </span>
+                </div>
+                <p class="nbr-total">Exports: {formatExportsTotal(n.exportsTotal)}</p>
+                <p class="nbr-top">Top: {n.topExport}</p>
+              </a>
+            ))}
+          </div>
+          <p class="nbr-all">
+            <a href="/countries/">Browse all {poolSize} economies in the Export Atlas →</a>
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2 style="--block: var(--tm-moss)"><span class="num">05</span>Frequently Asked Questions</h2>
+          <div class="faq">
+            <details>
+              <summary><h3>What is {country.name}'s top export?</h3></summary>
+              <div>
+                <p>
+                  {top1?.hs2} ({top1?.section}), worth{" "}
+                  {top1 ? formatExportsTotal(top1.value) : totalStr} —{" "}
+                  {topShare.toFixed(1)}% of {country.name}'s {year} goods exports.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>How much does {country.name} export per year?</h3></summary>
+              <div>
+                <p>
+                  {totalStr} across {productCount} HS2 product categories in{" "}
+                  {year} (BACI data), ranking #{rank} of {poolSize} economies in
+                  the Tradle Unlimited atlas.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>How can I recognize {country.name} in Tradle?</h3></summary>
+              <div>
+                <p>
+                  Match the {totalStr} total-exports bar with{" "}
+                  {top1?.hs2} ({topShare.toFixed(1)}%)
+                  {top2 ? ` and ${top2.hs2} (${top2.share.toFixed(1)}%)` : ""},
+                  then triangulate inside {continent}.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary><h3>Has {country.name} appeared as a daily Tradle answer?</h3></summary>
+              <div>
+                <p>
+                  {appearances.length > 0
+                    ? `Yes, ${appearances.length} time${appearances.length === 1 ? "" : "s"} — most recently on ${shortDate(appearances[0]!)}.`
+                    : `Not yet in the daily schedule, though it appears randomly in Tradle Unlimited's 226-country practice pool.`}
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <style>
+    .wrap {
+      max-width: var(--max-content);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .cty-hero {
+      padding: 1.5rem 0 2.25rem;
+    }
+
+    .crumbs {
+      font-size: 0.82rem;
+      color: var(--fg-soft);
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .crumbs a { color: var(--fg-soft); }
+
+    .cty-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .cty-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+      color: var(--fg);
+    }
+
+    .cty-badge-gold {
+      background: var(--accent);
+      border-color: var(--fg);
+      color: #1e2a38;
+      font-weight: 600;
+    }
+
+    .cty-hero h1 {
+      font-size: clamp(1.35rem, 3.2vw, 2rem);
+      font-weight: 900;
+      margin: 0 0 0.45rem;
+    }
+
+    .cty-sub {
+      color: var(--fg-soft);
+      margin: 0 0 1.2rem;
+    }
+
+    .cty-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.15rem;
+    }
+
+    @media (max-width: 600px) {
+      .cty-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .cty-kpis div {
+      background: var(--bg-alt);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.55rem 0.75rem;
+    }
+
+    .cty-kpis strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+    }
+
+    .cty-kpis span {
+      font-size: 0.72rem;
+      color: var(--fg-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .cty-chart-card {
+      background: var(--bg);
+      border: 2px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 0.75rem;
+    }
+
+    /* 产业大类条形图 */
+    .sec-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin: 0.75rem 0 1.5rem;
+    }
+
+    .sec-bar-row {
+      display: grid;
+      grid-template-columns: minmax(130px, 190px) 1fr 48px;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 480px) {
+      .sec-bar-row {
+        grid-template-columns: 120px 1fr 44px;
+        font-size: 0.82rem;
+      }
+    }
+
+    .sec-bar-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sec-dot {
+      display: inline-block;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+      vertical-align: -0.05em;
+    }
+
+    .sec-bar-track {
+      height: 10px;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .sec-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .sec-bar-val {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-align: right;
+      color: var(--fg-soft);
+    }
+
+    .cty-dates {
+      columns: 3;
+      max-width: 520px;
+    }
+
+    @media (max-width: 560px) {
+      .cty-dates { columns: 2; }
+    }
+
+    /* 邻国对比卡片 */
+    .nbr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 540px) {
+      .nbr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nbr-card {
+      display: block;
+      background: var(--bg);
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      padding: 0.8rem 0.9rem;
+      color: var(--fg);
+      text-decoration: none;
+      transition: transform 0.12s ease;
+    }
+
+    .nbr-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .nbr-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .nbr-head strong {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+    }
+
+    .nbr-dist {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--fg-soft);
+      white-space: nowrap;
+    }
+
+    .nbr-total,
+    .nbr-top {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--fg-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nbr-all {
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+  </style>
+</BaseLayout>

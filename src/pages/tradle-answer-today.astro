@@ -7,6 +7,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { countryUrl } from "../lib/countries";
 import {
   getDatesUpTo,
   getScheduleCode,
@@ -178,6 +179,9 @@ const breadcrumbSchema = {
                 <a class="reveal-play" href="/?mode=daily">▶ Play today's puzzle yourself</a>
                 <a class="reveal-analysis" href={`/tradle-answer/${today.date}/`}>
                   Read the full analysis of today's answer →
+                </a>
+                <a class="reveal-analysis" href={countryUrl(today.country.name)}>
+                  Explore {today.country.name}'s interactive export profile →
                 </a>
               </div>
             </details>

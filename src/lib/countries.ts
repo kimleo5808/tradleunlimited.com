@@ -14,6 +14,22 @@ export interface Country {
   exportsTotal: number | null; // 2023 年出口总额（美元），null = 无贸易数据
 }
 
+/** 生成稳定的国家 URL slug（226 国经校验 0 冲突） */
+export function countrySlug(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** 国家出口图鉴页站内路径 */
+export function countryUrl(name: string): string {
+  return `/country/${countrySlug(name)}/`;
+}
+
 /** 格式化出口总额（如 $100.1B / $842M / $450K） */
 export function formatExportsTotal(total: number): string {
   if (total >= 1e12) return `$${(total / 1e12).toFixed(2)}T`;

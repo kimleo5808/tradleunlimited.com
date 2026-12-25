@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { countryUrl } from "../../lib/countries";
 import {
   getDatesUpTo,
   getPuzzleNumber,
@@ -242,6 +243,9 @@ const breadcrumbSchema = {
                 decoding="async"
               />
               <a class="reveal-play" href="/">▶ Practice countries like this in Tradle Unlimited</a>
+              <a class="reveal-analysis" href={countryUrl(country.name)}>
+                Explore {country.name}'s full export atlas profile →
+              </a>
             </div>
           </details>
         </div>
@@ -292,8 +296,9 @@ const breadcrumbSchema = {
             Together the top five categories cover
             {top5.reduce((s, p) => s + p.share, 0).toFixed(0)}% of
             {country.name}'s export basket — the rest of the chart splinters
-            into the small mosaic blocks along the edge. In Tradle terms: the
-            skill was recognizing the big blocks, not memorizing the fringe.
+            into the small mosaic blocks along the edge. See the Top 10
+            breakdown and nearby economies on{" "}
+            <a href={countryUrl(country.name)}>{country.name}'s Export Atlas page</a>.
           </p>
         </div>
       </section>
@@ -518,6 +523,12 @@ const breadcrumbSchema = {
       display: inline-block;
       margin-top: 0.75rem;
       font-weight: 600;
+    }
+
+    .reveal-analysis {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.9rem;
     }
 
     .det-nav {
