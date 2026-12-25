@@ -14,12 +14,14 @@ import path from "node:path";
 
 const execFileAsync = promisify(execFile);
 
-const YEAR = 2023;
+const YEAR = 2024;
 const CUBE = "trade_i_baci_a_92";
 const OUT_DIR = path.resolve("src/data/trade");
 const MEMBERS_FILE = path.resolve("src/data/oec-members.json");
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126";
-const DELAY_MS = 1200; // 全量抓取时的限速间隔
+const CONCURRENCY = 2; // 温和并发，兼顾速度与限速礼仪
+const DELAY_MS = 500; // 每次请求后短暂停顿
+const RETRIES = 2; // 网络抖动时自动重试
 
 function apiUrl(oecKey) {
   const params = new URLSearchParams({
@@ -63,6 +65,21 @@ async function fetchCountry(oecKey, caption) {
   };
 }
 
+async function fetchCountryWithRetry(oecKey, caption) {
+  let lastErr;
+  for (let attempt = 0; attempt <= RETRIES; attempt++) {
+    try {
+      return await fetchCountry(oecKey, caption);
+    } catch (err) {
+      lastErr = err;
+      if (attempt < RETRIES) {
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastErr;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0) {
@@ -80,35 +97,49 @@ async function main() {
 
   let ok = 0;
   let empty = 0;
-  for (const key of keys) {
-    if (!byKey.has(key)) {
-      console.warn(`跳过未知 key: ${key}`);
-      continue;
-    }
-    try {
-      const data = await fetchCountry(key, byKey.get(key));
-      if (data == null) {
-        empty++;
-        console.warn(`无数据: ${key} (${byKey.get(key)})`);
-      } else {
-        await writeFile(
-          path.join(OUT_DIR, `${key}.json`),
-          JSON.stringify(data),
-          "utf8"
-        );
-        ok++;
-        console.log(
-          `✔ ${key} ${byKey.get(key)} — ${data.products.length} 条, $${(
-            data.total / 1e9
-          ).toFixed(1)}B`
-        );
+  let failed = 0;
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < keys.length) {
+      const idx = cursor++;
+      const key = keys[idx];
+      if (!byKey.has(key)) {
+        console.warn(`跳过未知 key: ${key}`);
+        continue;
       }
-    } catch (err) {
-      console.error(`✘ ${key}: ${err.message}`);
+      try {
+        const data = await fetchCountryWithRetry(key, byKey.get(key));
+        if (data == null) {
+          empty++;
+          console.warn(`无 ${YEAR} 数据（保留旧文件）: ${key} (${byKey.get(key)})`);
+        } else {
+          await writeFile(
+            path.join(OUT_DIR, `${key}.json`),
+            JSON.stringify(data),
+            "utf8"
+          );
+          ok++;
+          console.log(
+            `[${idx + 1}/${keys.length}] ✔ ${key} ${byKey.get(key)} — ${data.products.length} 条, $${(
+              data.total / 1e9
+            ).toFixed(1)}B (${YEAR})`
+          );
+        }
+      } catch (err) {
+        failed++;
+        console.error(`[${idx + 1}/${keys.length}] ✘ ${key}: ${err.message}`);
+      }
+      if (keys.length > 5) await new Promise((r) => setTimeout(r, DELAY_MS));
     }
-    if (keys.length > 5) await new Promise((r) => setTimeout(r, DELAY_MS));
   }
-  console.log(`完成: 成功 ${ok}, 无数据 ${empty}, 总计 ${keys.length}`);
+
+  const workers = Array.from(
+    { length: Math.min(CONCURRENCY, keys.length) },
+    () => worker()
+  );
+  await Promise.all(workers);
+  console.log(`完成: 成功 ${ok}, 无数据 ${empty}, 失败 ${failed}, 总计 ${keys.length}`);
 }
 
 main();

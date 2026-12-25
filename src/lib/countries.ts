@@ -11,7 +11,7 @@ export interface Country {
   lng: number;
   iso3: string | null;
   oecKey: string | null; // OEC OLAP id（大洲前缀+iso3），null = 无贸易数据
-  exportsTotal: number | null; // 2023 年出口总额（美元），null = 无贸易数据
+  exportsTotal: number | null; // 年度出口总额（美元，BACI 2024），null = 无贸易数据
 }
 
 /** 生成稳定的国家 URL slug（226 国经校验 0 冲突） */

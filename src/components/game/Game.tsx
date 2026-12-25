@@ -334,7 +334,7 @@ export default function Game({ dailyMap }: Props) {
             Total exports:{" "}
             <strong>{formatExportsTotal(target.exportsTotal)}</strong>
           </span>
-          <span class="tu-treemap-year">Inspect blocks · 2023</span>
+          <span class="tu-treemap-year">Inspect blocks · 2024</span>
         </div>
       )}
 
