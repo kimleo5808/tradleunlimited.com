@@ -7,14 +7,47 @@
 import BlogLayout, { type RelatedItem, type TocItem } from "../../layouts/BlogLayout.astro";
 
 const toc: TocItem[] = [
-  { id: "quick-comparison", label: "Quick comparison of all 10 games" },
-  { id: "four-archetypes", label: "The 4 geography puzzle archetypes" },
-  { id: "economic-games", label: "Best economic & trade-data games" },
-  { id: "map-spatial-games", label: "Best map & spatial games" },
-  { id: "border-logic-games", label: "Best border & logic deduction games" },
-  { id: "head-to-head", label: "Head-to-head matchups" },
-  { id: "daily-routines", label: "Build a 10-minute daily routine" },
-  { id: "faq", label: "Frequently asked questions" },
+  { id: "quick-comparison", label: "Quick comparison table" },
+  { id: "four-archetypes", label: "4 puzzle archetypes" },
+  {
+    id: "economic-games",
+    label: "Economic & trade games",
+    children: [
+      { id: "pick-tradle-unlimited", label: "1. Tradle Unlimited" },
+      { id: "pick-official-tradle", label: "2. Official OEC Tradle" },
+      { id: "pick-oec-pick5", label: "3. OEC Pick5" },
+      { id: "pick-made-of", label: "4. Made Of" },
+    ],
+  },
+  {
+    id: "map-spatial-games",
+    label: "Map & spatial games",
+    children: [
+      { id: "pick-worldle", label: "5. Worldle" },
+      { id: "pick-globle", label: "6. Globle" },
+      { id: "pick-flagle", label: "7. Flagle" },
+    ],
+  },
+  {
+    id: "border-logic-games",
+    label: "Border & logic games",
+    children: [
+      { id: "pick-travle", label: "8. Travle" },
+      { id: "pick-geogrid", label: "9. GeoGrid" },
+      { id: "pick-countryle", label: "10. Countryle" },
+    ],
+  },
+  {
+    id: "head-to-head",
+    label: "Head-to-head matchups",
+    children: [
+      { id: "vs-worldle", label: "Tradle vs. Worldle" },
+      { id: "vs-globle", label: "Tradle vs. Globle" },
+      { id: "vs-geogrid", label: "Tradle vs. GeoGrid" },
+    ],
+  },
+  { id: "daily-routines", label: "10-minute daily routine" },
+  { id: "faq", label: "FAQ" },
 ];
 
 const related: RelatedItem[] = [
@@ -372,7 +405,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>1. Tradle Unlimited</h3>
+      <h3 id="pick-tradle-unlimited">1. Tradle Unlimited</h3>
       <span class="game-pick-badge">Best for endless practice</span>
     </div>
     <div class="game-pick-specs">
@@ -417,7 +450,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>2. Official OEC Tradle</h3>
+      <h3 id="pick-official-tradle">2. Official OEC Tradle</h3>
       <span class="game-pick-badge">Best global daily ritual</span>
     </div>
     <div class="game-pick-specs">
@@ -469,7 +502,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>3. OEC Pick5</h3>
+      <h3 id="pick-oec-pick5">3. OEC Pick5</h3>
       <span class="game-pick-badge">Best economics sister game</span>
     </div>
     <div class="game-pick-specs">
@@ -520,7 +553,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>4. Made Of</h3>
+      <h3 id="pick-made-of">4. Made Of</h3>
       <span class="game-pick-badge">Best supply-chain puzzle</span>
     </div>
     <div class="game-pick-specs">
@@ -574,7 +607,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>5. Worldle</h3>
+      <h3 id="pick-worldle">5. Worldle</h3>
       <span class="game-pick-badge">Best direct cousin</span>
     </div>
     <div class="game-pick-specs">
@@ -624,7 +657,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>6. Globle</h3>
+      <h3 id="pick-globle">6. Globle</h3>
       <span class="game-pick-badge">Best 3D hot-and-cold globe</span>
     </div>
     <div class="game-pick-specs">
@@ -675,7 +708,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>7. Flagle</h3>
+      <h3 id="pick-flagle">7. Flagle</h3>
       <span class="game-pick-badge">Best 60-second warm-up</span>
     </div>
     <div class="game-pick-specs">
@@ -728,7 +761,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>8. Travle</h3>
+      <h3 id="pick-travle">8. Travle</h3>
       <span class="game-pick-badge">Best border-routing puzzle</span>
     </div>
     <div class="game-pick-specs">
@@ -779,7 +812,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>9. GeoGrid</h3>
+      <h3 id="pick-geogrid">9. GeoGrid</h3>
       <span class="game-pick-badge">Best 3×3 strategy challenge</span>
     </div>
     <div class="game-pick-specs">
@@ -831,7 +864,7 @@ const breadcrumbSchema = {
 
   <div class="game-pick">
     <div class="game-pick-head">
-      <h3>10. Countryle</h3>
+      <h3 id="pick-countryle">10. Countryle</h3>
       <span class="game-pick-badge">Best pure logic deduction</span>
     </div>
     <div class="game-pick-specs">
@@ -884,7 +917,7 @@ const breadcrumbSchema = {
     is how Tradle stacks up directly against the three biggest alternatives.
   </p>
 
-  <h3>Tradle vs. Worldle — Economics vs. Map Shapes</h3>
+  <h3 id="vs-worldle">Tradle vs. Worldle — Economics vs. Map Shapes</h3>
   <p>
     Tradle and Worldle share identical core mechanics (six guesses, kilometer
     distance, 8-way compass arrows, and proximity percent), yet they test
@@ -898,7 +931,7 @@ const breadcrumbSchema = {
     <a href="/">Tradle Unlimited</a> — is the natural next step up in challenge.
   </p>
 
-  <h3>Tradle vs. Globle — Six-Guess Tension vs. Open Exploration</h3>
+  <h3 id="vs-globle">Tradle vs. Globle — Six-Guess Tension vs. Open Exploration</h3>
   <p>
     Globle removes the six-guess failure state entirely, turning country hunting
     into an open-ended visual exploration across a 3D globe. Tradle keeps the
@@ -910,7 +943,7 @@ const breadcrumbSchema = {
     connect those locations to what each economy actually produces.
   </p>
 
-  <h3>Tradle vs. GeoGrid — Deep Single-Country Analysis vs. Broad Trivia</h3>
+  <h3 id="vs-geogrid">Tradle vs. GeoGrid — Deep Single-Country Analysis vs. Broad Trivia</h3>
   <p>
     Tradle zooms deeply into one country's real trade structure per round,
     teaching you nuances like why <a href="/country/slovakia/">Slovakia</a> leads

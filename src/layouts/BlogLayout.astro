@@ -1,14 +1,20 @@
 ---
 /**
  * 博客文章通用布局（Trade Atlas Journal）
- * 左文右图杂志刊头 + 680px 正文主栏 + 240px 吸顶目录与 Play 侧栏 + 文末相关阅读
+ * 左文右图杂志刊头 + 顶部阅读进度条 + 680px 正文主栏 + 侧边固定二级 TOC（H2+H3）与 Play 卡片
  */
 import "../styles/blog.css";
 import BaseLayout from "./BaseLayout.astro";
 
+export interface TocChild {
+  id: string;
+  label: string;
+}
+
 export interface TocItem {
   id: string;
   label: string;
+  children?: TocChild[];
 }
 
 export interface RelatedItem {
@@ -25,7 +31,7 @@ interface Props {
   category: string;
   headline: string;
   deck: string;
-  coverImage: string; // 如 /images/blog/xxx.jpg
+  coverImage: string;
   coverAlt: string;
   published: string;
   updated: string;
@@ -64,6 +70,10 @@ const fullOgImage = `https://tradleunlimited.com${coverImage}`;
   keywords={keywords}
   schemas={schemas}
 >
+  <div class="blog-progress" aria-hidden="true">
+    <div class="blog-progress-bar" id="blog-progress-bar"></div>
+  </div>
+
   <main>
     <header class="blog-masthead">
       <div class="blog-masthead-inner">
@@ -97,12 +107,21 @@ const fullOgImage = `https://tradleunlimited.com${coverImage}`;
     <div class="blog-divider" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <div class="blog-shell">
-      <article class="blog-prose">
-        <details class="toc-mobile">
-          <summary>On this page ({toc.length} sections)</summary>
+      <article class="blog-prose" id="blog-article">
+        <details class="toc-mobile" open>
+          <summary>Table of Contents</summary>
           <ol>
             {toc.map((item) => (
-              <li><a href={`#${item.id}`}>{item.label}</a></li>
+              <li>
+                <a href={`#${item.id}`}>{item.label}</a>
+                {item.children && item.children.length > 0 && (
+                  <ul>
+                    {item.children.map((child) => (
+                      <li><a href={`#${child.id}`}>{child.label}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </li>
             ))}
           </ol>
         </details>
@@ -116,10 +135,26 @@ const fullOgImage = `https://tradleunlimited.com${coverImage}`;
 
       <aside class="blog-rail" aria-label="Table of contents">
         <nav class="toc-box">
-          <p class="toc-title">On this page</p>
-          <ul class="toc-list">
+          <div class="toc-head">
+            <p class="toc-title">Table of Contents</p>
+            <span class="toc-pct" id="toc-pct">0%</span>
+          </div>
+          <ul class="toc-list" id="toc-list">
             {toc.map((item) => (
-              <li><a href={`#${item.id}`} data-toc-link={item.id}>{item.label}</a></li>
+              <li>
+                <a href={`#${item.id}`} data-toc-link={item.id}>{item.label}</a>
+                {item.children && item.children.length > 0 && (
+                  <ul class="toc-sub">
+                    {item.children.map((child) => (
+                      <li>
+                        <a href={`#${child.id}`} data-toc-link={child.id}>
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
             ))}
           </ul>
         </nav>
@@ -149,27 +184,66 @@ const fullOgImage = `https://tradleunlimited.com${coverImage}`;
 
   <script is:inline>
     (function () {
-      var links = document.querySelectorAll("[data-toc-link]");
-      if (!links.length || !("IntersectionObserver" in window)) return;
-      var byId = {};
-      links.forEach(function (a) {
-        byId[a.getAttribute("data-toc-link")] = a;
-      });
-      var obs = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            links.forEach(function (a) { a.classList.remove("active"); });
-            var cur = byId[e.target.id];
-            if (cur) cur.classList.add("active");
-          });
-        },
-        { rootMargin: "0px 0px -70% 0px", threshold: 0.05 }
+      var bar = document.getElementById("blog-progress-bar");
+      var pctEl = document.getElementById("toc-pct");
+      var article = document.getElementById("blog-article");
+      var links = Array.prototype.slice.call(
+        document.querySelectorAll("[data-toc-link]")
       );
-      Object.keys(byId).forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) obs.observe(el);
-      });
+
+      var targets = links
+        .map(function (a) {
+          var id = a.getAttribute("data-toc-link");
+          var el = id ? document.getElementById(id) : null;
+          return el ? { id: id, el: el, link: a } : null;
+        })
+        .filter(Boolean);
+
+      var activeId = "";
+
+      function update() {
+        if (article && bar) {
+          var rect = article.getBoundingClientRect();
+          var total = Math.max(1, article.offsetHeight - window.innerHeight * 0.7);
+          var passed = Math.max(0, Math.min(total, -rect.top));
+          var pct = Math.round((passed / total) * 100);
+          bar.style.width = pct + "%";
+          if (pctEl) pctEl.textContent = pct + "%";
+        }
+
+        if (!targets.length) return;
+        var current = targets[0];
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].el.getBoundingClientRect().top <= 130) {
+            current = targets[i];
+          } else {
+            break;
+          }
+        }
+        if (current && current.id !== activeId) {
+          activeId = current.id;
+          links.forEach(function (a) {
+            a.classList.toggle("active", a === current.link);
+          });
+          if (current.link.scrollIntoView) {
+            current.link.scrollIntoView({ block: "nearest" });
+          }
+        }
+      }
+
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          update();
+          ticking = false;
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      update();
     })();
   </script>
 </BaseLayout>

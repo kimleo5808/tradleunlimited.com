@@ -7,15 +7,64 @@
 import BlogLayout, { type RelatedItem, type TocItem } from "../../layouts/BlogLayout.astro";
 
 const toc: TocItem[] = [
-  { id: "total-exports-bar", label: "Read the Total Exports bar first" },
-  { id: "schedule-odds", label: "What 1,657 daily puzzles reveal" },
-  { id: "best-first-guesses", label: "Best first guesses & anchors" },
-  { id: "signature-exports", label: "2024 signature exports cheat sheet" },
-  { id: "easiest-vs-hardest", label: "Easiest vs. hardest countries (HHI)" },
-  { id: "triangulation-math", label: "Triangulation math & 99% rule" },
-  { id: "costly-mistakes", label: "Seven streak-breaking mistakes" },
-  { id: "daily-training", label: "10-minute daily training plan" },
-  { id: "faq", label: "Frequently asked questions" },
+  {
+    id: "total-exports-bar",
+    label: "1. Read the Total Exports bar",
+    children: [
+      { id: "mega-exporters", label: "Mega exporters (>$500B)" },
+      { id: "major-mid-economies", label: "Major & mid-tier ($20B–$500B)" },
+      { id: "small-micro-exporters", label: "Small & micro (<$20B)" },
+    ],
+  },
+  {
+    id: "schedule-odds",
+    label: "2. 1,657-day schedule odds",
+    children: [
+      { id: "continent-frequency", label: "Continent frequency" },
+      { id: "most-repeated-countries", label: "Top 10 repeated countries" },
+      { id: "overseas-territories", label: "Overseas territories trap" },
+    ],
+  },
+  {
+    id: "best-first-guesses",
+    label: "3. Best first guesses",
+    children: [
+      { id: "blind-opener", label: "Global opener (Egypt / Turkey)" },
+      { id: "regional-anchors", label: "Anchors by continent" },
+      { id: "shoot-for-one", label: "When to shoot for 1/6" },
+    ],
+  },
+  {
+    id: "signature-exports",
+    label: "4. 2024 signature exports",
+    children: [
+      { id: "petrostates-by-scale", label: "Oil & gas by scale" },
+      { id: "metals-and-ores", label: "Copper, gold & aluminum" },
+      { id: "industrial-fingerprints", label: "Chips, cars & pharma" },
+      { id: "agriculture-maritime", label: "Textiles, cocoa & ships" },
+    ],
+  },
+  {
+    id: "easiest-vs-hardest",
+    label: "5. Easiest vs. hardest (HHI)",
+    children: [
+      { id: "easiest-countries", label: "10 easiest single-block" },
+      { id: "hardest-countries", label: "10 hardest mosaic charts" },
+      { id: "crack-mosaic", label: "How to crack a mosaic" },
+    ],
+  },
+  {
+    id: "triangulation-math",
+    label: "6. Triangulation math",
+    children: [
+      { id: "rule-200km", label: "200 km rule & 45° cone" },
+      { id: "centroid-trap", label: "Center-to-center trap" },
+      { id: "rule-99-percent", label: "The 99% endgame rule" },
+    ],
+  },
+  { id: "costly-mistakes", label: "7. Seven costly mistakes" },
+  { id: "daily-training", label: "8. 10-minute training plan" },
+  { id: "faq", label: "9. FAQ" },
 ];
 
 const related: RelatedItem[] = [
@@ -277,7 +326,7 @@ const breadcrumbSchema = {
     </table>
   </div>
 
-  <h3>Mega Exporters (Over $500B) — Only 12 Countries Exist</h3>
+  <h3 id="mega-exporters">Mega Exporters (Over $500B) — Only 12 Countries Exist</h3>
   <p>
     Whenever the total crosses $500B, your universe collapses from 226 countries
     to just 12. You do not need a blind probe guess here — you can solve almost
@@ -293,7 +342,7 @@ const breadcrumbSchema = {
     North American auto supply chains.
   </p>
 
-  <h3>Major and Mid-Tier Economies ($20B to $500B)</h3>
+  <h3 id="major-mid-economies">Major and Mid-Tier Economies ($20B to $500B)</h3>
   <p>
     This 66-country band is where most satisfying Tradle deductions happen. These
     economies are large enough to export 90+ product categories, yet specialized
@@ -306,7 +355,7 @@ const breadcrumbSchema = {
     <a href="/country/bangladesh/">Bangladesh</a>.
   </p>
 
-  <h3>Small and Micro Exporters (Under $20B)</h3>
+  <h3 id="small-micro-exporters">Small and Micro Exporters (Under $20B)</h3>
   <p>
     Exactly 148 of the 226 economies in Tradle export less than $20B per year,
     and 86 fall below $2B. Many streak-ending rounds live in this tier because
@@ -337,7 +386,7 @@ const breadcrumbSchema = {
     most often improves your expected score over hundreds of rounds.
   </p>
 
-  <h3>Continent Frequency Breakdown</h3>
+  <h3 id="continent-frequency">Continent Frequency Breakdown</h3>
   <p>
     Africa and Asia together account for nearly half of all historical daily
     answers — 821 out of 1,657 puzzles (49.6%). South America, despite having
@@ -367,7 +416,7 @@ const breadcrumbSchema = {
     </table>
   </div>
 
-  <h3>The 10 Most Repeated Countries in Tradle History</h3>
+  <h3 id="most-repeated-countries">The 10 Most Repeated Countries in Tradle History</h3>
   <p>
     Yes — daily Tradle answers repeat frequently. Across 1,657 puzzles, the ten
     most repeated economies have each appeared 11 to 13 times:{" "}
@@ -389,7 +438,7 @@ const breadcrumbSchema = {
     days.
   </p>
 
-  <h3>Why Overseas Territories Break Streaks</h3>
+  <h3 id="overseas-territories">Why Overseas Territories Break Streaks</h3>
   <p>
     A classic surprise for newcomers is discovering that Tradle includes customs
     territories alongside sovereign nations. Places like the{" "}
@@ -436,7 +485,7 @@ const breadcrumbSchema = {
     </figcaption>
   </figure>
 
-  <h3>The Global Blind Opener — Egypt or Turkey</h3>
+  <h3 id="blind-opener">The Global Blind Opener — Egypt or Turkey</h3>
   <p>
     If the chart is a confusing mix of machinery, foodstuffs, and fuels, open
     with <a href="/country/egypt/">Egypt</a> or{" "}
@@ -451,7 +500,7 @@ const breadcrumbSchema = {
     the Americas.
   </p>
 
-  <h3>Best Regional Anchors by Continent</h3>
+  <h3 id="regional-anchors">Best Regional Anchors by Continent</h3>
   <p>
     Once the product mix narrows you to one continent, skip the global opener and
     drop a geometric center guess on that landmass instead. Consistency matters:
@@ -494,7 +543,7 @@ const breadcrumbSchema = {
     </li>
   </ul>
 
-  <h3>When to Skip Anchors and Shoot for a 1/6</h3>
+  <h3 id="shoot-for-one">When to Skip Anchors and Shoot for a 1/6</h3>
   <p>
     Break the anchor rule only when two independent signals lock onto a single
     economy. For example, 90% textiles at $59B can only be{" "}
@@ -668,7 +717,7 @@ const breadcrumbSchema = {
     </table>
   </div>
 
-  <h3>Crude Oil &amp; Gas — Separating Petrostates by Scale</h3>
+  <h3 id="petrostates-by-scale">Crude Oil &amp; Gas — Separating Petrostates by Scale</h3>
   <p>
     A giant brown block of Mineral Fuels is the single most common trap because
     more than 25 countries rely heavily on oil or natural gas. Never guess Saudi
@@ -686,7 +735,7 @@ const breadcrumbSchema = {
     <a href="/country/equatorial-guinea/">Equatorial Guinea</a>.
   </p>
 
-  <h3>Metals &amp; Ores — Copper, Gold, and Aluminum</h3>
+  <h3 id="metals-and-ores">Metals &amp; Ores — Copper, Gold, and Aluminum</h3>
   <p>
     In 2024 data, refined copper dominates two central-southern African neighbors
     above all others: the{" "}
@@ -704,7 +753,7 @@ const breadcrumbSchema = {
     <a href="/country/botswana/">Botswana</a> (65.9%).
   </p>
 
-  <h3>Chips, Cars, and Pharma — Industrial Fingerprints</h3>
+  <h3 id="industrial-fingerprints">Chips, Cars, and Pharma — Industrial Fingerprints</h3>
   <p>
     High-tech East Asia is famous for blue electrical machinery blocks, led by{" "}
     <a href="/country/taiwan/">Taiwan</a> (53.6%), the{" "}
@@ -724,7 +773,7 @@ const breadcrumbSchema = {
     <a href="/country/slovenia/">Slovenia</a> ($66B).
   </p>
 
-  <h3>Agriculture &amp; Maritime Oddities — Textiles, Cocoa, and Flag-of-Convenience Ships</h3>
+  <h3 id="agriculture-maritime">Agriculture &amp; Maritime Oddities — Textiles, Cocoa, and Flag-of-Convenience Ships</h3>
   <p>
     Two of the weirdest — yet easiest — charts in Tradle are textile monocultures
     and open ship registries. Look at how unmistakably distinct they appear side
@@ -825,7 +874,7 @@ const breadcrumbSchema = {
     </div>
   </div>
 
-  <h3>The 10 Easiest Single-Block Countries</h3>
+  <h3 id="easiest-countries">The 10 Easiest Single-Block Countries</h3>
   <p>
     Among economies exporting over $1B, these ten hold the highest single-product
     concentration in 2024: <a href="/country/iraq/">Iraq</a> (99.4% fuels),{" "}
@@ -840,7 +889,7 @@ const breadcrumbSchema = {
     <a href="/country/guyana/">Guyana</a> (86.8% fuels).
   </p>
 
-  <h3>The 10 Hardest Diversified Mosaic Countries</h3>
+  <h3 id="hardest-countries">The 10 Hardest Diversified Mosaic Countries</h3>
   <p>
     On the opposite end of the spectrum (economies above $10B ranked by lowest
     HHI), these ten produce the trickiest mosaic puzzles in Tradle:
@@ -872,7 +921,7 @@ const breadcrumbSchema = {
     </table>
   </div>
 
-  <h3>How to Crack a Mosaic Chart in 4 Guesses</h3>
+  <h3 id="crack-mosaic">How to Crack a Mosaic Chart in 4 Guesses</h3>
   <p>
     Notice a stunning pattern in that Top 10 list:{" "}
     <strong>
@@ -907,7 +956,7 @@ const breadcrumbSchema = {
     from 95% win-rate solvers.
   </p>
 
-  <h3>The 200 km Rule and the 45-Degree Compass Cone</h3>
+  <h3 id="rule-200km">The 200 km Rule and the 45-Degree Compass Cone</h3>
   <p>
     Tradle rounds compass bearings to eight directions (N, NE, E, SE, S, SW, W,
     NW). That means a "North" arrow covers a full 45-degree wedge — 22.5 degrees
@@ -920,7 +969,7 @@ const breadcrumbSchema = {
     clean angle.
   </p>
 
-  <h3>Avoiding the Center-to-Center Trap</h3>
+  <h3 id="centroid-trap">Avoiding the Center-to-Center Trap</h3>
   <p>
     Tradle measures distance between geographic country centroids, not borders.
     That creates huge optical illusions around continent-sized states like{" "}
@@ -934,7 +983,7 @@ const breadcrumbSchema = {
     geographic midpoint rather than its closest border.
   </p>
 
-  <h3>The 99% Rule and Border-Hopping Endgame</h3>
+  <h3 id="rule-99-percent">The 99% Rule and Border-Hopping Endgame</h3>
   <p>
     In Tradle's scoring formula, any incorrect guess caps at 99% proximity — even
     when the target is only 80 kilometers away. Only an exact match displays
