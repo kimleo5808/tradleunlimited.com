@@ -1,0 +1,1109 @@
+---
+/**
+ * /blog/tradle-strategy-and-tips/
+ * 博客 1：Tradle 进阶实战策略与 2024 贸易密码本（≥2,600 英文词）
+ * 数据全部源自本站 2024 BACI 226 国全库 + 1,657 天真实历史排期统计。
+ */
+import BlogLayout, { type RelatedItem, type TocItem } from "../../layouts/BlogLayout.astro";
+
+const toc: TocItem[] = [
+  { id: "total-exports-bar", label: "Read the Total Exports bar first" },
+  { id: "schedule-odds", label: "What 1,657 daily puzzles reveal" },
+  { id: "best-first-guesses", label: "Best first guesses & anchors" },
+  { id: "signature-exports", label: "2024 signature exports cheat sheet" },
+  { id: "easiest-vs-hardest", label: "Easiest vs. hardest countries (HHI)" },
+  { id: "triangulation-math", label: "Triangulation math & 99% rule" },
+  { id: "costly-mistakes", label: "Seven streak-breaking mistakes" },
+  { id: "daily-training", label: "10-minute daily training plan" },
+  { id: "faq", label: "Frequently asked questions" },
+];
+
+const related: RelatedItem[] = [
+  {
+    href: "/blog/games-like-tradle/",
+    title: "10 Best Games Like Tradle (2026)",
+    desc: "Compare the top daily geography, economics, and map-deduction games side by side.",
+  },
+  {
+    href: "/countries/",
+    title: "World Export Atlas (226 Economies)",
+    desc: "Search and inspect interactive 2024 treemaps for every country in the Tradle pool.",
+  },
+];
+
+const pageTitle = "Tradle Strategy Guide: Data-Backed Tips & Best Openers (2026)";
+const pageDesc =
+  "Master Tradle with 2024 BACI trade data and 1,657 daily puzzles analyzed: best opening guesses, 5 export-size tiers, signature products, and hardest countries.";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Tradle Strategy Guide: How to Win Consistently Using 2024 Trade Data",
+  description: pageDesc,
+  image: "https://tradleunlimited.com/images/blog/tradle-strategy-guide-cover.jpg",
+  datePublished: "2026-12-25",
+  dateModified: "2026-12-25",
+  author: { "@type": "Organization", name: "Tradle Unlimited" },
+  publisher: { "@type": "Organization", name: "Tradle Unlimited" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is the best first guess in Tradle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "When a treemap gives no clear regional clue, Egypt or Turkey is the strongest blind opener because both sit at the crossroads of Europe, Asia, and Africa — regions that account for 68.6% of all daily Tradle puzzles. When you already suspect a continent, pick a central regional anchor such as Germany, Nigeria, Thailand, or Brazil.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do you tell oil-exporting countries apart in Tradle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use the Total Exports bar first, then check the secondary blocks. In 2024 BACI data, Iraq ($109.2B, 99.4% mineral fuels), Qatar ($88.7B, 87.8%), Algeria ($48.2B, 90.8%), Libya ($30.6B, 95.8%), Guyana ($23.0B, 86.8%), and Equatorial Guinea ($4.5B, 93.0%) occupy completely different dollar tiers.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What are the hardest countries to guess in Tradle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Measured by the Herfindahl-Hirschman Index (HHI) across 2024 BACI data, the most diversified mosaic charts belong to mid-to-large industrial economies such as Croatia (top product only 10.3%), Portugal (13.0%), Turkey (12.6%), Bulgaria (10.9%), and France (11.3%), alongside tiny overseas territories with low export volumes.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does 99% proximity mean in Tradle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Tradle caps proximity at 99% for every non-exact guess, even if the distance is under 200 kilometers. Seeing 99% means the answer is almost always an immediate land neighbor, an enclave, or an adjacent island territory.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why do tiny islands sometimes show ships as 80% of their exports?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Open maritime registries — often called flags of convenience — record commercial vessel transfers and yacht registrations as goods exports in customs statistics. In 2024 data, ships and boats account for 87.0% of the Cayman Islands' exports and 78.7% of the Marshall Islands' exports.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How can I practice Tradle strategy without losing my daily streak?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use Tradle Unlimited's default practice mode, which deals no-repeat rounds across all 226 economies with separate streak tracking, and pair each missed round with the country's Export Atlas profile to learn its signature blocks.",
+      },
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://tradleunlimited.com/blog/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Tradle Strategy Guide",
+      item: "https://tradleunlimited.com/blog/tradle-strategy-and-tips/",
+    },
+  ],
+};
+---
+
+<BlogLayout
+  title={pageTitle}
+  description={pageDesc}
+  path="/blog/tradle-strategy-and-tips/"
+  keywords="tradle strategy, tradle tips, best first guess tradle, how to win tradle, hardest countries in tradle, tradle cheat sheet"
+  category="Strategy guide"
+  headline="Tradle Strategy Guide: How to Win Consistently Using 2024 Trade Data"
+  deck="A repeatable four-step winning framework built from 226 economies in the 2024 BACI customs database and 1,657 days of official Tradle history."
+  coverImage="/images/blog/tradle-strategy-guide-cover.jpg"
+  coverAlt="Editorial trade atlas illustration showing a colorful geometric export treemap framing a brass compass rose and maritime trade motifs"
+  published="December 25, 2026"
+  updated="December 25, 2026"
+  readingTime="15 min read"
+  toc={toc}
+  related={related}
+  schemas={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <p>
+    <strong>Winning Tradle consistently comes down to a four-step reading order:</strong>{" "}
+    check the total exports figure first, scan the signature product blocks second,
+    drop a calibrated regional anchor third, and triangulate neighbors with the
+    200 km proximity rule.
+  </p>
+  <p>
+    Most players do the exact opposite. They stare at colors, throw a random hunch
+    on guess one, and burn half their tries before even locking in the right
+    continent.
+  </p>
+  <p>
+    To build a reliable <strong>Tradle strategy</strong>, we analyzed every single
+    economy in the 2024 BACI harmonized customs dataset (226 countries totaling
+    $22.83 trillion in goods exports) alongside all 1,657 daily puzzles published
+    between June 2022 and December 2026. Every percentage, dollar tier, and
+    difficulty ranking in this guide comes straight from that dataset — and every
+    country links to its interactive chart in our{" "}
+    <a href="/countries/">World Export Atlas</a>.
+  </p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways-head">Key takeaways before your next round</p>
+    <ul>
+      <li>
+        <strong>Export volume narrows the map fastest:</strong> only 12 economies
+        on Earth export more than $500B in goods; 86 export under $2B.
+      </li>
+      <li>
+        <strong>Africa and Asia dominate the daily schedule:</strong> together
+        they account for 49.6% of all 1,657 daily Tradle puzzles since 2022.
+      </li>
+      <li>
+        <strong>Blind opener rule:</strong> Egypt or Turkey splits Europe, Asia,
+        and Africa in a single guess; switch to a regional center when a product
+        already gives away the continent.
+      </li>
+      <li>
+        <strong>Always inspect small blocks:</strong> on{" "}
+        <a href="/">Tradle Unlimited</a>, hovering or tapping tiny unlabeled tiles
+        often reveals dead giveaways like cocoa, coffee, or precious metals.
+      </li>
+    </ul>
+  </div>
+
+  <!-- ============ H2-1: Total Exports Bar ============ -->
+  <h2 id="total-exports-bar" style="--sec-color: var(--tm-gold)">
+    Step 1 — Read the Total Exports Bar Before the Colors
+  </h2>
+  <p>
+    <strong>The Total Exports bar is the single most underused clue in Tradle.</strong>{" "}
+    Before you try to decode a single colored tile, look at the dollar total above
+    the treemap.
+  </p>
+  <p>
+    Two countries can share almost identical export colors yet sit orders of
+    magnitude apart in size. Oil covers more than 85% of the chart for both{" "}
+    <a href="/country/iraq/">Iraq</a> and{" "}
+    <a href="/country/equatorial-guinea/">Equatorial Guinea</a>, but Iraq exports
+    $109.2B while Equatorial Guinea exports $4.5B.
+  </p>
+  <p>
+    Across the 226 economies in our 2024 BACI database, export volume splits cleanly
+    into five tiers. Memorizing the boundaries turns an overwhelming global pool
+    into a short mental checklist.
+  </p>
+
+  <div class="table-scroll">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Export tier (2024)</th>
+          <th>Annual volume</th>
+          <th>Count</th>
+          <th>Representative economies</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mega</strong></td>
+          <td>&gt; $500B</td>
+          <td>12</td>
+          <td>
+            <a href="/country/china/">China</a> ($3.59T),{" "}
+            <a href="/country/united-states/">US</a> ($1.86T),{" "}
+            <a href="/country/germany/">Germany</a> ($1.51T),{" "}
+            <a href="/country/south-korea/">South Korea</a> ($764B),{" "}
+            <a href="/country/japan/">Japan</a> ($759B)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Major</strong></td>
+          <td>$100B – $500B</td>
+          <td>29</td>
+          <td>
+            <a href="/country/india/">India</a> ($459B),{" "}
+            <a href="/country/united-kingdom/">UK</a> ($404B),{" "}
+            <a href="/country/switzerland/">Switzerland</a> ($399B),{" "}
+            <a href="/country/brazil/">Brazil</a> ($358B),{" "}
+            <a href="/country/chile/">Chile</a> ($102B)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Mid-Tier</strong></td>
+          <td>$20B – $100B</td>
+          <td>37</td>
+          <td>
+            <a href="/country/philippines/">Philippines</a> ($99B),{" "}
+            <a href="/country/qatar/">Qatar</a> ($89B),{" "}
+            <a href="/country/portugal/">Portugal</a> ($85B),{" "}
+            <a href="/country/peru/">Peru</a> ($77B),{" "}
+            <a href="/country/bangladesh/">Bangladesh</a> ($59B)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Small</strong></td>
+          <td>$2B – $20B</td>
+          <td>62</td>
+          <td>
+            <a href="/country/estonia/">Estonia</a> ($20B),{" "}
+            <a href="/country/bahrain/">Bahrain</a> ($18B),{" "}
+            <a href="/country/ghana/">Ghana</a> ($16B),{" "}
+            <a href="/country/guatemala/">Guatemala</a> ($15B),{" "}
+            <a href="/country/iceland/">Iceland</a> ($7B)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Micro</strong></td>
+          <td>&lt; $2B</td>
+          <td>86</td>
+          <td>
+            <a href="/country/greenland/">Greenland</a> ($1.6B),{" "}
+            <a href="/country/fiji/">Fiji</a> ($1.2B),{" "}
+            <a href="/country/maldives/">Maldives</a> ($290M),{" "}
+            <a href="/country/barbados/">Barbados</a> ($430M),{" "}
+            <a href="/country/saint-kitts-and-nevis/">St. Kitts &amp; Nevis</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Mega Exporters (Over $500B) — Only 12 Countries Exist</h3>
+  <p>
+    Whenever the total crosses $500B, your universe collapses from 226 countries
+    to just 12. You do not need a blind probe guess here — you can solve almost
+    every Mega round in one or two tries.
+  </p>
+  <p>
+    Look at the dominant blue or indigo section to separate them instantly.{" "}
+    <a href="/country/china/">China</a> ($3.59T) is in a league of its own above
+    three trillion; <a href="/country/germany/">Germany</a> ($1.51T) pairs
+    machinery with massive cars; <a href="/country/south-korea/">South Korea</a>{" "}
+    ($764B) leans heavily into integrated electronics; and{" "}
+    <a href="/country/mexico/">Mexico</a> ($645B) combines electronics with
+    North American auto supply chains.
+  </p>
+
+  <h3>Major and Mid-Tier Economies ($20B to $500B)</h3>
+  <p>
+    This 66-country band is where most satisfying Tradle deductions happen. These
+    economies are large enough to export 90+ product categories, yet specialized
+    enough to preserve distinct regional signatures.
+  </p>
+  <p>
+    Pair volume with your top two blocks to isolate lookalikes. A $399B chart
+    with gold and pharmaceuticals is <a href="/country/switzerland/">Switzerland</a>,
+    while a $59B chart flooded with 90% green textiles is unmistakably{" "}
+    <a href="/country/bangladesh/">Bangladesh</a>.
+  </p>
+
+  <h3>Small and Micro Exporters (Under $20B)</h3>
+  <p>
+    Exactly 148 of the 226 economies in Tradle export less than $20B per year,
+    and 86 fall below $2B. Many streak-ending rounds live in this tier because
+    players overlook Caribbean islands, Pacific microstates, and overseas
+    territories.
+  </p>
+  <p>
+    When the total drops under $500M, immediately stop guessing major UN states.
+    Think island chains (Oceania and the Caribbean), landlocked microstates
+    (Andorra, San Marino), or territories like{" "}
+    <a href="/country/greenland/">Greenland</a> and{" "}
+    <a href="/country/falkland-islands-malvinas/">the Falkland Islands</a>.
+  </p>
+
+  <!-- ============ H2-2: 1,657 Daily Puzzles ============ -->
+  <h2 id="schedule-odds" style="--sec-color: var(--tm-teal)">
+    What 1,657 Daily Puzzles Reveal About Tradle's Schedule
+  </h2>
+  <p>
+    <strong>Tradle does not weight countries by GDP or population.</strong> Our
+    audit of all 1,657 daily puzzles from June 14, 2022 through December 25, 2026
+    shows that the schedule draws broadly across every continent and territory in
+    the OEC database.
+  </p>
+  <p>
+    Understanding those base rates changes how you break ties. When two
+    candidates fit your export chart equally well, knowing which regions appear
+    most often improves your expected score over hundreds of rounds.
+  </p>
+
+  <h3>Continent Frequency Breakdown</h3>
+  <p>
+    Africa and Asia together account for nearly half of all historical daily
+    answers — 821 out of 1,657 puzzles (49.6%). South America, despite having
+    famous commodity giants like Chile and Brazil, represents only 6.3% because
+    the continent contains just 13 economies in the pool.
+  </p>
+
+  <div class="table-scroll">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>Daily puzzles (2022–2026)</th>
+          <th>Share of schedule</th>
+          <th>Economies in pool</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Africa</strong></td><td>430</td><td>26.0%</td><td>55</td></tr>
+        <tr><td><strong>Asia</strong></td><td>391</td><td>23.6%</td><td>54</td></tr>
+        <tr><td><strong>Europe</strong></td><td>314</td><td>19.0%</td><td>42</td></tr>
+        <tr><td><strong>North America &amp; Caribbean</strong></td><td>254</td><td>15.3%</td><td>36</td></tr>
+        <tr><td><strong>Oceania</strong></td><td>156</td><td>9.4%</td><td>25</td></tr>
+        <tr><td><strong>South America</strong></td><td>105</td><td>6.3%</td><td>13</td></tr>
+        <tr><td><strong>Southern Territories</strong></td><td>7</td><td>0.4%</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The 10 Most Repeated Countries in Tradle History</h3>
+  <p>
+    Yes — daily Tradle answers repeat frequently. Across 1,657 puzzles, the ten
+    most repeated economies have each appeared 11 to 13 times:{" "}
+    <a href="/country/brazil/">Brazil</a> (13),{" "}
+    <a href="/country/cayman-islands/">Cayman Islands</a> (12),{" "}
+    <a href="/country/ukraine/">Ukraine</a> (12),{" "}
+    <a href="/country/zambia/">Zambia</a> (12),{" "}
+    <a href="/country/switzerland/">Switzerland</a> (11),{" "}
+    <a href="/country/mexico/">Mexico</a> (11),{" "}
+    <a href="/country/madagascar/">Madagascar</a> (11),{" "}
+    <a href="/country/bahrain/">Bahrain</a> (11),{" "}
+    <a href="/country/ecuador/">Ecuador</a> (11), and the{" "}
+    <a href="/country/united-states/">United States</a> (11).
+  </p>
+  <p>
+    You can inspect the complete day-by-day log anytime in our{" "}
+    <a href="/tradle-answer-archive/">Tradle Answers Archive</a>. Memorizing
+    those ten charts alone gives you an edge on roughly 7% of all historical
+    days.
+  </p>
+
+  <h3>Why Overseas Territories Break Streaks</h3>
+  <p>
+    A classic surprise for newcomers is discovering that Tradle includes customs
+    territories alongside sovereign nations. Places like the{" "}
+    <a href="/country/cayman-islands/">Cayman Islands</a>,{" "}
+    <a href="/country/curacao/">Curaçao</a>,{" "}
+    <a href="/country/new-caledonia/">New Caledonia</a>, and{" "}
+    <a href="/country/bermuda/">Bermuda</a> all have separate BACI records.
+  </p>
+  <p>
+    Spot them early by combining two signals: a sub-$3B total exports bar and an
+    unusual niche spike (such as 87% ships, 70% fish, or 60% nickel ores). When
+    an arrow points straight into the Caribbean or South Pacific with a tiny
+    dollar figure, check territories before guessing mainland states.
+  </p>
+
+  <!-- ============ H2-3: Best First Guesses ============ -->
+  <h2 id="best-first-guesses" style="--sec-color: var(--tm-blue)">
+    The Best First Guesses in Tradle (And When to Use Each)
+  </h2>
+  <p>
+    <strong>Your first guess should maximize information, not chase a lucky 1/6.</strong>{" "}
+    Unless a treemap screams a single unmistakable economy, treat Guess 1 as a
+    radar ping that cuts the planet in half.
+  </p>
+  <p>
+    Strong players keep two types of openers in their pocket: one global blind
+    opener for ambiguous charts, and six regional anchors for charts that already
+    hint at a continent.
+  </p>
+
+  <figure class="blog-figure">
+    <img
+      src="/images/blog/tradle-triangulation-map.jpg"
+      alt="Editorial cartography diagram showing three regional anchor points emitting distance rings and gold compass arrows converging on a target country"
+      width="1280"
+      height="720"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      Triangulation in action: anchor guesses from distinct regions turn distance
+      rings and compass arrows into a tight geographic intersection within two to
+      three tries.
+    </figcaption>
+  </figure>
+
+  <h3>The Global Blind Opener — Egypt or Turkey</h3>
+  <p>
+    If the chart is a confusing mix of machinery, foodstuffs, and fuels, open
+    with <a href="/country/egypt/">Egypt</a> or{" "}
+    <a href="/country/turkey/">Turkey</a>. Both sit right at the hinge of Europe,
+    Asia, and Africa — three regions that cover 68.6% of the entire Tradle
+    schedule.
+  </p>
+  <p>
+    Every direction arrow from Egypt tells a clear story. Northwest points into
+    Europe, east sweeps toward South and East Asia, south tracks down sub-Saharan
+    Africa, and a low proximity (under 55%) pointing west immediately confirms
+    the Americas.
+  </p>
+
+  <h3>Best Regional Anchors by Continent</h3>
+  <p>
+    Once the product mix narrows you to one continent, skip the global opener and
+    drop a geometric center guess on that landmass instead. Consistency matters:
+    using the same anchor every time trains your intuition for exact kilometer
+    distances.
+  </p>
+  <ul>
+    <li>
+      <strong>Europe → <a href="/country/germany/">Germany</a>:</strong> central
+      enough that 800–1,500 km separates Nordic, Iberian, Balkan, and Baltic
+      neighbors cleanly.
+    </li>
+    <li>
+      <strong>Africa → <a href="/country/nigeria/">Nigeria</a> or{" "}
+      <a href="/country/kenya/">Kenya</a>:</strong> Nigeria anchors West and
+      Central Africa (cocoa, oil, gold); Kenya anchors East and Southern Africa
+      (coffee, tea, minerals).
+    </li>
+    <li>
+      <strong>Asia → <a href="/country/thailand/">Thailand</a> or{" "}
+      <a href="/country/uzbekistan/">Uzbekistan</a>:</strong> Thailand covers
+      East and Southeast Asian manufacturing; Uzbekistan splits Central Asia, the
+      Middle East, and South Asia.
+    </li>
+    <li>
+      <strong>South America → <a href="/country/brazil/">Brazil</a> or{" "}
+      <a href="/country/bolivia/">Bolivia</a>:</strong> Bolivia sits dead center
+      on the continent, making compass arrows to every Andean and Southern Cone
+      neighbor razor sharp.
+    </li>
+    <li>
+      <strong>North America &amp; Caribbean → <a href="/country/mexico/">Mexico</a> or{" "}
+      <a href="/country/jamaica/">Jamaica</a>:</strong> Jamaica is ideal when a
+      sub-$2B chart smells like Caribbean islands.
+    </li>
+    <li>
+      <strong>Oceania → <a href="/country/fiji/">Fiji</a>:</strong> far better
+      than Australia for Pacific microstates because Fiji sits near the center of
+      Polynesia, Melanesia, and Micronesia.
+    </li>
+  </ul>
+
+  <h3>When to Skip Anchors and Shoot for a 1/6</h3>
+  <p>
+    Break the anchor rule only when two independent signals lock onto a single
+    economy. For example, 90% textiles at $59B can only be{" "}
+    <a href="/country/bangladesh/">Bangladesh</a>, and 32% aluminum paired with
+    31% fish at $7B can only be <a href="/country/iceland/">Iceland</a>.
+  </p>
+  <p>
+    Even when you miss a confident shot on Guess 1, you still land right inside
+    the target region with a 90%+ proximity clue. That makes high-conviction
+    openers mathematically safe.
+  </p>
+
+  <!-- ============ H2-4: Signature Exports Cheat Sheet ============ -->
+  <h2 id="signature-exports" style="--sec-color: var(--tm-coral)">
+    Signature Exports Cheat Sheet (2024 BACI Data)
+  </h2>
+  <p>
+    <strong>Certain commodities act like economic fingerprints.</strong> Below is
+    our 2024 BACI quick-reference table across 14 signature export categories
+    (filtered to economies exporting over $1B so tiny anomalies don't distort the
+    list). Click any country to open its interactive chart.
+  </p>
+
+  <div class="table-scroll">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Signature product</th>
+          <th>Color family</th>
+          <th>Top share leaders in 2024 BACI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Crude Oil &amp; Fuels</strong></td>
+          <td>Mineral brown</td>
+          <td>
+            <a href="/country/iraq/">Iraq</a> (99.4%),{" "}
+            <a href="/country/libya/">Libya</a> (95.8%),{" "}
+            <a href="/country/equatorial-guinea/">Eq. Guinea</a> (93.0%),{" "}
+            <a href="/country/turkmenistan/">Turkmenistan</a> (92.3%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Textiles &amp; Clothing</strong></td>
+          <td>Textile green</td>
+          <td>
+            <a href="/country/bangladesh/">Bangladesh</a> (90.0%),{" "}
+            <a href="/country/pakistan/">Pakistan</a> (54.1%),{" "}
+            <a href="/country/lesotho/">Lesotho</a> (44.5%),{" "}
+            <a href="/country/sri-lanka/">Sri Lanka</a> (43.0%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Precious Metals &amp; Stones</strong></td>
+          <td>Gold / bronze</td>
+          <td>
+            <a href="/country/burkina-faso/">Burkina Faso</a> (87.3%),{" "}
+            <a href="/country/kyrgyzstan/">Kyrgyzstan</a> (73.5%),{" "}
+            <a href="/country/suriname/">Suriname</a> (69.3%),{" "}
+            <a href="/country/botswana/">Botswana</a> (65.9%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Ships &amp; Boats</strong></td>
+          <td>Transport indigo</td>
+          <td>
+            <a href="/country/cayman-islands/">Cayman Islands</a> (87.0%),{" "}
+            <a href="/country/marshall-islands/">Marshall Islands</a> (78.7%),{" "}
+            <a href="/country/liberia/">Liberia</a> (19.0%),{" "}
+            <a href="/country/panama/">Panama</a> (18.2%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Ores, Slag &amp; Ash</strong></td>
+          <td>Mineral brown</td>
+          <td>
+            <a href="/country/guinea/">Guinea</a> (86.4%),{" "}
+            <a href="/country/sierra-leone/">Sierra Leone</a> (72.2%),{" "}
+            <a href="/country/mauritania/">Mauritania</a> (40.5%),{" "}
+            <a href="/country/peru/">Peru</a> (38.3%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Fish &amp; Seafood</strong></td>
+          <td>Animal coral</td>
+          <td>
+            <a href="/country/greenland/">Greenland</a> (79.0%),{" "}
+            <a href="/country/iceland/">Iceland</a> (30.8%),{" "}
+            <a href="/country/ecuador/">Ecuador</a> (17.4%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Copper Articles</strong></td>
+          <td>Metals rust</td>
+          <td>
+            <a href="/country/democratic-republic-of-the-congo/">DR Congo</a> (69.9%),{" "}
+            <a href="/country/zambia/">Zambia</a> (68.9%),{" "}
+            <a href="/country/congo/">Congo</a> (22.0%),{" "}
+            <a href="/country/chile/">Chile</a> (19.9% + 28.7% ores)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Electronics &amp; Chips</strong></td>
+          <td>Machines blue</td>
+          <td>
+            <a href="/country/taiwan/">Taiwan</a> (53.6%),{" "}
+            <a href="/country/philippines/">Philippines</a> (47.9%),{" "}
+            <a href="/country/vietnam/">Vietnam</a> (39.4%),{" "}
+            <a href="/country/south-korea/">South Korea</a> (35.1%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Coffee, Tea &amp; Spices</strong></td>
+          <td>Vegetable gold</td>
+          <td>
+            <a href="/country/ethiopia/">Ethiopia</a> (45.7%),{" "}
+            <a href="/country/kenya/">Kenya</a> (20.1%),{" "}
+            <a href="/country/madagascar/">Madagascar</a> (16.5%),{" "}
+            <a href="/country/uganda/">Uganda</a> (16.2%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Cars &amp; Vehicles</strong></td>
+          <td>Transport indigo</td>
+          <td>
+            <a href="/country/slovakia/">Slovakia</a> (39.7%),{" "}
+            <a href="/country/georgia/">Georgia</a> (27.5%),{" "}
+            <a href="/country/mexico/">Mexico</a> (25.1%),{" "}
+            <a href="/country/czechia/">Czechia</a> (23.6%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Pharmaceuticals</strong></td>
+          <td>Chemical magenta</td>
+          <td>
+            <a href="/country/ireland/">Ireland</a> (38.9%),{" "}
+            <a href="/country/slovenia/">Slovenia</a> (38.6%),{" "}
+            <a href="/country/switzerland/">Switzerland</a> (22.3%),{" "}
+            <a href="/country/denmark/">Denmark</a> (16.4%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Cocoa Preparations</strong></td>
+          <td>Foodstuffs orange</td>
+          <td>
+            <a href="/country/cote-d-ivoire/">Côte d'Ivoire</a> (34.5%),{" "}
+            <a href="/country/cameroon/">Cameroon</a> (27.6%),{" "}
+            <a href="/country/ghana/">Ghana</a> (16.9%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Aluminum</strong></td>
+          <td>Metals rust</td>
+          <td>
+            <a href="/country/iceland/">Iceland</a> (32.1%),{" "}
+            <a href="/country/bahrain/">Bahrain</a> (26.8%),{" "}
+            <a href="/country/mozambique/">Mozambique</a> (15.0%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Wood &amp; Timber</strong></td>
+          <td>Wood brown</td>
+          <td>
+            <a href="/country/latvia/">Latvia</a> (17.1%),{" "}
+            <a href="/country/finland/">Finland</a> (paper + wood),{" "}
+            <a href="/country/new-zealand/">New Zealand</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Crude Oil &amp; Gas — Separating Petrostates by Scale</h3>
+  <p>
+    A giant brown block of Mineral Fuels is the single most common trap because
+    more than 25 countries rely heavily on oil or natural gas. Never guess Saudi
+    Arabia automatically.
+  </p>
+  <p>
+    Check the Total Exports bar to split them cleanly: $300B+ points to{" "}
+    <a href="/country/russia/">Russia</a> ($377B) or the{" "}
+    <a href="/country/united-arab-emirates/">UAE</a> ($311B); $80B–$115B
+    points to <a href="/country/iraq/">Iraq</a> ($109B) or{" "}
+    <a href="/country/qatar/">Qatar</a> ($89B); $20B–$50B catches{" "}
+    <a href="/country/algeria/">Algeria</a>, <a href="/country/libya/">Libya</a>,
+    and fast-rising oil exporter <a href="/country/guyana/">Guyana</a> ($23B);
+    and under $10B signals <a href="/country/chad/">Chad</a> or{" "}
+    <a href="/country/equatorial-guinea/">Equatorial Guinea</a>.
+  </p>
+
+  <h3>Metals &amp; Ores — Copper, Gold, and Aluminum</h3>
+  <p>
+    In 2024 data, refined copper dominates two central-southern African neighbors
+    above all others: the{" "}
+    <a href="/country/democratic-republic-of-the-congo/">Democratic Republic of the Congo</a>{" "}
+    (69.9%, $29.6B) and <a href="/country/zambia/">Zambia</a> (68.9%, $14.6B).
+    Notice how the total export figure separates them immediately — DR Congo is
+    more than double Zambia's export volume.
+  </p>
+  <p>
+    <a href="/country/chile/">Chile</a> ($101.7B) looks different: it splits
+    between Ores, Slag &amp; Ash (~29%) and Copper articles (~20%), backed by
+    chemicals, fruit, and salmon. Meanwhile, a chart dominated by Precious Stones
+    &amp; Metals with a sub-$10B total points to West African gold producers like{" "}
+    <a href="/country/burkina-faso/">Burkina Faso</a> (87.3%) or diamond giant{" "}
+    <a href="/country/botswana/">Botswana</a> (65.9%).
+  </p>
+
+  <h3>Chips, Cars, and Pharma — Industrial Fingerprints</h3>
+  <p>
+    High-tech East Asia is famous for blue electrical machinery blocks, led by{" "}
+    <a href="/country/taiwan/">Taiwan</a> (53.6%), the{" "}
+    <a href="/country/philippines/">Philippines</a> (47.9%), and{" "}
+    <a href="/country/vietnam/">Vietnam</a> (39.4%). Check the secondary color:
+    Vietnam pairs electronics with textiles and footwear, whereas Taiwan pairs
+    chips with precision machinery and plastics.
+  </p>
+  <p>
+    In Europe, watch out for two automotive specialists that surprise almost
+    everyone: <a href="/country/slovakia/">Slovakia</a> (39.7% vehicles) leads the
+    entire world in vehicle export share, while{" "}
+    <a href="/country/georgia/">Georgia</a> (27.5% vehicles, $6.5B total) acts
+    as a regional used-car re-export hub for the Caucasus and Central Asia.
+    Heavy pharmaceutical magenta blocks above 35% are almost exclusively{" "}
+    <a href="/country/ireland/">Ireland</a> ($230B+) or{" "}
+    <a href="/country/slovenia/">Slovenia</a> ($66B).
+  </p>
+
+  <h3>Agriculture &amp; Maritime Oddities — Textiles, Cocoa, and Flag-of-Convenience Ships</h3>
+  <p>
+    Two of the weirdest — yet easiest — charts in Tradle are textile monocultures
+    and open ship registries. Look at how unmistakably distinct they appear side
+    by side in 2024 data:
+  </p>
+
+  <div class="svg-compare">
+    <div class="svg-compare-card">
+      <div class="svg-compare-head">
+        <strong><a href="/country/bangladesh/">Bangladesh</a></strong>
+        <span class="svg-compare-tag">90.0% Textiles · $58.8B</span>
+      </div>
+      <img
+        src="/treemaps/asbgd.svg"
+        alt="2024 export treemap of Bangladesh dominated by knitted and non-knitted clothing in green"
+        width="780"
+        height="546"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="svg-compare-note">
+        A solid wall of green textiles covering 90% of the chart — the clearest
+        apparel fingerprint on Earth.
+      </p>
+    </div>
+    <div class="svg-compare-card">
+      <div class="svg-compare-head">
+        <strong><a href="/country/cayman-islands/">Cayman Islands</a></strong>
+        <span class="svg-compare-tag">87.0% Ships · $2.3B</span>
+      </div>
+      <img
+        src="/treemaps/nacym.svg"
+        alt="2024 export treemap of Cayman Islands dominated by ships, boats, and floating structures"
+        width="780"
+        height="546"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="svg-compare-note">
+        87% indigo ships at $2.3B — a classic open maritime registry that has
+        appeared 12 times in daily Tradle history.
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ H2-5: Easiest vs Hardest ============ -->
+  <h2 id="easiest-vs-hardest" style="--sec-color: var(--tm-moss)">
+    Easiest vs. Hardest Countries in Tradle (Measured by HHI)
+  </h2>
+  <p>
+    <strong>Diversification is what makes a Tradle chart hard.</strong> To rank
+    difficulty objectively rather than by guesswork, we calculated the
+    Herfindahl-Hirschman Index (HHI) across all 226 economies in our 2024 BACI
+    dataset.
+  </p>
+  <p>
+    A high HHI means one giant commodity owns the entire rectangle — easy to
+    categorize at a glance. A low HHI means dozens of medium-sized products share
+    the canvas evenly, creating a colorful mosaic with no obvious giveaway.
+  </p>
+
+  <div class="svg-compare">
+    <div class="svg-compare-card">
+      <div class="svg-compare-head">
+        <strong><a href="/country/iraq/">Iraq</a> (Easiest extreme)</strong>
+        <span class="svg-compare-tag">Top 1 = 99.4% · $109.2B</span>
+      </div>
+      <img
+        src="/treemaps/asirq.svg"
+        alt="2024 export treemap of Iraq showing 99.4 percent mineral fuels in one solid brown rectangle"
+        width="780"
+        height="546"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="svg-compare-note">
+        Nearly a single brown block: mineral fuels account for 99.4% of Iraq's
+        goods exports.
+      </p>
+    </div>
+    <div class="svg-compare-card">
+      <div class="svg-compare-head">
+        <strong><a href="/country/croatia/">Croatia</a> (Hardest mosaic)</strong>
+        <span class="svg-compare-tag">Top 1 = 10.3% · $22.6B</span>
+      </div>
+      <img
+        src="/treemaps/euhrv.svg"
+        alt="2024 export treemap of Croatia showing a highly diversified mosaic with no block above 10.3 percent"
+        width="780"
+        height="546"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="svg-compare-note">
+        The most diversified economy above $10B in our 2024 dataset: no single
+        product exceeds 10.3%.
+      </p>
+    </div>
+  </div>
+
+  <h3>The 10 Easiest Single-Block Countries</h3>
+  <p>
+    Among economies exporting over $1B, these ten hold the highest single-product
+    concentration in 2024: <a href="/country/iraq/">Iraq</a> (99.4% fuels),{" "}
+    <a href="/country/libya/">Libya</a> (95.8% fuels),{" "}
+    <a href="/country/equatorial-guinea/">Equatorial Guinea</a> (93.0% fuels),{" "}
+    <a href="/country/turkmenistan/">Turkmenistan</a> (92.3% fuels),{" "}
+    <a href="/country/chad/">Chad</a> (91.4% fuels),{" "}
+    <a href="/country/algeria/">Algeria</a> (90.8% fuels),{" "}
+    <a href="/country/qatar/">Qatar</a> (87.8% fuels),{" "}
+    <a href="/country/burkina-faso/">Burkina Faso</a> (87.3% gold/precious),{" "}
+    <a href="/country/cayman-islands/">Cayman Islands</a> (87.0% ships), and{" "}
+    <a href="/country/guyana/">Guyana</a> (86.8% fuels).
+  </p>
+
+  <h3>The 10 Hardest Diversified Mosaic Countries</h3>
+  <p>
+    On the opposite end of the spectrum (economies above $10B ranked by lowest
+    HHI), these ten produce the trickiest mosaic puzzles in Tradle:
+  </p>
+
+  <div class="table-scroll">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Country</th>
+          <th>Largest single block (2024)</th>
+          <th>Total exports</th>
+          <th>HHI (lower = harder)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><a href="/country/croatia/">Croatia</a></td><td>10.3% Electrical machinery</td><td>$22.6B</td><td>4.2</td></tr>
+        <tr><td>2</td><td><a href="/country/portugal/">Portugal</a></td><td>13.0% Cars &amp; vehicles</td><td>$84.8B</td><td>4.7</td></tr>
+        <tr><td>3</td><td><a href="/country/turkey/">Turkey</a></td><td>12.6% Cars &amp; vehicles</td><td>$273.2B</td><td>4.8</td></tr>
+        <tr><td>4</td><td><a href="/country/bulgaria/">Bulgaria</a></td><td>10.9% Mineral fuels</td><td>$50.9B</td><td>4.8</td></tr>
+        <tr><td>5</td><td><a href="/country/france/">France</a></td><td>11.3% Industrial machinery</td><td>$628.5B</td><td>4.9</td></tr>
+        <tr><td>6</td><td><a href="/country/lithuania/">Lithuania</a></td><td>13.9% Mineral fuels</td><td>$37.2B</td><td>5.2</td></tr>
+        <tr><td>7</td><td><a href="/country/india/">India</a></td><td>11.7% Mineral fuels</td><td>$459.2B</td><td>5.2</td></tr>
+        <tr><td>8</td><td><a href="/country/serbia/">Serbia</a></td><td>15.8% Electrical machinery</td><td>$34.7B</td><td>5.2</td></tr>
+        <tr><td>9</td><td><a href="/country/spain/">Spain</a></td><td>17.0% Cars &amp; vehicles</td><td>$394.7B</td><td>5.2</td></tr>
+        <tr><td>10</td><td><a href="/country/guatemala/">Guatemala</a></td><td>14.0% Edible fruits &amp; nuts</td><td>$15.4B</td><td>5.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>How to Crack a Mosaic Chart in 4 Guesses</h3>
+  <p>
+    Notice a stunning pattern in that Top 10 list:{" "}
+    <strong>
+      eight of the ten most diversified economies in the world are in Europe or
+      at Europe's edge.
+    </strong>{" "}
+    European single-market integration creates balanced industrial mosaics
+    across Portugal, Croatia, Bulgaria, Serbia, Lithuania, France, Spain, and
+    Turkey.
+  </p>
+  <p>
+    When you face a colorful mosaic with no block above 15%, stop squinting at
+    individual tiles. Open immediately with <a href="/country/germany/">Germany</a>{" "}
+    or <a href="/country/turkey/">Turkey</a>, check the export total to narrow to
+    two or three candidates in that distance ring, and use Guess 2 to lock in the
+    exact corner of Europe.
+  </p>
+
+  <!-- ============ H2-6: Triangulation Math ============ -->
+  <h2 id="triangulation-math" style="--sec-color: var(--tm-plum)">
+    Triangulation Math — Turning Arrows and Percentages Into Coordinates
+  </h2>
+  <p>
+    <strong>Every 1% of proximity equals roughly 200 kilometers.</strong> Because
+    Tradle computes proximity against half of Earth's circumference (20,000 km),
+    you can convert percentages into mental map circles in half a second.
+  </p>
+  <p>
+    For a quick refresher on how the game calculates distance and compass
+    bearings, see our <a href="/how-to-play/">How to Play Tradle guide</a>. Here
+    are the three advanced navigation subtleties that separate casual players
+    from 95% win-rate solvers.
+  </p>
+
+  <h3>The 200 km Rule and the 45-Degree Compass Cone</h3>
+  <p>
+    Tradle rounds compass bearings to eight directions (N, NE, E, SE, S, SW, W,
+    NW). That means a "North" arrow covers a full 45-degree wedge — 22.5 degrees
+    to the left and 22.5 degrees to the right of due north.
+  </p>
+  <p>
+    Over 4,000 kilometers, a 45-degree cone spreads more than 3,000 kilometers
+    wide. Never move blindly in a straight line on Guess 2; offset your second
+    guess slightly to one side of the expected zone so your two arrows cross at a
+    clean angle.
+  </p>
+
+  <h3>Avoiding the Center-to-Center Trap</h3>
+  <p>
+    Tradle measures distance between geographic country centroids, not borders.
+    That creates huge optical illusions around continent-sized states like{" "}
+    <a href="/country/russia/">Russia</a>, <a href="/country/canada/">Canada</a>,{" "}
+    <a href="/country/china/">China</a>, and <a href="/country/brazil/">Brazil</a>.
+  </p>
+  <p>
+    For instance, guessing Russia when the answer is Ukraine or Finland can still
+    return a distance over 3,000 km pointing west, simply because Russia's center
+    sits deep in Siberia. Whenever you guess near a giant country, picture its
+    geographic midpoint rather than its closest border.
+  </p>
+
+  <h3>The 99% Rule and Border-Hopping Endgame</h3>
+  <p>
+    In Tradle's scoring formula, any incorrect guess caps at 99% proximity — even
+    when the target is only 80 kilometers away. Only an exact match displays
+    100%.
+  </p>
+  <p>
+    When you hit 98% or 99% with two guesses left, switch completely from trade
+    analysis to map precision. Look at the exact kilometer readout (under 400 km
+    means an immediate neighbor or enclave) and check whether an island territory
+    or microstate sits in that arrow's direction.
+  </p>
+
+  <!-- ============ H2-7: Seven Costly Mistakes ============ -->
+  <h2 id="costly-mistakes" style="--sec-color: var(--tm-coral)">
+    Seven Costly Mistakes That Break Winning Streaks
+  </h2>
+  <p>
+    <strong>Most lost Tradle streaks come from process errors, not lack of trivia.</strong>{" "}
+    Eliminating these seven habits will immediately lift your solve rate:
+  </p>
+  <ol>
+    <li>
+      <strong>Ignoring the Total Exports bar:</strong> guessing a $300B economy
+      when the header says $1.4B wastes an entire turn.
+    </li>
+    <li>
+      <strong>Skipping interactive small-block inspection:</strong> on{" "}
+      <a href="/">Tradle Unlimited</a>, hovering or tapping tiny unlabeled tiles
+      in the bottom-right corner reveals niche clues (spices, diamonds, tobacco,
+      cocoa) that break ties between similar neighbors.
+    </li>
+    <li>
+      <strong>Opening with microstates or edge countries:</strong> guessing New
+      Zealand or Iceland on Turn 1 pushes your distance to extremes and gives you
+      narrower triangulation angles.
+    </li>
+    <li>
+      <strong>Forgetting re-export and maritime hubs:</strong> places like{" "}
+      <a href="/country/georgia/">Georgia</a> (cars),{" "}
+      <a href="/country/singapore/">Singapore</a> (refined petroleum &amp;
+      electronics), and <a href="/country/cayman-islands/">Cayman Islands</a>{" "}
+      (ships) export huge volumes of goods they do not manufacture domestically.
+    </li>
+    <li>
+      <strong>Assuming every answer is a UN sovereign state:</strong> overseas
+      territories make up dozens of entries in the 226-economy pool and appear
+      regularly in the daily rotation.
+    </li>
+    <li>
+      <strong>Reading the arrow while ignoring kilometers:</strong> an east arrow
+      from Portugal at 1,500 km lands in France or Italy; at 10,000 km it lands in
+      Japan.
+    </li>
+    <li>
+      <strong>Closing the tab right after a loss:</strong> spending ten seconds
+      on the country's Export Atlas profile after a miss permanently locks that
+      pattern into memory for the next repeat.
+    </li>
+  </ol>
+
+  <!-- ============ H2-8: Training Plan ============ -->
+  <h2 id="daily-training" style="--sec-color: var(--tm-teal)">
+    How to Train Your Eye in 10 Minutes a Day
+  </h2>
+  <p>
+    <strong>Deliberate unlimited practice beats playing one daily puzzle a day by a wide margin.</strong>{" "}
+    Seeing 365 charts a year takes months to build pattern recognition; running
+    five unlimited rounds a morning exposes you to the entire 226-country pool in
+    six weeks.
+  </p>
+  <p>
+    Use this simple three-step daily loop:
+  </p>
+  <ol>
+    <li>
+      <strong>Play the Daily tab first</strong> (or check{" "}
+      <a href="/tradle-answer-today/">Today's Tradle Hints</a> if you reach Guess
+      5 and want a spoiler-safe nudge).
+    </li>
+    <li>
+      <strong>Run 3 to 5 Unlimited rounds</strong> on{" "}
+      <a href="/">Tradle Unlimited</a> focusing strictly on the four-step order:
+      total volume → signature products → regional anchor → triangulation.
+    </li>
+    <li>
+      <strong>Review every missed country</strong> by clicking{" "}
+      <em>Export profile</em> on the end card to compare its chart against its
+      four closest geographic neighbors.
+    </li>
+  </ol>
+
+  <div class="blog-play-band">
+    <p>Ready to test the 4-step Tradle strategy on real 2024 export charts?</p>
+    <a href="/">Play Tradle Unlimited Now</a>
+  </div>
+
+  <!-- ============ H2-9: FAQ ============ -->
+  <h2 id="faq" style="--sec-color: var(--tm-gold)">
+    Frequently Asked Questions About Tradle Strategy
+  </h2>
+  <div class="faq">
+    <details>
+      <summary><h3>What is the best first guess in Tradle?</h3></summary>
+      <div>
+        <p>
+          For an unreadable chart, open with <a href="/country/egypt/">Egypt</a>{" "}
+          or <a href="/country/turkey/">Turkey</a> because both sit where Europe,
+          Asia, and Africa meet (68.6% of all daily puzzles). If the products
+          already point to a continent, use a central regional anchor like
+          Germany, Nigeria, Thailand, or Bolivia.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>How do you tell oil-exporting countries apart in Tradle?</h3></summary>
+      <div>
+        <p>
+          Sort by Total Exports first. In 2024 BACI data, Russia ($377B), UAE
+          ($311B), Iraq ($109B), Qatar ($89B), Algeria ($48B), Libya ($31B),
+          Guyana ($23B), and Equatorial Guinea ($4.5B) sit in separate dollar
+          tiers even though oil dominates every one of their charts.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>What are the hardest countries to guess in Tradle?</h3></summary>
+      <div>
+        <p>
+          By 2024 HHI diversification score, mid-to-large European mosaics like{" "}
+          <a href="/country/croatia/">Croatia</a> (largest block 10.3%),{" "}
+          <a href="/country/portugal/">Portugal</a> (13.0%),{" "}
+          <a href="/country/turkey/">Turkey</a> (12.6%), and{" "}
+          <a href="/country/bulgaria/">Bulgaria</a> (10.9%) are the toughest
+          charts to read visually, followed by tiny sub-$500M island territories.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>What does 99% proximity mean in Tradle?</h3></summary>
+      <div>
+        <p>
+          Tradle caps every non-exact guess at 99%. Seeing 99% means your target
+          is under roughly 400 kilometers away — almost always a direct border
+          neighbor, enclave, or neighboring island.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>Why do tiny islands sometimes show ships as 80% of their exports?</h3></summary>
+      <div>
+        <p>
+          Open maritime registries (flags of convenience) record international
+          ship transfers in customs trade data. That is why ships account for
+          87.0% of exports for the{" "}
+          <a href="/country/cayman-islands/">Cayman Islands</a> and 78.7% for the{" "}
+          <a href="/country/marshall-islands/">Marshall Islands</a>.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>How can I practice Tradle strategy without losing my daily streak?</h3></summary>
+      <div>
+        <p>
+          Play on <a href="/">Tradle Unlimited</a>. Unlimited mode uses a
+          no-repeat shuffle bag across all 226 economies and stores your stats
+          separately from the Daily tab, so you can drill as many rounds as you
+          like risk-free.
+        </p>
+      </div>
+    </details>
+  </div>
+</BlogLayout>

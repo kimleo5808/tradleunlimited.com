@@ -1,0 +1,606 @@
+/* ==========================================================================
+   Tradle Unlimited — Blog Editorial System (Trade Atlas Journal)
+   双栏编辑刊头 + 680px 正文主栏 + 240px 吸顶目录栏
+   ========================================================================== */
+
+.blog-masthead {
+  background: var(--bg-alt);
+  padding: 2rem 1rem 2.25rem;
+}
+
+.blog-masthead-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.blog-crumbs {
+  font-size: 0.84rem;
+  color: var(--fg-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.blog-crumbs a {
+  color: var(--fg-soft);
+  text-decoration: none;
+}
+
+.blog-crumbs a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+.blog-cat {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 99px;
+  border: 1.5px solid var(--fg);
+  background: var(--accent);
+  color: #1e2a38;
+  margin-bottom: 0.75rem;
+}
+
+.blog-masthead h1 {
+  font-size: clamp(1.65rem, 3.3vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.14;
+  margin: 0 0 0.75rem;
+}
+
+.blog-deck {
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--fg-soft);
+  margin: 0 0 1rem;
+  max-width: 56ch;
+}
+
+.blog-byline {
+  font-size: 0.84rem;
+  color: var(--fg-soft);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+}
+
+.blog-byline strong {
+  color: var(--fg);
+}
+
+.blog-cover {
+  margin: 0;
+}
+
+.blog-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  background: var(--bg);
+}
+
+.blog-divider {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+}
+
+.blog-divider i:nth-child(1) { flex: 3; background: var(--tm-gold); }
+.blog-divider i:nth-child(2) { flex: 2; background: var(--tm-teal); }
+.blog-divider i:nth-child(3) { flex: 4; background: var(--tm-blue); }
+.blog-divider i:nth-child(4) { flex: 1; background: var(--tm-coral); }
+.blog-divider i:nth-child(5) { flex: 2; background: var(--tm-moss); }
+.blog-divider i:nth-child(6) { flex: 1; background: var(--tm-plum); }
+
+/* --- 双栏阅读主骨架 --- */
+.blog-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.25rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 680px) 240px;
+  justify-content: space-between;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* 移动端可折叠目录 */
+.toc-mobile {
+  display: none;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  margin-bottom: 1.5rem;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.7rem 0.95rem;
+  list-style: none;
+}
+
+.toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-mobile summary::before {
+  content: "▸ ";
+  color: var(--tm-gold);
+}
+
+.toc-mobile[open] summary::before {
+  content: "▾ ";
+}
+
+.toc-mobile ol {
+  margin: 0;
+  padding: 0 1rem 0.85rem 1.8rem;
+  font-size: 0.9rem;
+}
+
+.toc-mobile li {
+  margin-bottom: 0.35rem;
+}
+
+/* 右侧吸顶目录 + 迷你 Play 卡片 */
+.blog-rail {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.toc-box {
+  border-left: 2px solid var(--line);
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.toc-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin: 0 0 0.65rem;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.toc-list a {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--fg-soft);
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+
+.toc-list a:hover,
+.toc-list a.active {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.rail-play {
+  background: var(--bg-alt);
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 1rem;
+}
+
+.rail-play-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.rail-play p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--fg-soft);
+  margin: 0 0 0.8rem;
+}
+
+.rail-play a {
+  display: block;
+  text-align: center;
+  background: var(--accent);
+  color: #1e2a38;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+}
+
+.rail-play a:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* --- 正文排版（680px 黄金行宽、短段落扫读友好） --- */
+.blog-prose {
+  font-size: 1.03rem;
+  line-height: 1.74;
+}
+
+.blog-prose p {
+  margin: 0 0 1rem;
+}
+
+.blog-prose h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.5vw, 1.72rem);
+  font-weight: 900;
+  line-height: 1.22;
+  margin: 2.5rem 0 0.9rem;
+  padding-left: 0.85rem;
+  border-left: 4px solid var(--sec-color, var(--tm-gold));
+  scroll-margin-top: 1.25rem;
+}
+
+.blog-prose h2:first-of-type {
+  margin-top: 1.75rem;
+}
+
+.blog-prose h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  margin: 1.7rem 0 0.55rem;
+  color: var(--fg);
+  scroll-margin-top: 1.25rem;
+}
+
+.blog-prose ul,
+.blog-prose ol {
+  margin: 0 0 1.15rem;
+  padding-left: 1.4rem;
+}
+
+.blog-prose li {
+  margin-bottom: 0.45rem;
+}
+
+/* 开篇摘要框 */
+.key-takeaways {
+  background: var(--bg-alt);
+  border: 1.5px solid var(--fg);
+  border-left: 5px solid var(--tm-teal);
+  border-radius: var(--radius);
+  padding: 1.05rem 1.2rem;
+  margin: 0 0 1.75rem;
+}
+
+.key-takeaways-head {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.02rem;
+  margin: 0 0 0.55rem;
+}
+
+.key-takeaways ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.key-takeaways li:last-child {
+  margin-bottom: 0;
+}
+
+/* 文中插图 */
+.blog-figure {
+  margin: 1.75rem 0;
+}
+
+.blog-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  background: var(--bg-alt);
+}
+
+.blog-figure figcaption {
+  font-size: 0.86rem;
+  color: var(--fg-soft);
+  margin-top: 0.55rem;
+  line-height: 1.5;
+}
+
+/* 并排真实 2024 SVG Treemap 视觉对照卡 */
+.svg-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.65rem 0;
+}
+
+.svg-compare-card {
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 0.75rem;
+}
+
+.svg-compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.svg-compare-head strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.svg-compare-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  white-space: nowrap;
+}
+
+.svg-compare-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.svg-compare-note {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--fg-soft);
+  margin: 0;
+}
+
+/* 博客 2 专用：结构化游戏推荐卡 */
+.game-pick {
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 1.1rem 1.2rem;
+  margin: 1.35rem 0 1.65rem;
+}
+
+.game-pick-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.game-pick-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 900;
+}
+
+.game-pick-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.18rem 0.6rem;
+  color: var(--fg);
+}
+
+.game-pick-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--fg-soft);
+  padding: 0.5rem 0.7rem;
+  background: var(--bg-alt);
+  border-radius: 4px;
+  margin-bottom: 0.85rem;
+}
+
+.game-pick-specs strong {
+  color: var(--fg);
+}
+
+.game-pick-pc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.8rem 0 0.85rem;
+  font-size: 0.9rem;
+}
+
+.game-pick-pc div {
+  background: var(--bg-alt);
+  border-radius: 4px;
+  padding: 0.6rem 0.75rem;
+}
+
+.game-pick-pc p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.game-pick-pc strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.game-pick-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.game-pick-cta {
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #1e2a38;
+}
+
+.game-pick-cta-ghost {
+  background: transparent;
+  color: var(--fg);
+}
+
+/* 文末 Play CTA 带（兼容暗黑主题） */
+.blog-play-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--ink);
+  color: #f7f3ea;
+  border-radius: var(--radius);
+  padding: 1.15rem 1.35rem;
+  margin: 2rem 0;
+}
+
+:root[data-theme="dark"] .blog-play-band {
+  border: 1.5px solid var(--line);
+}
+
+.blog-play-band p {
+  margin: 0;
+  font-weight: 600;
+  color: #f7f3ea;
+}
+
+.blog-play-band a {
+  background: var(--tm-gold);
+  color: #1e2a38;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* 相关阅读条 */
+.blog-related {
+  border-top: 1.5px solid var(--line);
+  padding: 2rem 1rem 1rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.blog-related h2 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.blog-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.blog-related-card {
+  display: block;
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 1rem 1.1rem;
+  color: var(--fg);
+  text-decoration: none;
+  transition: transform 0.12s ease;
+}
+
+.blog-related-card:hover {
+  transform: translateY(-2px);
+}
+
+.blog-related-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.blog-related-card span {
+  font-size: 0.86rem;
+  color: var(--fg-soft);
+}
+
+/* --- 响应式断点 --- */
+@media (max-width: 980px) {
+  .blog-masthead-inner {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .blog-shell {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+    padding-top: 1.5rem;
+  }
+
+  .blog-rail {
+    display: none;
+  }
+
+  .toc-mobile {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .svg-compare,
+  .game-pick-pc,
+  .blog-related-grid {
+    grid-template-columns: 1fr;
+  }
+}

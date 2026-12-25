@@ -1,0 +1,369 @@
+---
+/**
+ * /blog/ — Trade Atlas Journal 博客总目录
+ * 头条特写卡（1.25fr:1fr）+ 下方编辑式列表行
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface PostMeta {
+  href: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  cover: string;
+  coverAlt: string;
+  date: string;
+  readingTime: string;
+  highlights: string[];
+}
+
+const posts: PostMeta[] = [
+  {
+    href: "/blog/tradle-strategy-and-tips/",
+    category: "Strategy guide",
+    title: "Tradle Strategy Guide: How to Win Consistently Using 2024 Trade Data",
+    excerpt:
+      "We analyzed all 226 economies in the 2024 BACI dataset and 1,657 daily puzzles to build a repeatable winning system: 5 export-size tiers, optimal opening guesses, a 14-commodity cheat sheet, and the hardest vs. easiest countries.",
+    cover: "/images/blog/tradle-strategy-guide-cover.jpg",
+    coverAlt:
+      "Editorial trade atlas illustration with a geometric export treemap framing a brass compass rose and global trade icons",
+    date: "December 25, 2026",
+    readingTime: "15 min read",
+    highlights: ["2024 BACI 226-country data", "1,657-day schedule odds", "HHI difficulty rankings"],
+  },
+  {
+    href: "/blog/games-like-tradle/",
+    category: "Game roundup",
+    title: "10 Best Games Like Tradle (2026): Daily Geography, Economics & Map Puzzles",
+    excerpt:
+      "Finished today's puzzle and want more? Compare the 10 best free daily geography and economics games — ranked by primary clue, skill tested, difficulty, and daily play limit, plus two ready-made morning routines.",
+    cover: "/images/blog/games-like-tradle-cover.jpg",
+    coverAlt:
+      "Editorial flat-lay collage of geography puzzle elements including a colorful export treemap, meridian globe, country silhouette pieces, and border route map",
+    date: "December 25, 2026",
+    readingTime: "14 min read",
+    highlights: ["10-game comparison matrix", "4 puzzle archetypes", "Head-to-head matchups"],
+  },
+];
+
+const [lead, ...rest] = posts;
+
+const pageTitle = "Tradle Unlimited Blog — Strategy Guides, Trade Data & Geography Games";
+const pageDesc =
+  "Data-backed Tradle strategy guides, 2024 world export analysis, and curated roundups of the best daily geography and economics puzzle games.";
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Tradle Unlimited Blog",
+  url: "https://tradleunlimited.com/blog/",
+  description: pageDesc,
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://tradleunlimited.com/blog/" },
+  ],
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  path="/blog/"
+  keywords="tradle blog, tradle strategy, tradle tips, games like tradle, geography puzzle guides"
+  schemas={[collectionSchema, breadcrumbSchema]}
+>
+  <main>
+    <section class="journal-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">▸</span>
+          <span>Blog</span>
+        </nav>
+        <h1>Trade Atlas Journal</h1>
+        <p class="journal-sub">
+          Data-backed Tradle strategy guides, 2024 export pattern breakdowns, and
+          deep comparisons of the best daily geography and economics games.
+        </p>
+      </div>
+    </section>
+
+    <section class="journal-body">
+      <div class="wrap">
+        {lead && (
+          <article class="lead-story">
+            <a class="lead-media" href={lead.href}>
+              <img
+                src={lead.cover}
+                alt={lead.coverAlt}
+                width="1280"
+                height="720"
+                decoding="async"
+              />
+            </a>
+            <div class="lead-copy">
+              <span class="story-cat">{lead.category}</span>
+              <h2><a href={lead.href}>{lead.title}</a></h2>
+              <p class="story-excerpt">{lead.excerpt}</p>
+              <ul class="story-tags">
+                {lead.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+              <p class="story-meta">
+                {lead.date} · {lead.readingTime} ·{" "}
+                <a class="story-read" href={lead.href}>Read full guide →</a>
+              </p>
+            </div>
+          </article>
+        )}
+
+        <div class="story-list">
+          {rest.map((p) => (
+            <article class="story-row">
+              <a class="row-media" href={p.href}>
+                <img
+                  src={p.cover}
+                  alt={p.coverAlt}
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div class="row-copy">
+                <span class="story-cat">{p.category}</span>
+                <h2><a href={p.href}>{p.title}</a></h2>
+                <p class="story-excerpt">{p.excerpt}</p>
+                <ul class="story-tags">
+                  {p.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+                <p class="story-meta">
+                  {p.date} · {p.readingTime} ·{" "}
+                  <a class="story-read" href={p.href}>Read article →</a>
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="journal-cta">
+          <div>
+            <h2>Want to study every country's chart directly?</h2>
+            <p>
+              Browse interactive 2024 export treemaps and Top 10 breakdowns for
+              all 226 economies in our Export Atlas.
+            </p>
+          </div>
+          <a href="/countries/">Explore Export Atlas</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .journal-hero {
+      background: var(--bg-alt);
+      border-bottom: 1.5px solid var(--line);
+      padding: 2rem 0 1.75rem;
+    }
+
+    .crumbs {
+      font-size: 0.84rem;
+      color: var(--fg-soft);
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .crumbs a {
+      color: var(--fg-soft);
+      text-decoration: none;
+    }
+
+    .journal-hero h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+      font-weight: 900;
+      margin: 0 0 0.5rem;
+    }
+
+    .journal-sub {
+      color: var(--fg-soft);
+      max-width: 640px;
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .journal-body {
+      padding: 2.25rem 0 3rem;
+    }
+
+    /* 头条特写卡 */
+    .lead-story {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      background: var(--bg);
+      border: 2px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .lead-media img,
+    .row-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1.5px solid var(--fg);
+      border-radius: 4px;
+    }
+
+    .story-cat {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.16rem 0.6rem;
+      border-radius: 99px;
+      border: 1.5px solid var(--fg);
+      background: var(--accent);
+      color: #1e2a38;
+      margin-bottom: 0.65rem;
+    }
+
+    .lead-copy h2,
+    .row-copy h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      font-weight: 900;
+      margin: 0 0 0.6rem;
+      line-height: 1.2;
+    }
+
+    .lead-copy h2 a,
+    .row-copy h2 a {
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .lead-copy h2 a:hover,
+    .row-copy h2 a:hover {
+      text-decoration: underline;
+    }
+
+    .story-excerpt {
+      color: var(--fg-soft);
+      margin: 0 0 0.85rem;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .story-tags {
+      list-style: none;
+      margin: 0 0 0.9rem;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .story-tags li {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+      color: var(--fg);
+    }
+
+    .story-meta {
+      font-size: 0.84rem;
+      color: var(--fg-soft);
+      margin: 0;
+    }
+
+    .story-read {
+      font-weight: 600;
+      color: var(--link);
+    }
+
+    /* 列表行 */
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .story-row {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: var(--bg);
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      padding: 1.15rem;
+    }
+
+    .journal-cta {
+      margin-top: 2.25rem;
+      background: var(--bg-alt);
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .journal-cta h2 {
+      font-size: 1.18rem;
+      margin: 0 0 0.25rem;
+    }
+
+    .journal-cta p {
+      margin: 0;
+      color: var(--fg-soft);
+      font-size: 0.92rem;
+    }
+
+    .journal-cta a {
+      background: var(--accent);
+      color: #1e2a38;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--fg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 820px) {
+      .lead-story,
+      .story-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+  </style>
+</BaseLayout>

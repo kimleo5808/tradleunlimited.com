@@ -1,0 +1,1049 @@
+---
+/**
+ * /blog/games-like-tradle/
+ * 博客 2：10 Best Games Like Tradle (2026)（≥2,600 英文词）
+ * 覆盖 10 款免费地理/经济每日谜题：全维度对比表、四大原型、结构化评测卡、1v1 对决与每日连刷动线。
+ */
+import BlogLayout, { type RelatedItem, type TocItem } from "../../layouts/BlogLayout.astro";
+
+const toc: TocItem[] = [
+  { id: "quick-comparison", label: "Quick comparison of all 10 games" },
+  { id: "four-archetypes", label: "The 4 geography puzzle archetypes" },
+  { id: "economic-games", label: "Best economic & trade-data games" },
+  { id: "map-spatial-games", label: "Best map & spatial games" },
+  { id: "border-logic-games", label: "Best border & logic deduction games" },
+  { id: "head-to-head", label: "Head-to-head matchups" },
+  { id: "daily-routines", label: "Build a 10-minute daily routine" },
+  { id: "faq", label: "Frequently asked questions" },
+];
+
+const related: RelatedItem[] = [
+  {
+    href: "/blog/tradle-strategy-and-tips/",
+    title: "Tradle Strategy Guide (2024 Data)",
+    desc: "Learn the 5 export-size tiers, best opening guesses, and 14 signature export fingerprints.",
+  },
+  {
+    href: "/what-is-tradle/",
+    title: "What Is Tradle? The OEC Story",
+    desc: "How an MIT Media Lab trade platform turned global customs records into a daily puzzle.",
+  },
+];
+
+const pageTitle = "10 Best Games Like Tradle (2026): Daily Geography & Trade Puzzles";
+const pageDesc =
+  "Finished today's Tradle? Explore the 10 best games like Tradle — ranked by skill tested, difficulty, and daily play limit, from Worldle and Globle to OEC Pick5.";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "10 Best Games Like Tradle: Geography, Economics, and Map Puzzles for 2026",
+  description: pageDesc,
+  image: "https://tradleunlimited.com/images/blog/games-like-tradle-cover.jpg",
+  datePublished: "2026-12-25",
+  dateModified: "2026-12-25",
+  author: { "@type": "Organization", name: "Tradle Unlimited" },
+  publisher: { "@type": "Organization", name: "Tradle Unlimited" },
+};
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "10 Best Games Like Tradle",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tradle Unlimited", url: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Official OEC Tradle", url: "https://games.oec.world/en/tradle/" },
+    { "@type": "ListItem", position: 3, name: "OEC Pick5", url: "https://games.oec.world/" },
+    { "@type": "ListItem", position: 4, name: "Made Of" },
+    { "@type": "ListItem", position: 5, name: "Worldle", url: "https://worldle.teuteuf.fr/" },
+    { "@type": "ListItem", position: 6, name: "Globle", url: "https://globle-game.com/" },
+    { "@type": "ListItem", position: 7, name: "Flagle" },
+    { "@type": "ListItem", position: 8, name: "Travle", url: "https://travle.earth/" },
+    { "@type": "ListItem", position: 9, name: "GeoGrid", url: "https://www.geogridgame.com/" },
+    { "@type": "ListItem", position: 10, name: "Countryle" },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Is there an unlimited version of Tradle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Tradle Unlimited lets you play endless non-repeating rounds across all 226 economies using 2024 BACI export data, plus a Daily tab synced with the worldwide puzzle — all free with no signup.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which geography game is closest to Tradle?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "For identical mechanics with map shapes instead of export charts, Worldle is Tradle's closest relative because Tradle was originally forked from Worldle's open-source code. For economics and trade data, OEC Pick5 and Made Of are the closest thematic matches.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which daily geography game is the hardest?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Tradle and GeoGrid generally sit at the top of the difficulty curve. Tradle demands real-world export knowledge across 226 economies in six guesses, while GeoGrid requires finding obscure countries that satisfy two intersecting trivia constraints at once.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Are all of these games like Tradle free to play without an account?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Every browser game on this list offers free core gameplay with zero mandatory account registration, storing your streaks and statistics locally in your browser.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What other games did the Observatory of Economic Complexity (OEC) make?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Beyond Tradle, the OEC hosts companion trade-data games such as OEC Pick5 on games.oec.world, built on the same harmonized international trade statistics.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which games like Tradle work best in a classroom?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Tradle Unlimited works especially well in economics and geography classes because teachers can run multiple rounds in a 45-minute period without hitting a one-puzzle daily cap, while Globle and Travle pair well for spatial map literacy.",
+      },
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://tradleunlimited.com/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://tradleunlimited.com/blog/" },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "10 Best Games Like Tradle",
+      item: "https://tradleunlimited.com/blog/games-like-tradle/",
+    },
+  ],
+};
+---
+
+<BlogLayout
+  title={pageTitle}
+  description={pageDesc}
+  path="/blog/games-like-tradle/"
+  keywords="games like tradle, alternatives to tradle, geography games like wordle, daily geography games, tradle vs worldle, economics guessing games"
+  category="Game roundup"
+  headline="10 Best Games Like Tradle: Geography, Economics, and Map Puzzles for 2026"
+  deck="Finished today's export treemap in two minutes flat? Here are the 10 best free browser games like Tradle — organized by skill tested, difficulty, and daily play limit."
+  coverImage="/images/blog/games-like-tradle-cover.jpg"
+  coverAlt="Editorial trade atlas flat-lay collage featuring a colorful export treemap tile, meridian globe, interlocking country shapes, border route map, and flag block"
+  published="December 25, 2026"
+  updated="December 25, 2026"
+  readingTime="14 min read"
+  toc={toc}
+  related={related}
+  schemas={[articleSchema, itemListSchema, faqSchema, breadcrumbSchema]}
+>
+  <p>
+    <strong>If you want the exact same export-treemap challenge with zero 24-hour wait, start with <a href="/">Tradle Unlimited</a>.</strong>{" "}
+    If you want a fresh daily puzzle that scratches the same geography-and-deduction
+    itch, the ten browser games below are the best alternatives available in 2026.
+  </p>
+  <p>
+    Tradle stands out in the crowded post-Wordle universe because it rewards real
+    analytical thinking rather than random luck. Every clue teaches you something
+    true about global supply chains, borders, or physical geography.
+  </p>
+  <p>
+    Most "games like Tradle" lists simply dump fifty generic trivia links onto a
+    page. Instead, we grouped ten genuinely great, free browser puzzles into four
+    clear mental archetypes — economics, spatial maps, land borders, and pure
+    logic — so you can build a daily lineup that fits your brain.
+  </p>
+
+  <div class="key-takeaways">
+    <p class="key-takeaways-head">Fast picks by player type</p>
+    <ul>
+      <li>
+        <strong>Best for endless Tradle practice:</strong>{" "}
+        <a href="/">Tradle Unlimited</a> (226 countries, 2024 data, no daily cap).
+      </li>
+      <li>
+        <strong>Closest mechanical twin:</strong> Worldle (same 6-guess distance,
+        arrow, and proximity loop using country outlines).
+      </li>
+      <li>
+        <strong>Best economics sister game:</strong> OEC Pick5 and Made Of
+        (built around commodities and global supply chains).
+      </li>
+      <li>
+        <strong>Best for learning borders &amp; trivia:</strong> Travle (land
+        border routing) and GeoGrid (3×3 cross-category matrix).
+      </li>
+    </ul>
+  </div>
+
+  <!-- ============ H2-1: Quick Comparison Table ============ -->
+  <h2 id="quick-comparison" style="--sec-color: var(--tm-gold)">
+    Quick Comparison — All 10 Games Like Tradle at a Glance
+  </h2>
+  <p>
+    <strong>Use this comparison matrix to pick your next daily tab in ten seconds.</strong>{" "}
+    Every game listed here runs free in a modern desktop or mobile browser with no
+    mandatory login.
+  </p>
+
+  <div class="table-scroll">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Game</th>
+          <th>Primary clue</th>
+          <th>Skill tested</th>
+          <th>Difficulty</th>
+          <th>Play limit</th>
+          <th>Best for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong><a href="/">Tradle Unlimited</a></strong></td>
+          <td>Interactive 2024 export treemap</td>
+          <td>Trade &amp; geography</td>
+          <td>4 / 5</td>
+          <td>Unlimited + Daily</td>
+          <td>Endless practice &amp; drilling</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Official OEC Tradle</strong></td>
+          <td>OEC export treemap</td>
+          <td>Trade &amp; geography</td>
+          <td>4 / 5</td>
+          <td>1 per day</td>
+          <td>Shared global daily ritual</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>OEC Pick5</strong></td>
+          <td>Product / trade data prompts</td>
+          <td>Global economics</td>
+          <td>3.5 / 5</td>
+          <td>Daily</td>
+          <td>OEC data &amp; economics fans</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Made Of</strong></td>
+          <td>Top producers of item ingredients</td>
+          <td>Supply chains</td>
+          <td>3.5 / 5</td>
+          <td>Daily</td>
+          <td>Commodity-chain thinkers</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Worldle</strong></td>
+          <td>Country silhouette outline</td>
+          <td>Map shapes</td>
+          <td>3 / 5</td>
+          <td>1 per day</td>
+          <td>Tradle's direct map cousin</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Globle</strong></td>
+          <td>3D hot-and-cold colored globe</td>
+          <td>Spatial proximity</td>
+          <td>2.5 / 5</td>
+          <td>1 per day (∞ guesses)</td>
+          <td>Visual learners &amp; beginners</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Flagle</strong></td>
+          <td>6-tile progressive flag reveal</td>
+          <td>Vexillology</td>
+          <td>2.5 / 5</td>
+          <td>1 per day</td>
+          <td>60-second morning warm-up</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>Travle</strong></td>
+          <td>Start and destination countries</td>
+          <td>Land borders</td>
+          <td>4 / 5</td>
+          <td>Daily + practice</td>
+          <td>Mastering neighbor geography</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>GeoGrid</strong></td>
+          <td>3×3 intersecting category grid</td>
+          <td>Geopolitical trivia</td>
+          <td>4.5 / 5</td>
+          <td>Daily + archive</td>
+          <td>Hardcore strategy &amp; rarity scores</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><strong>Countryle</strong></td>
+          <td>Hemisphere, pop, temp feedback</td>
+          <td>Pure logic matrix</td>
+          <td>3.5 / 5</td>
+          <td>Daily</td>
+          <td>Zero-map deductive reasoning</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ H2-2: 4 Archetypes ============ -->
+  <h2 id="four-archetypes" style="--sec-color: var(--tm-teal)">
+    How We Categorized These Tradle Alternatives
+  </h2>
+  <p>
+    <strong>Great geography puzzles fall into four distinct cognitive archetypes.</strong>{" "}
+    Knowing which mental muscle a game exercises explains why a Worldle champion
+    can still get stumped by Travle, and why a macroeconomics student might crush
+    Tradle without recognizing Croatia's coastline.
+  </p>
+  <p>
+    Before finalizing this list, we applied four strict inclusion criteria: free
+    core gameplay in the browser, zero paywalled daily puzzles, crisp feedback
+    after every guess, and genuine educational replay value.
+  </p>
+
+  <figure class="blog-figure">
+    <img
+      src="/images/blog/geography-games-archetypes.jpg"
+      alt="Four-panel Trade Atlas infographic illustrating the four daily geography game archetypes: economic trade treemaps, spatial 3D globes, border routing paths, and 3x3 logic grids"
+      width="1280"
+      height="720"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      The four daily geography puzzle archetypes: economic trade charts, spatial
+      globes and shapes, land-border pathfinding, and pure attribute deduction
+      grids.
+    </figcaption>
+  </figure>
+
+  <ul>
+    <li>
+      <strong>Economic &amp; Trade-Data Games:</strong> deduce countries or
+      commodities from exports, raw ingredients, and production rankings.
+    </li>
+    <li>
+      <strong>Map &amp; Spatial Games:</strong> recognize outlines, flags, or
+      hot-and-cold proximity rings on a globe.
+    </li>
+    <li>
+      <strong>Border-Routing Games:</strong> chain adjacent countries across real
+      land borders in the fewest possible hops.
+    </li>
+    <li>
+      <strong>Pure Logic &amp; Matrix Games:</strong> filter countries through
+      statistical attributes or intersecting trivia constraints.
+    </li>
+  </ul>
+
+  <!-- ============ H2-3: Economic & Trade Games ============ -->
+  <h2 id="economic-games" style="--sec-color: var(--tm-blue)">
+    Best Economic &amp; Trade-Data Games Like Tradle
+  </h2>
+  <p>
+    <strong>If the economics behind the chart is your favorite part of Tradle, start in this category.</strong>{" "}
+    Very few web games turn real customs and commodity datasets into tight daily
+    puzzles, making these four titles genuinely rare gems.
+  </p>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>1. Tradle Unlimited</h3>
+      <span class="game-pick-badge">Best for endless practice</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> 2024 export treemap + Total Exports</span>
+      <span><strong>Difficulty:</strong> 4/5</span>
+      <span><strong>Limit:</strong> Unlimited + Daily</span>
+    </div>
+    <p>
+      Disclosure up front: this is our own site, built specifically to solve the
+      one frustration every Tradle addict hits — finishing the daily round in
+      ninety seconds and staring at a 24-hour countdown.
+    </p>
+    <p>
+      Tradle Unlimited preserves the exact six-guess loop, distance math,
+      8-direction arrows, and 250ms reveal rhythm of the original game, while
+      upgrading the experience with a no-repeat 226-country shuffle bag,
+      interactive hover/tap inspection on tiny unlabeled blocks, a synced{" "}
+      <a href="/?mode=daily">Daily tab</a>, and deep links into our{" "}
+      <a href="/countries/">226-country Export Atlas</a> after every round.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Unlimited rounds with zero repeats, instant lightweight SVG charts,
+          dark mode, and separate stats for practice vs. daily streaks.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Unofficial fan-made project; for the original global leaderboard
+          ritual, pair it with the official OEC edition below.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Drilling trade patterns and classroom sessions.</span>
+      <a class="game-pick-cta" href="/">Play Tradle Unlimited</a>
+    </div>
+  </div>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>2. Official OEC Tradle</h3>
+      <span class="game-pick-badge">Best global daily ritual</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> OEC export treemap</span>
+      <span><strong>Difficulty:</strong> 4/5</span>
+      <span><strong>Limit:</strong> 1 puzzle / UTC day</span>
+    </div>
+    <p>
+      Created in March 2022 by Alexander Simoes and the Observatory of Economic
+      Complexity (OEC), the official game remains the gold standard for a shared
+      morning puzzle. Because every player worldwide gets the exact same mystery
+      country each UTC day, comparing emoji grids with friends stays electric.
+    </p>
+    <p>
+      Its greatest strength is also its built-in constraint: one puzzle per day
+      keeps the stakes high. If you ever hit Guess 5 and want a gentle nudge
+      before losing a long streak, our spoiler-safe{" "}
+      <a href="/tradle-answer-today/">Today's Tradle Answer &amp; Hints</a> page
+      tracks the same daily schedule.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          The authentic original backed directly by the OEC trade data platform,
+          complete with shareable daily puzzle numbers.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Hard one-round daily cap, and live embedded charts can load more slowly
+          on weak mobile connections.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Comparing daily 3/6 scores with friends.</span>
+      <a
+        class="game-pick-cta game-pick-cta-ghost"
+        href="https://games.oec.world/en/tradle/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Visit Official Tradle ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>3. OEC Pick5</h3>
+      <span class="game-pick-badge">Best economics sister game</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> Global trade &amp; product rankings</span>
+      <span><strong>Difficulty:</strong> 3.5/5</span>
+      <span><strong>Limit:</strong> Daily</span>
+    </div>
+    <p>
+      Built by the exact same OEC team behind Tradle, OEC Pick5 flips the lens
+      from countries to products and trade flows. Instead of identifying one
+      mystery nation from a chart, you assemble top trade matches and explore how
+      global industries cluster across borders.
+    </p>
+    <p>
+      It is a natural companion for anyone who enjoys clicking through OEC
+      profiles after finishing Tradle. Economics teachers frequently pair the two
+      games during international trade units to contrast country-level
+      specialization with product-level market share.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Grounded in the same authoritative BACI trade data, with fresh
+          economic angles beyond guessing country names.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Less geographically intuitive than Tradle — there is no compass arrow
+          or kilometer feedback to rescue a blind guess.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Hardcore economics and trade-data enthusiasts.</span>
+      <a
+        class="game-pick-cta game-pick-cta-ghost"
+        href="https://games.oec.world/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Explore OEC Games ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>4. Made Of</h3>
+      <span class="game-pick-badge">Best supply-chain puzzle</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> Top producers of everyday components</span>
+      <span><strong>Difficulty:</strong> 3.5/5</span>
+      <span><strong>Limit:</strong> Daily</span>
+    </div>
+    <p>
+      Made Of takes an everyday physical object — say, a chocolate bar, a pair of
+      sneakers, or a smartphone battery — and breaks it down into raw inputs and
+      component supply chains. Your job is to identify the top producing nations
+      behind each ingredient.
+    </p>
+    <p>
+      That commodity-first mindset transfers directly back to Tradle. Once you
+      learn which countries dominate cobalt, cocoa butter, rubber, and refined
+      silicon in Made Of, reading export treemaps becomes dramatically faster.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Connects abstract global commodities to familiar everyday objects in a
+          satisfying, memorable way.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Focuses heavily on top-tier producers, so you rarely encounter the
+          smaller island economies that pop up in Tradle.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Players fascinated by how global supply chains work.</span>
+      <a class="game-pick-cta game-pick-cta-ghost" href="/countries/">
+        Study Commodities in Atlas →
+      </a>
+    </div>
+  </div>
+
+  <!-- ============ H2-4: Map & Spatial Games ============ -->
+  <h2 id="map-spatial-games" style="--sec-color: var(--tm-coral)">
+    Best Map Silhouette &amp; Spatial Triangulation Games
+  </h2>
+  <p>
+    <strong>If you love Tradle's distance-and-arrow triangulation loop more than its customs data, these three visual puzzles will feel instantly familiar.</strong>{" "}
+    They swap export blocks for shapes, globes, and flags.
+  </p>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>5. Worldle</h3>
+      <span class="game-pick-badge">Best direct cousin</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> Isolated country silhouette</span>
+      <span><strong>Difficulty:</strong> 3/5</span>
+      <span><strong>Limit:</strong> 1 daily (+ bonus rounds)</span>
+    </div>
+    <p>
+      Worldle is the game that made Tradle possible — Tradle was literally forked
+      from Worldle's open-source codebase in early 2022. Every mechanic you know
+      from Tradle (six guesses, kilometer distance, eight compass arrows, and a
+      proximity percentage capped at 99%) started right here.
+    </p>
+    <p>
+      What keeps Worldle fresh years later is its post-game bonus ladder. After
+      identifying the mystery outline, you can chain optional mini-rounds for its
+      neighboring countries, capital city, flag, currency, and population.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Zero learning curve for Tradle players, plus rewarding bonus rounds
+          that build well-rounded world geography knowledge.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Tiny dot-like island nations can look almost identical as isolated
+          silhouettes without surrounding coastline context.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Visual thinkers who love map shapes and bonus trivia.</span>
+      <a
+        class="game-pick-cta game-pick-cta-ghost"
+        href="https://worldle.teuteuf.fr/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Play Worldle ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>6. Globle</h3>
+      <span class="game-pick-badge">Best 3D hot-and-cold globe</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> Interactive shaded 3D globe</span>
+      <span><strong>Difficulty:</strong> 2.5/5</span>
+      <span><strong>Limit:</strong> 1 daily (unlimited guesses)</span>
+    </div>
+    <p>
+      Globle strips away all initial hints and hands you a blank, rotatable 3D
+      globe. Every country you guess lights up along a heat spectrum — pale beige
+      for far away, bright orange for regional, and deep crimson when you are
+      bordering the mystery country.
+    </p>
+    <p>
+      Because Globle never kicks you out after six misses, it is the single most
+      relaxing way to memorize where every country actually sits on Earth. Better
+      spatial memory from Globle pays massive dividends when you return to Tradle
+      and need to read a "2,400 km ↘" arrow accurately.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Tactile 3D globe feedback with no stress of losing on Guess 6; your
+          score is simply how few guesses you needed.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Much lower tension than Tradle because you can always brute-force your
+          way across a continent.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Beginners sharpening their mental world map.</span>
+      <a
+        class="game-pick-cta game-pick-cta-ghost"
+        href="https://globle-game.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Play Globle ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>7. Flagle</h3>
+      <span class="game-pick-badge">Best 60-second warm-up</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> 6-tile progressive flag reveal</span>
+      <span><strong>Difficulty:</strong> 2.5/5</span>
+      <span><strong>Limit:</strong> 1 puzzle / day</span>
+    </div>
+    <p>
+      Flagle hides a national flag behind six opaque tiles and peels back one
+      panel after every guess, while giving you the same distance-and-direction
+      compass clues used in Worldle and Tradle.
+    </p>
+    <p>
+      It is the ideal first click of the morning because a round takes under a
+      minute. Recognizing subtle tricolor variations and Caribbean emblems wakes
+      up your geography brain before you tackle a complex diversified treemap.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Super fast pacing, clean visual reveal, and familiar compass-arrow
+          feedback if a corner of the flag stumps you.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Purely visual memorization — once you recognize the top 100 flags,
+          many rounds end in two tries.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Quick coffee-break warm-ups before Tradle.</span>
+      <a class="game-pick-cta game-pick-cta-ghost" href="/?mode=daily">
+        Play Today's Tradle →
+      </a>
+    </div>
+  </div>
+
+  <!-- ============ H2-5: Border & Logic Games ============ -->
+  <h2 id="border-logic-games" style="--sec-color: var(--tm-plum)">
+    Best Border-Routing &amp; Pure Logic Geography Games
+  </h2>
+  <p>
+    <strong>When you want a genuinely harder puzzle that forces deep geopolitical thinking, step into border-routing and logic-matrix games.</strong>{" "}
+    These three titles are favorites among veteran Tradle solvers.
+  </p>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>8. Travle</h3>
+      <span class="game-pick-badge">Best border-routing puzzle</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> Start country → End country</span>
+      <span><strong>Difficulty:</strong> 4/5</span>
+      <span><strong>Limit:</strong> Daily + regional modes</span>
+    </div>
+    <p>
+      Often confused with Tradle because their names differ by a single letter,
+      Travle is a brilliant pathfinding game: you are given a starting country
+      and a destination (for example, Portugal to Vietnam) and must connect them
+      exclusively through shared land borders in the fewest possible steps.
+    </p>
+    <p>
+      Travle exposes blind spots you never knew you had — like forgetting that
+      France borders Brazil via French Guiana, or realizing which Central Asian
+      republics actually touch China. It is the best companion in the world for
+      fixing "99% neighbor blindness" in Tradle's endgame.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Clever shortest-path scoring, built-in practice mode, and regional
+          country editions (US states, Europe, France, UK).
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Exclaves and maritime bridge exceptions can occasionally surprise first-time
+          players until you learn the rulebook.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Learning exact borders and curing 99% endgame misses.</span>
+      <a
+        class="game-pick-cta game-pick-cta-ghost"
+        href="https://travle.earth/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Play Travle ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>9. GeoGrid</h3>
+      <span class="game-pick-badge">Best 3×3 strategy challenge</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> 3×3 intersecting row/column rules</span>
+      <span><strong>Difficulty:</strong> 4.5/5</span>
+      <span><strong>Limit:</strong> Daily + full archive</span>
+    </div>
+    <p>
+      GeoGrid brings the beloved 3×3 Immaculate Grid format to world geography
+      and economics. Rows and columns pair constraints like "Top 20 oil producer,"
+      "Landlocked," "Flag contains a star," or "Borders fewer than 3 countries,"
+      and you have nine guesses to fill all nine intersections cleanly.
+    </p>
+    <p>
+      What hooks competitive players is the <strong>rarity score</strong>:
+      picking an obscure correct country that fewer than 1% of players chose
+      earns a dramatically better score than picking France or Brazil. If you
+      like synthesizing economics, politics, and trivia at once, GeoGrid is
+      unbeatable.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Huge replayable archive, rich economic and geographic categories, and
+          deep reward for obscure knowledge.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Steepest learning curve on this list; one bad cell can lock you out of
+          completing the 9/9 board.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Veteran geography &amp; economics trivia buffs.</span>
+      <a
+        class="game-pick-cta game-pick-cta-ghost"
+        href="https://www.geogridgame.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Play GeoGrid ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="game-pick">
+    <div class="game-pick-head">
+      <h3>10. Countryle</h3>
+      <span class="game-pick-badge">Best pure logic deduction</span>
+    </div>
+    <div class="game-pick-specs">
+      <span><strong>Clue:</strong> Attribute feedback matrix</span>
+      <span><strong>Difficulty:</strong> 3.5/5</span>
+      <span><strong>Limit:</strong> Daily</span>
+    </div>
+    <p>
+      Countryle gives you zero maps, zero silhouettes, and zero trade charts on
+      Turn 1. Instead, every country you guess returns structured feedback across
+      five dimensions: hemisphere, continent, average annual temperature,
+      population bracket, and geographic coordinates.
+    </p>
+    <p>
+      It plays like a pure binary-search puzzle wrapped in world facts. Players
+      who appreciate Tradle's analytical, numbers-driven discipline — especially
+      using Total Exports as a scale filter — immediately click with Countryle's
+      population and climate brackets.
+    </p>
+    <div class="game-pick-pc">
+      <div>
+        <strong>Why players love it</strong>
+        <p>
+          Pure logical narrowing with zero visual crutches; teaches real
+          population and climate intuition across the globe.
+        </p>
+      </div>
+      <div>
+        <strong>Keep in mind</strong>
+        <p>
+          Average national temperature can feel counterintuitive for large
+          countries spanning multiple climate zones.
+        </p>
+      </div>
+    </div>
+    <div class="game-pick-foot">
+      <span><strong>Best for:</strong> Fans of pure logical elimination and statistics.</span>
+      <a class="game-pick-cta game-pick-cta-ghost" href="/blog/tradle-strategy-and-tips/">
+        Read Tradle Deduction Strategy →
+      </a>
+    </div>
+  </div>
+
+  <!-- ============ H2-6: Head-to-Head Matchups ============ -->
+  <h2 id="head-to-head" style="--sec-color: var(--tm-moss)">
+    Head-to-Head Matchups — Picking Your Next Daily Habit
+  </h2>
+  <p>
+    <strong>Still deciding which one to bookmark alongside Tradle?</strong> Here
+    is how Tradle stacks up directly against the three biggest alternatives.
+  </p>
+
+  <h3>Tradle vs. Worldle — Economics vs. Map Shapes</h3>
+  <p>
+    Tradle and Worldle share identical core mechanics (six guesses, kilometer
+    distance, 8-way compass arrows, and proximity percent), yet they test
+    completely different knowledge. Worldle tests spatial visual memory; Tradle
+    tests real-world economic literacy.
+  </p>
+  <p>
+    Most regulars find Tradle noticeably harder because an export treemap never
+    visually resembles a map. If you already breeze through Worldle in two or
+    three guesses, Tradle — and especially{" "}
+    <a href="/">Tradle Unlimited</a> — is the natural next step up in challenge.
+  </p>
+
+  <h3>Tradle vs. Globle — Six-Guess Tension vs. Open Exploration</h3>
+  <p>
+    Globle removes the six-guess failure state entirely, turning country hunting
+    into an open-ended visual exploration across a 3D globe. Tradle keeps the
+    classic Wordle tension where every wasted turn hurts your win rate.
+  </p>
+  <p>
+    Think of them as complementary halves of the same workout: use Globle to
+    build an accurate mental atlas of where countries sit, then use Tradle to
+    connect those locations to what each economy actually produces.
+  </p>
+
+  <h3>Tradle vs. GeoGrid — Deep Single-Country Analysis vs. Broad Trivia</h3>
+  <p>
+    Tradle zooms deeply into one country's real trade structure per round,
+    teaching you nuances like why <a href="/country/slovakia/">Slovakia</a> leads
+    Europe in car share or why <a href="/country/bangladesh/">Bangladesh</a> is
+    90% textiles. GeoGrid zooms out across nine separate countries per board,
+    mixing flags, borders, coastlines, and macro stats.
+  </p>
+  <p>
+    Choose Tradle when you want a focused 2-minute analytical puzzle with a clear
+    data story; choose GeoGrid when you have ten minutes to flex broad trivia
+    and chase sub-5% rarity scores.
+  </p>
+
+  <!-- ============ H2-7: Daily Routines ============ -->
+  <h2 id="daily-routines" style="--sec-color: var(--tm-gold)">
+    Build a 10-Minute Daily Geography Routine
+  </h2>
+  <p>
+    <strong>Stacking three complementary puzzles turns a single morning habit into genuine global fluency.</strong>{" "}
+    Here are two tried-and-tested rotations depending on how much time you have.
+  </p>
+
+  <h3>The 5-Minute Morning Sprint (3 Games)</h3>
+  <ol>
+    <li>
+      <strong>Minute 1 — Flagle:</strong> fast visual wake-up to get flags and
+      continents firing.
+    </li>
+    <li>
+      <strong>Minutes 2–3 — Daily Tradle:</strong> your main analytical workout
+      (play on our <a href="/?mode=daily">Daily tab</a> or the official OEC site).
+    </li>
+    <li>
+      <strong>Minutes 4–5 — Travle:</strong> connect two distant nations across
+      real land borders to lock in regional neighbors.
+    </li>
+  </ol>
+
+  <h3>The 15-Minute Deep Economics Session</h3>
+  <ol>
+    <li>
+      <strong>Daily Tradle first:</strong> protect your streak with disciplined
+      anchor guesses (if stuck on Guess 5, climb our spoiler-safe{" "}
+      <a href="/tradle-answer-today/">hint ladder</a>).
+    </li>
+    <li>
+      <strong>5 rounds of Tradle Unlimited:</strong> drill new countries
+      back-to-back on <a href="/">Tradle Unlimited</a> while hovering small
+      blocks to spot secondary commodities.
+    </li>
+    <li>
+      <strong>2-minute Atlas review:</strong> click into the{" "}
+      <a href="/countries/">Export Atlas</a> for any country that surprised you,
+      then finish with one GeoGrid board to test your broader recall.
+    </li>
+  </ol>
+
+  <div class="blog-play-band">
+    <p>Done with today's daily puzzles? Keep the streak rolling with zero wait.</p>
+    <a href="/">Play Tradle Unlimited Free</a>
+  </div>
+
+  <!-- ============ H2-8: FAQ ============ -->
+  <h2 id="faq" style="--sec-color: var(--tm-teal)">
+    Frequently Asked Questions About Games Like Tradle
+  </h2>
+  <div class="faq">
+    <details>
+      <summary><h3>Is there an unlimited version of Tradle?</h3></summary>
+      <div>
+        <p>
+          Yes — <a href="/">Tradle Unlimited</a> gives you endless non-repeating
+          rounds across all 226 economies with interactive 2024 BACI export
+          treemaps, plus a Daily tab synced with the official puzzle. It is free
+          and requires no account.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>Which geography game is closest to Tradle?</h3></summary>
+      <div>
+        <p>
+          Mechanically, Worldle is the closest twin because Tradle was built as
+          an open-source fork of Worldle's six-guess distance and direction
+          engine. Thematically, OEC Pick5 and Made Of are closest because they
+          also revolve around global trade and commodities.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>Which daily geography game is the hardest?</h3></summary>
+      <div>
+        <p>
+          Tradle and GeoGrid consistently rank as the toughest daily geography
+          puzzles. Tradle forces you to decode real export baskets across 226
+          economies in six tries, while GeoGrid combines intersecting trivia and
+          economic rules across a 3×3 board.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>Are all of these games like Tradle free without an account?</h3></summary>
+      <div>
+        <p>
+          Yes. Every game in this roundup is free to play directly in your
+          browser with no required registration, saving your daily streaks in
+          local browser storage.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>What other games did the OEC create besides Tradle?</h3></summary>
+      <div>
+        <p>
+          The Observatory of Economic Complexity publishes companion trade-data
+          puzzles such as OEC Pick5 on its games portal, all powered by the same
+          harmonized international customs dataset. See our{" "}
+          <a href="/what-is-tradle/">What Is Tradle explainer</a> for the full
+          background.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary><h3>Which games like Tradle work best in a classroom?</h3></summary>
+      <div>
+        <p>
+          <a href="/">Tradle Unlimited</a> is ideal for economics and geography
+          classrooms because teachers can run multiple live rounds during a
+          single 45-minute lesson and inspect every country's Top 10 export
+          breakdown in the <a href="/countries/">Export Atlas</a>. Globle and
+          Travle pair nicely for map-literacy warm-ups.
+        </p>
+      </div>
+    </details>
+  </div>
+</BlogLayout>

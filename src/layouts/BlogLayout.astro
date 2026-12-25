@@ -1,0 +1,175 @@
+---
+/**
+ * 博客文章通用布局（Trade Atlas Journal）
+ * 左文右图杂志刊头 + 680px 正文主栏 + 240px 吸顶目录与 Play 侧栏 + 文末相关阅读
+ */
+import "../styles/blog.css";
+import BaseLayout from "./BaseLayout.astro";
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+export interface RelatedItem {
+  href: string;
+  title: string;
+  desc: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string;
+  category: string;
+  headline: string;
+  deck: string;
+  coverImage: string; // 如 /images/blog/xxx.jpg
+  coverAlt: string;
+  published: string;
+  updated: string;
+  readingTime: string;
+  toc: TocItem[];
+  related: RelatedItem[];
+  schemas?: object[];
+}
+
+const {
+  title,
+  description,
+  path,
+  keywords,
+  category,
+  headline,
+  deck,
+  coverImage,
+  coverAlt,
+  published,
+  updated,
+  readingTime,
+  toc,
+  related,
+  schemas = [],
+} = Astro.props;
+
+const fullOgImage = `https://tradleunlimited.com${coverImage}`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={fullOgImage}
+  path={path}
+  keywords={keywords}
+  schemas={schemas}
+>
+  <main>
+    <header class="blog-masthead">
+      <div class="blog-masthead-inner">
+        <div>
+          <nav class="blog-crumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">▸</span>
+            <a href="/blog/">Blog</a>
+          </nav>
+          <span class="blog-cat">{category}</span>
+          <h1>{headline}</h1>
+          <p class="blog-deck">{deck}</p>
+          <p class="blog-byline">
+            <span>By <strong>Tradle Unlimited Editorial</strong></span>
+            <span>Updated <time datetime={updated}>{updated}</time></span>
+            <span>{readingTime}</span>
+          </p>
+        </div>
+
+        <figure class="blog-cover">
+          <img
+            src={coverImage}
+            alt={coverAlt}
+            width="1280"
+            height="720"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </header>
+    <div class="blog-divider" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="blog-shell">
+      <article class="blog-prose">
+        <details class="toc-mobile">
+          <summary>On this page ({toc.length} sections)</summary>
+          <ol>
+            {toc.map((item) => (
+              <li><a href={`#${item.id}`}>{item.label}</a></li>
+            ))}
+          </ol>
+        </details>
+
+        <slot />
+
+        <p class="byline" style="text-align:left;padding:1.5rem 0 0;border-top:1px solid var(--line);margin-top:2rem;">
+          Published {published} · Last updated {updated} · Written by the Tradle Unlimited editorial team using 2024 BACI harmonized customs records and our public puzzle archive.
+        </p>
+      </article>
+
+      <aside class="blog-rail" aria-label="Table of contents">
+        <nav class="toc-box">
+          <p class="toc-title">On this page</p>
+          <ul class="toc-list">
+            {toc.map((item) => (
+              <li><a href={`#${item.id}`} data-toc-link={item.id}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="rail-play">
+          <p class="rail-play-title">Put it into practice</p>
+          <p>226 countries, interactive 2024 export treemaps, and no daily limit.</p>
+          <a href="/">Play Tradle Unlimited</a>
+        </div>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="blog-related" aria-label="Continue reading">
+        <h2>Continue reading</h2>
+        <div class="blog-related-grid">
+          {related.map((r) => (
+            <a class="blog-related-card" href={r.href}>
+              <strong>{r.title}</strong>
+              <span>{r.desc}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+
+  <script is:inline>
+    (function () {
+      var links = document.querySelectorAll("[data-toc-link]");
+      if (!links.length || !("IntersectionObserver" in window)) return;
+      var byId = {};
+      links.forEach(function (a) {
+        byId[a.getAttribute("data-toc-link")] = a;
+      });
+      var obs = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.classList.remove("active"); });
+            var cur = byId[e.target.id];
+            if (cur) cur.classList.add("active");
+          });
+        },
+        { rootMargin: "0px 0px -70% 0px", threshold: 0.05 }
+      );
+      Object.keys(byId).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    })();
+  </script>
+</BaseLayout>
