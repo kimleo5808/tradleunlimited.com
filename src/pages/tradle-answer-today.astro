@@ -7,24 +7,16 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  getDatesUpTo,
+  getScheduleCode,
+  getServerCountryByCode,
+  getUtcTodayString,
+  type ServerCountry,
+} from "../lib/schedule";
 
 // 构建产物中 import.meta.url 指向 dist 内 chunk，必须从项目根（cwd）解析数据文件
 const dataFile = (p: string) => resolve(`src/data/${p}`);
-
-interface CountryRow {
-  code: string;
-  name: string;
-  iso3: string | null;
-  oecKey: string | null;
-}
-
-const schedule: Record<string, string> = JSON.parse(
-  readFileSync(dataFile("daily-schedule.json"), "utf8")
-);
-const countries: CountryRow[] = JSON.parse(
-  readFileSync(dataFile("countries.json"), "utf8")
-);
-const byCode = new Map(countries.map((c) => [c.code.toLowerCase(), c]));
 
 const CONTINENTS: Record<string, string> = {
   af: "Africa",
@@ -39,7 +31,7 @@ const CONTINENTS: Record<string, string> = {
 interface DayAnswer {
   date: string; // yyyy-MM-dd
   dateLabel: string;
-  country: CountryRow;
+  country: ServerCountry;
   continent: string;
   topExport: string;
   totalB: string;
@@ -55,8 +47,8 @@ function labelOf(date: string): string {
 }
 
 function answerFor(date: string): DayAnswer | null {
-  const code = schedule[date];
-  const country = code ? byCode.get(code) : undefined;
+  const code = getScheduleCode(date);
+  const country = code ? getServerCountryByCode(code) : undefined;
   if (!country?.oecKey) return null;
   let topExport = "—";
   let totalB = "";
@@ -79,16 +71,16 @@ function answerFor(date: string): DayAnswer | null {
   };
 }
 
-const now = new Date();
-const todayStr = now.toISOString().slice(0, 10);
+const todayStr = getUtcTodayString();
 const today = answerFor(todayStr);
 
-const recent: DayAnswer[] = [];
-for (let i = 1; recent.length < 9 && i <= 20; i++) {
-  const d = new Date(now.getTime() - i * 86_400_000).toISOString().slice(0, 10);
-  const a = answerFor(d);
-  if (a) recent.push(a);
-}
+const recentDates = getDatesUpTo(todayStr)
+  .filter((d) => d < todayStr)
+  .reverse()
+  .slice(0, 9);
+const recent: DayAnswer[] = recentDates
+  .map(answerFor)
+  .filter((a): a is DayAnswer => a != null);
 
 const pageTitle = "Tradle Answer Today – Daily Hints & Answer (Updated Daily)";
 const pageDesc =
@@ -111,7 +103,7 @@ const faqSchema = {
     { "@type": "Question", name: "What time does the Tradle answer change?", acceptedAnswer: { "@type": "Answer", text: "A new puzzle goes live at midnight UTC every day, and this page updates with the new Tradle answer shortly after. That's 8 PM Eastern or 5 PM Pacific the previous evening." } },
     { "@type": "Question", name: "Is the Tradle answer the same for everyone?", acceptedAnswer: { "@type": "Answer", text: "Yes. The daily Tradle uses one worldwide answer per UTC day, so the answer shown here matches what every player sees on the official schedule." } },
     { "@type": "Question", name: "How do I see the answer without spoiling the puzzle?", acceptedAnswer: { "@type": "Answer", text: "Use the hint ladder first: continent, then first letter, then the country's top export. The full answer stays hidden until you deliberately click to reveal it." } },
-    { "@type": "Question", name: "Can I find older Tradle answers?", acceptedAnswer: { "@type": "Answer", text: "Yes — the recent answers grid on this page lists the last nine days with each country's export chart. Older entries roll off as new puzzles arrive." } },
+    { "@type": "Question", name: "Can I find older Tradle answers?", acceptedAnswer: { "@type": "Answer", text: "Yes — this page shows the last nine days with export charts, and our complete Tradle Answers Archive covers every daily answer since June 2022." } },
     { "@type": "Question", name: "Is this an official Tradle site?", acceptedAnswer: { "@type": "Answer", text: "No. Tradle Unlimited is an unofficial fan site. The original Tradle is made by the OEC; our daily answer follows the same public schedule the game uses." } },
     { "@type": "Question", name: "What if the answer looks wrong?", acceptedAnswer: { "@type": "Answer", text: "Answers come from the game's own public schedule, keyed to UTC dates. If your local date differs from the UTC date, check whether you're seeing yesterday's or tomorrow's puzzle." } },
   ],
@@ -183,7 +175,7 @@ const breadcrumbSchema = {
                     decoding="async"
                   />
                 )}
-                <a class="reveal-play" href="/">▶ Play today's puzzle yourself</a>
+                <a class="reveal-play" href="/?mode=daily">▶ Play today's puzzle yourself</a>
                 <a class="reveal-analysis" href={`/tradle-answer/${today.date}/`}>
                   Read the full analysis of today's answer →
                 </a>
@@ -210,7 +202,7 @@ const breadcrumbSchema = {
         </div>
 
         <p class="ans-ctas">
-          <a class="btn-gold" href="/">▶ Play today's puzzle</a>
+          <a class="btn-gold" href="/?mode=daily">▶ Play today's puzzle</a>
           <a class="btn-ghost" href="/">♾ Practice Unlimited</a>
         </p>
       </div>
@@ -225,7 +217,7 @@ const breadcrumbSchema = {
         </p>
         <div class="ans-grid">
           {recent.map((a) => (
-            <article class="ans-card ans-card-past">
+            <a class="ans-card ans-card-past" href={`/tradle-answer/${a.date}/`}>
               <span class="ans-date">{a.date}</span>
               {a.country.oecKey && (
                 <img
@@ -239,7 +231,7 @@ const breadcrumbSchema = {
               )}
               <h3>{a.country.name}</h3>
               <p class="ans-meta">Top export: {a.topExport}</p>
-            </article>
+            </a>
           ))}
         </div>
         <p class="ans-archive-link">
@@ -475,7 +467,7 @@ const breadcrumbSchema = {
             </details>
             <details>
               <summary><h3>Can I find older Tradle answers?</h3></summary>
-              <div><p>The recent answers grid above lists the last nine days, each with its export chart. Older entries roll off as new puzzles arrive.</p></div>
+              <div><p>The recent answers grid above lists the last nine days with export charts, and every past puzzle since June 2022 lives in our <a href="/tradle-answer-archive/">complete Tradle answers archive</a>.</p></div>
             </details>
             <details>
               <summary><h3>Is this an official Tradle site?</h3></summary>
@@ -762,10 +754,13 @@ const breadcrumbSchema = {
     }
 
     .ans-card-past {
+      display: block;
       padding: 0.8rem;
       border-width: 1.5px;
       box-shadow: var(--shadow-hard);
       transition: transform 0.12s ease;
+      color: var(--fg);
+      text-decoration: none;
     }
 
     .ans-card-past:hover { transform: translateY(-2px); }

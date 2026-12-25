@@ -1,104 +1,104 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 546" role="img" aria-label="Export treemap">
-<rect width="780" height="546" fill="#ffffff"/>
-<rect x="0.0" y="0.0" width="279.5" height="275.1" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="139.8" y="130.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Nickel articles</text>
-<text x="139.8" y="154.8" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">18%</text>
-<rect x="0.0" y="276.1" width="279.5" height="269.9" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<text x="139.8" y="404.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Coffee, tea, mate &amp; spi…</text>
-<text x="139.8" y="428.3" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">18%</text>
-<rect x="280.5" y="0.0" width="177.4" height="270.0" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<text x="369.3" y="128.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="19.7" fill="#ffffff">Non-knitted cl…</text>
-<text x="369.3" y="152.0" text-anchor="middle" font-family="sans-serif" font-size="16.2" fill="#ffffff" fill-opacity="0.9">11%</text>
-<rect x="459.0" y="0.0" width="160.1" height="270.0" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<text x="539.0" y="128.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="17.8" fill="#ffffff">Knitted clothi…</text>
-<text x="539.0" y="150.3" text-anchor="middle" font-family="sans-serif" font-size="14.6" fill="#ffffff" fill-opacity="0.9">10%</text>
-<rect x="620.1" y="0.0" width="159.9" height="270.0" fill="#5BC6C6" stroke="#ffffff" stroke-width="1"/>
-<text x="700.1" y="128.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="17.8" fill="#ffffff">Precious stone…</text>
-<text x="700.1" y="150.3" text-anchor="middle" font-family="sans-serif" font-size="14.6" fill="#ffffff" fill-opacity="0.9">10%</text>
-<rect x="280.5" y="271.0" width="185.7" height="126.4" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<text x="373.4" y="327.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Ores, Slag and …</text>
-<text x="373.4" y="351.5" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">5.6%</text>
-<rect x="280.5" y="398.4" width="185.7" height="73.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<text x="373.4" y="428.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Cermet articles</text>
-<text x="373.4" y="452.3" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">3.3%</text>
-<rect x="280.5" y="472.8" width="185.7" height="73.2" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<text x="373.4" y="502.4" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#ffffff">Fish, Crustacea…</text>
-<text x="373.4" y="526.6" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#ffffff" fill-opacity="0.9">3.2%</text>
-<rect x="467.3" y="271.0" width="111.9" height="86.7" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<text x="523.2" y="310.0" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.4" fill="#ffffff">Salt, sulphur,…</text>
-<text x="523.2" y="325.1" text-anchor="middle" font-family="sans-serif" font-size="10.2" fill="#ffffff" fill-opacity="0.9">2.3%</text>
-<rect x="467.3" y="358.7" width="111.9" height="69.0" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<text x="523.2" y="388.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.4" fill="#ffffff">Preparations o…</text>
-<text x="523.2" y="403.9" text-anchor="middle" font-family="sans-serif" font-size="10.2" fill="#ffffff" fill-opacity="0.9">1.8%</text>
-<rect x="467.3" y="428.7" width="111.9" height="58.8" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<text x="523.2" y="462.4" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.4" fill="#ffffff">Edible vegetab…</text>
-<rect x="467.3" y="488.5" width="111.9" height="57.5" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<text x="523.2" y="521.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.4" fill="#ffffff">Edible fruits,…</text>
-<rect x="580.2" y="271.0" width="53.3" height="96.0" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="634.5" y="271.0" width="51.5" height="96.0" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
-<rect x="687.0" y="271.0" width="47.6" height="96.0" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="735.6" y="271.0" width="44.4" height="96.0" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="580.2" y="368.0" width="69.1" height="46.1" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="580.2" y="415.1" width="69.1" height="35.8" fill="#9E5B2B" stroke="#ffffff" stroke-width="1"/>
-<rect x="580.2" y="451.9" width="69.1" height="34.2" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
-<rect x="580.2" y="487.1" width="69.1" height="29.1" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="580.2" y="517.2" width="69.1" height="28.8" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="650.3" y="368.0" width="39.7" height="49.2" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="691.0" y="368.0" width="36.8" height="49.2" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="728.8" y="368.0" width="29.0" height="49.2" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="758.9" y="368.0" width="21.1" height="49.2" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="650.3" y="418.3" width="37.0" height="27.0" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="650.3" y="446.3" width="37.0" height="26.9" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="650.3" y="474.2" width="37.0" height="24.7" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="650.3" y="499.9" width="37.0" height="22.9" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="650.3" y="523.8" width="37.0" height="22.2" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="688.4" y="418.3" width="24.9" height="32.5" fill="#8B6F47" stroke="#ffffff" stroke-width="1"/>
-<rect x="714.3" y="418.3" width="22.8" height="32.5" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="738.0" y="418.3" width="20.7" height="32.5" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="759.7" y="418.3" width="20.3" height="32.5" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="688.4" y="451.7" width="19.6" height="32.8" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="709.0" y="451.7" width="19.0" height="32.8" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="728.9" y="451.7" width="17.3" height="32.8" fill="#F5C25B" stroke="#ffffff" stroke-width="1"/>
-<rect x="747.2" y="451.7" width="16.1" height="32.8" fill="#C2A05B" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.3" y="451.7" width="15.7" height="32.8" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
-<rect x="688.4" y="485.5" width="30.4" height="15.8" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="688.4" y="502.4" width="30.4" height="14.9" fill="#9E7AF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="688.4" y="518.3" width="30.4" height="14.1" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="688.4" y="533.4" width="30.4" height="12.6" fill="#E05B9E" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.7" y="485.5" width="17.0" height="19.8" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="737.7" y="485.5" width="15.5" height="19.8" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="754.2" y="485.5" width="13.2" height="19.8" fill="#5B9EF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="768.4" y="485.5" width="11.6" height="19.8" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.7" y="506.3" width="21.0" height="10.3" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.7" y="517.6" width="21.0" height="9.1" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.7" y="527.7" width="21.0" height="8.7" fill="#EFA0A6" stroke="#ffffff" stroke-width="1"/>
-<rect x="719.7" y="537.4" width="21.0" height="8.6" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="741.7" y="506.3" width="9.4" height="13.6" fill="#C6A07A" stroke="#ffffff" stroke-width="1"/>
-<rect x="752.1" y="506.3" width="8.8" height="13.6" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="761.9" y="506.3" width="8.7" height="13.6" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="771.6" y="506.3" width="8.4" height="13.6" fill="#7A7AC6" stroke="#ffffff" stroke-width="1"/>
-<rect x="741.7" y="521.0" width="11.7" height="8.6" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="741.7" y="530.6" width="11.7" height="7.8" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="741.7" y="539.4" width="11.7" height="6.6" fill="#C65B5B" stroke="#ffffff" stroke-width="1"/>
-<rect x="754.5" y="521.0" width="9.5" height="6.5" fill="#7AC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="754.5" y="528.5" width="9.5" height="6.5" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="754.5" y="536.0" width="9.5" height="5.0" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="754.5" y="542.0" width="9.5" height="4.0" fill="#F0985B" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.9" y="521.0" width="4.6" height="7.6" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="770.5" y="521.0" width="4.5" height="7.6" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="776.0" y="521.0" width="4.0" height="7.6" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.9" y="529.6" width="5.3" height="5.4" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
-<rect x="771.2" y="529.6" width="4.1" height="5.4" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="776.3" y="529.6" width="3.7" height="5.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.9" y="536.0" width="4.2" height="2.9" fill="#5B6FF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.9" y="539.9" width="4.2" height="2.7" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
-<rect x="764.9" y="543.6" width="4.2" height="2.4" fill="#F0C65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="770.1" y="536.0" width="2.3" height="3.8" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="773.4" y="536.0" width="2.0" height="3.8" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="776.4" y="536.0" width="1.5" height="3.8" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
-<rect x="778.9" y="536.0" width="1.1" height="3.8" fill="#B0B57A" stroke="#ffffff" stroke-width="1"/>
-<rect x="770.1" y="540.8" width="2.8" height="1.4" fill="#C25BF0" stroke="#ffffff" stroke-width="1"/>
-<rect x="773.9" y="540.8" width="2.1" height="1.1" fill="#5BC69E" stroke="#ffffff" stroke-width="1"/>
-<rect x="773.9" y="543.0" width="2.1" height="1.1" fill="#F05C56" stroke="#ffffff" stroke-width="1"/>
-<rect x="777.0" y="540.8" width="1.1" height="1.4" fill="#AEC65B" stroke="#ffffff" stroke-width="1"/>
+<rect width="780" height="546" fill="var(--tm-gap, #ffffff)"/>
+<rect class="tm-cell" x="0.0" y="0.0" width="279.5" height="275.1" fill="#D4653B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Nickel articles" data-s="Metals" data-pct="18.1%" data-val="$772M" data-c="#D4653B"/>
+<text pointer-events="none" x="139.8" y="130.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#FFFFFF">Nickel articles</text>
+<text pointer-events="none" x="139.8" y="154.8" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#FFFFFF" fill-opacity="0.88">18%</text>
+<rect class="tm-cell" x="0.0" y="276.1" width="279.5" height="269.9" fill="#E5BE42" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Coffee, tea, mate &amp; spices" data-s="Vegetable Products" data-pct="17.8%" data-val="$757M" data-c="#E5BE42"/>
+<text pointer-events="none" x="139.8" y="404.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#1E2A38">Coffee, tea, mate &amp; spi…</text>
+<text pointer-events="none" x="139.8" y="428.3" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#1E2A38" fill-opacity="0.88">18%</text>
+<rect class="tm-cell" x="280.5" y="0.0" width="177.4" height="270.0" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Non-knitted clothing accesories" data-s="Textiles" data-pct="11.3%" data-val="$482M" data-c="#2F9E6E"/>
+<text pointer-events="none" x="369.3" y="128.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="19.7" fill="#FFFFFF">Non-knitted cl…</text>
+<text pointer-events="none" x="369.3" y="152.0" text-anchor="middle" font-family="sans-serif" font-size="16.2" fill="#FFFFFF" fill-opacity="0.88">11%</text>
+<rect class="tm-cell" x="459.0" y="0.0" width="160.1" height="270.0" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Knitted clothing accesories" data-s="Textiles" data-pct="10.2%" data-val="$435M" data-c="#2F9E6E"/>
+<text pointer-events="none" x="539.0" y="128.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="17.8" fill="#FFFFFF">Knitted clothi…</text>
+<text pointer-events="none" x="539.0" y="150.3" text-anchor="middle" font-family="sans-serif" font-size="14.6" fill="#FFFFFF" fill-opacity="0.88">10%</text>
+<rect class="tm-cell" x="620.1" y="0.0" width="159.9" height="270.0" fill="#C79A2B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Precious stones, metals, &amp; pearls" data-s="Precious Metals" data-pct="10.2%" data-val="$434M" data-c="#C79A2B"/>
+<text pointer-events="none" x="700.1" y="128.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="17.8" fill="#FFFFFF">Precious stone…</text>
+<text pointer-events="none" x="700.1" y="150.3" text-anchor="middle" font-family="sans-serif" font-size="14.6" fill="#FFFFFF" fill-opacity="0.88">10%</text>
+<rect class="tm-cell" x="280.5" y="271.0" width="185.7" height="126.4" fill="#8C5332" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Ores, Slag and Ash" data-s="Mineral Products" data-pct="5.57%" data-val="$237M" data-c="#8C5332"/>
+<text pointer-events="none" x="373.4" y="327.2" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#FFFFFF">Ores, Slag and …</text>
+<text pointer-events="none" x="373.4" y="351.5" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#FFFFFF" fill-opacity="0.88">5.6%</text>
+<rect class="tm-cell" x="280.5" y="398.4" width="185.7" height="73.4" fill="#D4653B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Cermet articles" data-s="Metals" data-pct="3.25%" data-val="$138M" data-c="#D4653B"/>
+<text pointer-events="none" x="373.4" y="428.1" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#FFFFFF">Cermet articles</text>
+<text pointer-events="none" x="373.4" y="452.3" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#FFFFFF" fill-opacity="0.88">3.3%</text>
+<rect class="tm-cell" x="280.5" y="472.8" width="185.7" height="73.2" fill="#E46A63" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Fish, Crustaceans &amp; Molluscs" data-s="Animal Products" data-pct="3.24%" data-val="$138M" data-c="#E46A63"/>
+<text pointer-events="none" x="373.4" y="502.4" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="20.0" fill="#FFFFFF">Fish, Crustacea…</text>
+<text pointer-events="none" x="373.4" y="526.6" text-anchor="middle" font-family="sans-serif" font-size="16.4" fill="#FFFFFF" fill-opacity="0.88">3.2%</text>
+<rect class="tm-cell" x="467.3" y="271.0" width="111.9" height="86.7" fill="#8C5332" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Salt, sulphur, cement, lime, stone, &amp; plaster" data-s="Mineral Products" data-pct="2.32%" data-val="$99M" data-c="#8C5332"/>
+<text pointer-events="none" x="523.2" y="310.0" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.4" fill="#FFFFFF">Salt, sulphur,…</text>
+<text pointer-events="none" x="523.2" y="325.1" text-anchor="middle" font-family="sans-serif" font-size="10.2" fill="#FFFFFF" fill-opacity="0.88">2.3%</text>
+<rect class="tm-cell" x="467.3" y="358.7" width="111.9" height="69.0" fill="#E08644" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Preparations of fish, crustacenas, &amp; molluscs" data-s="Foodstuffs" data-pct="1.85%" data-val="$79M" data-c="#E08644"/>
+<text pointer-events="none" x="523.2" y="388.8" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.4" fill="#FFFFFF">Preparations o…</text>
+<text pointer-events="none" x="523.2" y="403.9" text-anchor="middle" font-family="sans-serif" font-size="10.2" fill="#FFFFFF" fill-opacity="0.88">1.8%</text>
+<rect class="tm-cell" x="467.3" y="428.7" width="111.9" height="58.8" fill="#E5BE42" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Edible vegetables, roots, &amp; tubers" data-s="Vegetable Products" data-pct="1.58%" data-val="$67M" data-c="#E5BE42"/>
+<text pointer-events="none" x="523.2" y="462.4" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.4" fill="#1E2A38">Edible vegetab…</text>
+<rect class="tm-cell" x="467.3" y="488.5" width="111.9" height="57.5" fill="#E5BE42" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Edible fruits, nuts &amp; fruit peels" data-s="Vegetable Products" data-pct="1.55%" data-val="$66M" data-c="#E5BE42"/>
+<text pointer-events="none" x="523.2" y="521.6" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12.4" fill="#1E2A38">Edible fruits,…</text>
+<rect class="tm-cell" x="580.2" y="271.0" width="53.3" height="96.0" fill="#E08644" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Preparations of vegetables, fruit, nuts or other plant parts" data-s="Foodstuffs" data-pct="1.23%" data-val="$52M" data-c="#E08644"/>
+<rect class="tm-cell" x="634.5" y="271.0" width="51.5" height="96.0" fill="#9A7448" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Straw &amp; esparto manufactures" data-s="Wood Products" data-pct="1.19%" data-val="$51M" data-c="#9A7448"/>
+<rect class="tm-cell" x="687.0" y="271.0" width="47.6" height="96.0" fill="#C84B82" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Perfumery &amp; cosmetics" data-s="Chemical Products" data-pct="1.10%" data-val="$47M" data-c="#C84B82"/>
+<rect class="tm-cell" x="735.6" y="271.0" width="44.4" height="96.0" fill="#E08644" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Cocoa &amp; cocoa preparations" data-s="Foodstuffs" data-pct="1.03%" data-val="$44M" data-c="#E08644"/>
+<rect class="tm-cell" x="580.2" y="368.0" width="69.1" height="46.1" fill="#E5BE42" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Oils seeds, oleaginous fruits, grains, straw &amp; fodder" data-s="Vegetable Products" data-pct="0.77%" data-val="$33M" data-c="#E5BE42"/>
+<rect class="tm-cell" x="580.2" y="415.1" width="69.1" height="35.8" fill="#8C5332" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Mineral Fuels, Oils, Waxes, and its Distillated Derivatives" data-s="Mineral Products" data-pct="0.60%" data-val="$26M" data-c="#8C5332"/>
+<rect class="tm-cell" x="580.2" y="451.9" width="69.1" height="34.2" fill="#A87C4F" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Leather articles" data-s="Animal Hides" data-pct="0.58%" data-val="$25M" data-c="#A87C4F"/>
+<rect class="tm-cell" x="580.2" y="487.1" width="69.1" height="29.1" fill="#D4653B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Copper articles" data-s="Metals" data-pct="0.49%" data-val="$21M" data-c="#D4653B"/>
+<rect class="tm-cell" x="580.2" y="517.2" width="69.1" height="28.8" fill="#C84B82" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Organic chemicals" data-s="Chemical Products" data-pct="0.49%" data-val="$21M" data-c="#C84B82"/>
+<rect class="tm-cell" x="650.3" y="368.0" width="39.7" height="49.2" fill="#C84B82" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Fertilizers" data-s="Chemical Products" data-pct="0.48%" data-val="$20M" data-c="#C84B82"/>
+<rect class="tm-cell" x="691.0" y="368.0" width="36.8" height="49.2" fill="#E5BE42" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Natural gums, resins &amp; other vegetable extracts" data-s="Vegetable Products" data-pct="0.45%" data-val="$19M" data-c="#E5BE42"/>
+<rect class="tm-cell" x="728.8" y="368.0" width="29.0" height="49.2" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Used clothes &amp; textile articles" data-s="Textiles" data-pct="0.35%" data-val="$15M" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="758.9" y="368.0" width="21.1" height="49.2" fill="#4B5CA5" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Aircraft and Spacecraft" data-s="Transportation" data-pct="0.26%" data-val="$11M" data-c="#4B5CA5"/>
+<rect class="tm-cell" x="650.3" y="418.3" width="37.0" height="27.0" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Wadding, felt, nonwovens, twin, ropes, &amp; articles thereof" data-s="Textiles" data-pct="0.25%" data-val="$11M" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="650.3" y="446.3" width="37.0" height="26.9" fill="#E08644" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Miscellaneous edible preparations" data-s="Foodstuffs" data-pct="0.25%" data-val="$11M" data-c="#E08644"/>
+<rect class="tm-cell" x="650.3" y="474.2" width="37.0" height="24.7" fill="#6A7A8C" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Toys, games, &amp; sports" data-s="Miscellaneous" data-pct="0.23%" data-val="$10M" data-c="#6A7A8C"/>
+<rect class="tm-cell" x="650.3" y="499.9" width="37.0" height="22.9" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Cotton" data-s="Textiles" data-pct="0.21%" data-val="$9M" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="650.3" y="523.8" width="37.0" height="22.2" fill="#2E7BB8" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Machinery, mechanical appliances, &amp; parts" data-s="Machines" data-pct="0.21%" data-val="$9M" data-c="#2E7BB8"/>
+<rect class="tm-cell" x="688.4" y="418.3" width="24.9" height="32.5" fill="#9A7448" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Wood, wood articles, &amp; charcoal" data-s="Wood Products" data-pct="0.20%" data-val="$9M" data-c="#9A7448"/>
+<rect class="tm-cell" x="714.3" y="418.3" width="22.8" height="32.5" fill="#6D5CAE" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Clocks, watches, &amp; parts" data-s="Instruments" data-pct="0.19%" data-val="$8M" data-c="#6D5CAE"/>
+<rect class="tm-cell" x="738.0" y="418.3" width="20.7" height="32.5" fill="#6AB56E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Headgear" data-s="Footwear and Headwear" data-pct="0.17%" data-val="$7M" data-c="#6AB56E"/>
+<rect class="tm-cell" x="759.7" y="418.3" width="20.3" height="32.5" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Vegetable textile fibers, paper yarn &amp; fabrics" data-s="Textiles" data-pct="0.17%" data-val="$7M" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="688.4" y="451.7" width="19.6" height="32.8" fill="#E5BE42" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Live trees, plants, bulbs, cut flowers, &amp; ornamental foliage" data-s="Vegetable Products" data-pct="0.16%" data-val="$7M" data-c="#E5BE42"/>
+<rect class="tm-cell" x="709.0" y="451.7" width="19.0" height="32.8" fill="#E08644" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Sugars &amp; confectioneries" data-s="Foodstuffs" data-pct="0.16%" data-val="$7M" data-c="#E08644"/>
+<rect class="tm-cell" x="728.9" y="451.7" width="17.3" height="32.8" fill="#E5BE42" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Vegetable plaiting materials &amp; products, n.e.s." data-s="Vegetable Products" data-pct="0.14%" data-val="$6M" data-c="#E5BE42"/>
+<rect class="tm-cell" x="747.2" y="451.7" width="16.1" height="32.8" fill="#A87C4F" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Raw hides &amp; skin (non-fur)" data-s="Animal Hides" data-pct="0.14%" data-val="$6M" data-c="#A87C4F"/>
+<rect class="tm-cell" x="764.3" y="451.7" width="15.7" height="32.8" fill="#C4B26C" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Paper articles" data-s="Paper Goods" data-pct="0.13%" data-val="$6M" data-c="#C4B26C"/>
+<rect class="tm-cell" x="688.4" y="485.5" width="30.4" height="15.8" fill="#6AB56E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Feather articles, feathers, artificial flowers, &amp; articles of human hair" data-s="Footwear and Headwear" data-pct="0.12%" data-val="$5M" data-c="#6AB56E"/>
+<rect class="tm-cell" x="688.4" y="502.4" width="30.4" height="14.9" fill="#6D5CAE" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Optical, photo, &amp; film equipment; medical instruments" data-s="Instruments" data-pct="0.12%" data-val="$5M" data-c="#6D5CAE"/>
+<rect class="tm-cell" x="688.4" y="518.3" width="30.4" height="14.1" fill="#4B5CA5" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Railway and trams" data-s="Transportation" data-pct="0.11%" data-val="$5M" data-c="#4B5CA5"/>
+<rect class="tm-cell" x="688.4" y="533.4" width="30.4" height="12.6" fill="#A54B9A" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Plastics &amp; articles thereof" data-s="Plastics and Rubbers" data-pct="&lt;0.1%" data-val="$4M" data-c="#A54B9A"/>
+<rect class="tm-cell" x="719.7" y="485.5" width="17.0" height="19.8" fill="#C84B82" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Chemical products n.e.s." data-s="Chemical Products" data-pct="&lt;0.1%" data-val="$4M" data-c="#C84B82"/>
+<rect class="tm-cell" x="737.7" y="485.5" width="15.5" height="19.8" fill="#E08644" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Food residues &amp; wastes; animal fodder" data-s="Foodstuffs" data-pct="&lt;0.1%" data-val="$3M" data-c="#E08644"/>
+<rect class="tm-cell" x="754.2" y="485.5" width="13.2" height="19.8" fill="#2E7BB8" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Electrical machinery and electronics" data-s="Machines" data-pct="&lt;0.1%" data-val="$3M" data-c="#2E7BB8"/>
+<rect class="tm-cell" x="768.4" y="485.5" width="11.6" height="19.8" fill="#D06A52" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Stone, plaster, cement, asbestos, mica." data-s="Stone And Glass" data-pct="&lt;0.1%" data-val="$3M" data-c="#D06A52"/>
+<rect class="tm-cell" x="719.7" y="506.3" width="21.0" height="10.3" fill="#C84B82" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Inorganic chemicals" data-s="Chemical Products" data-pct="&lt;0.1%" data-val="$2M" data-c="#C84B82"/>
+<rect class="tm-cell" x="719.7" y="517.6" width="21.0" height="9.1" fill="#6A7A8C" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Misc. manufactures" data-s="Miscellaneous" data-pct="&lt;0.1%" data-val="$2M" data-c="#6A7A8C"/>
+<rect class="tm-cell" x="719.7" y="527.7" width="21.0" height="8.7" fill="#D1A96E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Animal or vegetable fats, oils, &amp; waxes" data-s="Animal and Vegetable Bi-Products" data-pct="&lt;0.1%" data-val="$2M" data-c="#D1A96E"/>
+<rect class="tm-cell" x="719.7" y="537.4" width="21.0" height="8.6" fill="#D4653B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Iron &amp; steel" data-s="Metals" data-pct="&lt;0.1%" data-val="$2M" data-c="#D4653B"/>
+<rect class="tm-cell" x="741.7" y="506.3" width="9.4" height="13.6" fill="#9A7E8E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Art &amp; antiques" data-s="Arts and Antiques" data-pct="&lt;0.1%" data-val="$2M" data-c="#9A7E8E"/>
+<rect class="tm-cell" x="752.1" y="506.3" width="8.8" height="13.6" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Special woven fabrics and tapestries" data-s="Textiles" data-pct="&lt;0.1%" data-val="$1M" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="761.9" y="506.3" width="8.7" height="13.6" fill="#E08644" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Beverages, spirits, &amp; vinegar" data-s="Foodstuffs" data-pct="&lt;0.1%" data-val="$1M" data-c="#E08644"/>
+<rect class="tm-cell" x="771.6" y="506.3" width="8.4" height="13.6" fill="#6A7A8C" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Furniture, bedding, lamps, &amp; prefab buildings" data-s="Miscellaneous" data-pct="&lt;0.1%" data-val="$1M" data-c="#6A7A8C"/>
+<rect class="tm-cell" x="741.7" y="521.0" width="11.7" height="8.6" fill="#D4653B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Iron/Steel Articles" data-s="Metals" data-pct="&lt;0.1%" data-val="$1M" data-c="#D4653B"/>
+<rect class="tm-cell" x="741.7" y="530.6" width="11.7" height="7.8" fill="#4B5CA5" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Cars, tractors, trucks &amp; parts thereof." data-s="Transportation" data-pct="&lt;0.1%" data-val="$1M" data-c="#4B5CA5"/>
+<rect class="tm-cell" x="741.7" y="539.4" width="11.7" height="6.6" fill="#9E3A3A" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Weapons" data-s="Weapons" data-pct="&lt;0.1%" data-val="$966K" data-c="#9E3A3A"/>
+<rect class="tm-cell" x="754.5" y="521.0" width="9.5" height="6.5" fill="#6AB56E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Footwear" data-s="Footwear and Headwear" data-pct="&lt;0.1%" data-val="$786K" data-c="#6AB56E"/>
+<rect class="tm-cell" x="754.5" y="528.5" width="9.5" height="6.5" fill="#D4653B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Aluminum articles" data-s="Metals" data-pct="&lt;0.1%" data-val="$777K" data-c="#D4653B"/>
+<rect class="tm-cell" x="754.5" y="536.0" width="9.5" height="5.0" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Knitted fabrics" data-s="Textiles" data-pct="&lt;0.1%" data-val="$629K" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="754.5" y="542.0" width="9.5" height="4.0" fill="#E08644" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Preparations of cereals, flour, starch or milk" data-s="Foodstuffs" data-pct="&lt;0.1%" data-val="$518K" data-c="#E08644"/>
+<rect class="tm-cell" x="764.9" y="521.0" width="4.6" height="7.6" fill="#E46A63" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Edible products of animal origin, n.e.s." data-s="Animal Products" data-pct="&lt;0.1%" data-val="$480K" data-c="#E46A63"/>
+<rect class="tm-cell" x="770.5" y="521.0" width="4.5" height="7.6" fill="#C84B82" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Pharmaceutical products" data-s="Chemical Products" data-pct="&lt;0.1%" data-val="$470K" data-c="#C84B82"/>
+<rect class="tm-cell" x="776.0" y="521.0" width="4.0" height="7.6" fill="#E46A63" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Live animals" data-s="Animal Products" data-pct="&lt;0.1%" data-val="$430K" data-c="#E46A63"/>
+<rect class="tm-cell" x="764.9" y="529.6" width="5.3" height="5.4" fill="#C4B26C" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Wood pulp &amp; paper scrap" data-s="Paper Goods" data-pct="&lt;0.1%" data-val="$401K" data-c="#C4B26C"/>
+<rect class="tm-cell" x="771.2" y="529.6" width="4.1" height="5.4" fill="#E46A63" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Animal originated products, n.e.s." data-s="Animal Products" data-pct="&lt;0.1%" data-val="$325K" data-c="#E46A63"/>
+<rect class="tm-cell" x="776.3" y="529.6" width="3.7" height="5.4" fill="#D4653B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Miscellaneous metal products" data-s="Metals" data-pct="&lt;0.1%" data-val="$299K" data-c="#D4653B"/>
+<rect class="tm-cell" x="764.9" y="536.0" width="4.2" height="2.9" fill="#4B5CA5" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Ships, boats, &amp; floating structures" data-s="Transportation" data-pct="&lt;0.1%" data-val="$203K" data-c="#4B5CA5"/>
+<rect class="tm-cell" x="764.9" y="539.9" width="4.2" height="2.7" fill="#D06A52" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Glass &amp; glassware" data-s="Stone And Glass" data-pct="&lt;0.1%" data-val="$190K" data-c="#D06A52"/>
+<rect class="tm-cell" x="764.9" y="543.6" width="4.2" height="2.4" fill="#D4653B" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Tools &amp; cutlery" data-s="Metals" data-pct="&lt;0.1%" data-val="$178K" data-c="#D4653B"/>
+<rect class="tm-cell" x="770.1" y="536.0" width="2.3" height="3.8" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Man-made staple fibres" data-s="Textiles" data-pct="&lt;0.1%" data-val="$159K" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="773.4" y="536.0" width="2.0" height="3.8" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Man-made filaments" data-s="Textiles" data-pct="&lt;0.1%" data-val="$143K" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="776.4" y="536.0" width="1.5" height="3.8" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Wool &amp; animal hair" data-s="Textiles" data-pct="&lt;0.1%" data-val="$121K" data-c="#2F9E6E"/>
+<rect class="tm-cell" x="778.9" y="536.0" width="1.1" height="3.8" fill="#C4B26C" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Books, newspapers, &amp; other prints" data-s="Paper Goods" data-pct="&lt;0.1%" data-val="$101K" data-c="#C4B26C"/>
+<rect class="tm-cell" x="770.1" y="540.8" width="2.8" height="1.4" fill="#C84B82" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Paints, dyes, &amp; varnishes" data-s="Chemical Products" data-pct="&lt;0.1%" data-val="$92K" data-c="#C84B82"/>
+<rect class="tm-cell" x="773.9" y="540.8" width="2.1" height="1.1" fill="#D06A52" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Ceramic products" data-s="Stone And Glass" data-pct="&lt;0.1%" data-val="$67K" data-c="#D06A52"/>
+<rect class="tm-cell" x="773.9" y="543.0" width="2.1" height="1.1" fill="#E46A63" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Meat &amp; edible offal" data-s="Animal Products" data-pct="&lt;0.1%" data-val="$66K" data-c="#E46A63"/>
+<rect class="tm-cell" x="777.0" y="540.8" width="1.1" height="1.4" fill="#2F9E6E" stroke="var(--tm-gap, #ffffff)" stroke-width="1" data-p="Coated, covered, &amp; laminated fabrics for industrial use" data-s="Textiles" data-pct="&lt;0.1%" data-val="$51K" data-c="#2F9E6E"/>
 </svg>

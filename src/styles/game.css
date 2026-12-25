@@ -5,6 +5,7 @@
 
 .tu-game {
   position: relative;
+  container-type: inline-size;
   max-width: var(--max-game);
   margin: 0 auto;
   padding: 1rem;
@@ -48,13 +49,31 @@
   color: #1e2a38;
 }
 
+.tu-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
 .tu-icon-btn {
   border: 1.5px solid var(--fg);
   background: transparent;
+  color: var(--fg);
   border-radius: var(--radius);
-  font-size: 1rem;
-  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.92rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+}
+
+.tu-icon-btn:hover {
+  background: var(--bg-alt);
 }
 
 /* 提示语并入顶栏行（Tab 与统计按钮之间），不再单独占一行 */
@@ -71,19 +90,118 @@
   min-width: 0;
 }
 
-/* --- Treemap：固定宽高比占位，CLS≈0 --- */
+/* --- 出口总额眉标（原版核心线索：区分大国与小国） --- */
+.tu-treemap-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--fg-soft);
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 0.25rem 0.65rem;
+}
+
+.tu-treemap-bar strong {
+  font-family: var(--font-mono);
+  color: var(--fg);
+  font-size: 0.88rem;
+}
+
+.tu-treemap-year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.tu-treemap-bar + .tu-treemap {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* --- Treemap：固定宽高比占位，CLS≈0；支持内联交互与深色缝隙适配 --- */
 .tu-treemap {
+  position: relative;
   aspect-ratio: 780 / 546;
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  background: #fff;
+  --tm-gap: #ffffff;
+  background: var(--tm-gap);
 }
 
-.tu-treemap img {
+:root[data-theme="dark"] .tu-treemap {
+  --tm-gap: #171d26;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tu-treemap {
+    --tm-gap: #171d26;
+  }
+}
+
+.tu-treemap img,
+.tu-treemap-svg,
+.tu-treemap-svg svg {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.tu-treemap-svg .tm-cell {
+  cursor: crosshair;
+  transition: filter 0.1s ease;
+}
+
+.tu-treemap-svg .tm-cell:hover {
+  filter: brightness(1.1);
+}
+
+/* --- Treemap 色块悬浮浮层 --- */
+.tu-tm-tip {
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  max-width: min(260px, calc(100% - 20px));
+  background: var(--fg);
+  color: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.6rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.tu-tm-tip-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.tu-tm-tip-dot {
+  flex-shrink: 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-top: 0.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.tu-tm-tip-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  opacity: 0.82;
+  font-size: 0.72rem;
+}
+
+.tu-tm-tip-num {
+  font-family: var(--font-mono);
+  white-space: nowrap;
 }
 
 .tu-treemap-empty {
@@ -445,11 +563,48 @@
   text-align: right;
 }
 
+/* --- 规则弹窗补充样式 --- */
+.tu-info-modal {
+  max-width: 420px;
+}
+
+.tu-info-lead {
+  margin: 0.75rem 0;
+  font-size: 0.94rem;
+}
+
+.tu-info-example {
+  margin: 0.75rem 0;
+}
+
+.tu-info-caption {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--fg-soft);
+}
+
+.tu-info-list {
+  margin: 0.75rem 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--fg-soft);
+}
+
+.tu-info-list li {
+  margin-bottom: 0.3rem;
+}
+
+.tu-info-foot {
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 /* --- 桌面端：整卡随视口高度等比缩放，treemap 永远铺满卡片全宽 --- */
 @media (min-width: 768px) {
   .tu-game {
-    /* treemap 高度预算 → 反推卡片宽度（0.7 比例 + 卡片内边距与描边） */
-    --tm-h: clamp(280px, calc(100vh - 530px), 476px);
+    /* treemap 高度预算（扣掉出口总额眉标 ~26px）→ 反推卡片宽度 */
+    --tm-h: clamp(270px, calc(100vh - 556px), 476px);
     max-width: min(var(--max-game), calc(var(--tm-h) * 1.4286 + 2rem + 4px));
   }
 }
@@ -471,7 +626,13 @@
 
 }
 
-/* 窄屏放不下整句提示语时隐藏（H1 已传达玩法） */
+/* 卡片放不下整句提示语时自动隐藏（H1 已传达玩法），避免截断成 "Guess whic..." */
+@container (max-width: 580px) {
+  .tu-prompt {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .tu-prompt {
     display: none;

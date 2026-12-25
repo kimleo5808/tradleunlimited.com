@@ -7,43 +7,36 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  getDatesUpTo,
+  getScheduleCode,
+  getServerCountryByCode,
+  getUtcTodayString,
+  type ServerCountry,
+} from "../lib/schedule";
 
 const dataFile = (p: string) => resolve(`src/data/${p}`);
-
-interface CountryRow {
-  code: string;
-  name: string;
-  iso3: string | null;
-  oecKey: string | null;
-}
-
-const schedule: Record<string, string> = JSON.parse(
-  readFileSync(dataFile("daily-schedule.json"), "utf8")
-);
-const countries: CountryRow[] = JSON.parse(
-  readFileSync(dataFile("countries.json"), "utf8")
-);
-const byCode = new Map(countries.map((c) => [c.code.toLowerCase(), c]));
-
-const todayStr = new Date().toISOString().slice(0, 10);
+const todayStr = getUtcTodayString();
 
 interface Entry {
   date: string;
-  country: CountryRow;
+  country: ServerCountry;
   topExport?: string;
 }
 
 // 全部历史条目（含今天），降序；未来日期一律排除
-const entries: Entry[] = Object.keys(schedule)
-  .filter((d) => d <= todayStr)
-  .sort()
+const entries: Entry[] = getDatesUpTo(todayStr)
   .reverse()
-  .map((date) => ({ date, country: byCode.get(schedule[date]!)! }))
-  .filter((e) => e.country);
+  .map((date) => {
+    const code = getScheduleCode(date);
+    const country = code ? getServerCountryByCode(code) : undefined;
+    return country ? { date, country } : null;
+  })
+  .filter((e): e is Entry => e != null);
 
 // 统计（独家数据资产）
 const totalPuzzles = entries.length;
-const countryCounts = new Map<string, { c: CountryRow; n: number }>();
+const countryCounts = new Map<string, { c: ServerCountry; n: number }>();
 for (const e of entries) {
   const cur = countryCounts.get(e.country.code) ?? { c: e.country, n: 0 };
   cur.n++;
@@ -192,7 +185,7 @@ const breadcrumbSchema = {
       </section>
     ))}
 
-    <!-- 更早：按年折叠的紧凑行 -->
+    <!-- 更早：按年折叠的紧凑文本列表（无图片，兼顾性能与页面重量） -->
     <section class="arch-older">
       <div class="wrap">
         <h2>Earlier Tradle Answers</h2>
@@ -203,29 +196,16 @@ const breadcrumbSchema = {
               {byYear.get(y)!.map((ym) => (
                 <div class="arch-mini-month">
                   <h3>{ymLabel(ym)} Tradle Answers</h3>
-                  <div class={`month-block${byMonth.get(ym)!.length <= 10 ? " no-clip" : ""}`}>
-                    <div class="month-clip">
-                      <div class="ans-grid">
-                        {byMonth.get(ym)!.map((e) => (
-                          <a class="ans-card-past ans-card-compact" href={`/tradle-answer/${e.date}/`}>
-                            <span class="ans-date">{e.date}</span>
-                            {e.country.oecKey && (
-                              <img
-                                src={`/treemaps/${e.country.oecKey}.svg`}
-                                alt={`Export treemap of ${e.country.name}`}
-                                width="780"
-                                height="546"
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            )}
-                            <h4>{e.country.name}</h4>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                    <button type="button" class="month-more">Show More ▾</button>
-                  </div>
+                  <ul class="arch-list">
+                    {byMonth.get(ym)!.map((e) => (
+                      <li>
+                        <a class="arch-row" href={`/tradle-answer/${e.date}/`}>
+                          <span class="arch-row-date">{e.date}</span>
+                          <span class="arch-row-name">{e.country.name}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -637,26 +617,56 @@ const breadcrumbSchema = {
       margin: 1.1rem 0 0.6rem;
     }
 
-    /* 老条目紧凑卡片：日期 + 缩略图 + 国名 */
-    .ans-card-compact {
-      padding: 0.6rem;
-    }
-
-    .ans-card-compact .ans-date {
-      font-size: 0.72rem;
-      padding: 0.1rem 0.4rem;
-    }
-
-    .ans-card-compact img {
-      margin: 0.45rem 0 0.4rem;
-    }
-
-    .ans-card-compact h4 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.95rem;
+    /* 更早年份：紧凑三列文本行（无缩略图，DOM 轻量） */
+    .arch-list {
+      list-style: none;
       margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem 0.75rem;
+    }
+
+    @media (max-width: 820px) {
+      .arch-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 500px) {
+      .arch-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg-alt);
       color: var(--fg);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: border-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .arch-row:hover {
+      border-color: var(--fg);
+      transform: translateY(-1px);
+    }
+
+    .arch-row-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--fg-soft);
+      flex-shrink: 0;
+    }
+
+    .arch-row-name {
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;

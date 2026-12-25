@@ -89,6 +89,7 @@ async function main() {
       lng: c.lng,
       iso3,
       oecKey,
+      exportsTotal: null,
     };
   });
 

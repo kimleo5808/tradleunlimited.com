@@ -1,6 +1,7 @@
 /**
  * 统计弹窗：场次/胜率/连胜 + 1–6 次猜中分布条形图（官方同款信息结构）
  */
+import { useEffect } from "preact/hooks";
 import type { GameMode, Stats } from "../../lib/storage";
 
 interface Props {
@@ -10,6 +11,14 @@ interface Props {
 }
 
 export function StatsModal({ stats, mode, onClose }: Props) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   const winPct = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
   const maxDist = Math.max(...stats.distribution, 1);
 

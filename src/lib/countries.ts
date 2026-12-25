@@ -11,6 +11,16 @@ export interface Country {
   lng: number;
   iso3: string | null;
   oecKey: string | null; // OEC OLAP id（大洲前缀+iso3），null = 无贸易数据
+  exportsTotal: number | null; // 2023 年出口总额（美元），null = 无贸易数据
+}
+
+/** 格式化出口总额（如 $100.1B / $842M / $450K） */
+export function formatExportsTotal(total: number): string {
+  if (total >= 1e12) return `$${(total / 1e12).toFixed(2)}T`;
+  if (total >= 1e9) return `$${(total / 1e9).toFixed(1)}B`;
+  if (total >= 1e6) return `$${Math.round(total / 1e6)}M`;
+  if (total >= 1e3) return `$${Math.round(total / 1e3)}K`;
+  return `$${Math.round(total)}`;
 }
 
 export const countries: Country[] = rawCountries as Country[];

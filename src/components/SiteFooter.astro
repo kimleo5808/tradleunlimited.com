@@ -3,18 +3,10 @@
  * 全站 Footer：四栏（品牌/Play/Learn/Recent Answers）+ 底部条
  * Recent Answers 构建期从排期表取最近 5 天，日更自动刷新。
  */
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { getDatesUpTo, getUtcTodayString } from "../lib/schedule";
 
-const schedule: Record<string, string> = JSON.parse(
-  readFileSync(resolve("src/data/daily-schedule.json"), "utf8")
-);
-const todayStr = new Date().toISOString().slice(0, 10);
-const recentDates = Object.keys(schedule)
-  .filter((d) => d <= todayStr)
-  .sort()
-  .reverse()
-  .slice(0, 5);
+const todayStr = getUtcTodayString();
+const recentDates = getDatesUpTo(todayStr).slice(-5).reverse();
 
 const shortLabel = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -47,7 +39,7 @@ const year = new Date().getUTCFullYear();
     <nav class="foot-col" aria-label="Play">
       <h2>Play</h2>
       <a href="/">Unlimited Game</a>
-      <a href="/">Daily Puzzle</a>
+      <a href="/?mode=daily">Daily Puzzle</a>
       <a href="/tradle-answer-today/">Today's Answer</a>
       <a href="/tradle-answer-archive/">Answer Archive</a>
     </nav>

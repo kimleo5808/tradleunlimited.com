@@ -1,22 +1,27 @@
 /**
- * 出题逻辑：
- *  - daily：查官方排期表（与官方同日同题，UTC 日期）
- *  - unlimited：洗牌袋 —— 答案池整体打乱依次出题，抽完重洗，保证不重复
+ * 客户端出题逻辑：
+ *  - daily：优先查构建期注入的 3 天窗口 dailyMap（不打包全量排期，减小体积并防剧透）；
+ *           若日期进入 2027+，则直接走确定性兜底算法，跨年无需重建也与服务端一致。
+ *  - unlimited：洗牌袋 —— 答案池整体打乱依次出题，抽完重洗，保证不重复。
  */
-import schedule from "../data/daily-schedule.json";
 import { answerPool, getCountryByCode, type Country } from "./countries";
+import { getFallbackCodeForDate } from "./dailyFallback";
 import { loadBag, saveBag, type ShuffleBag } from "./storage";
 
-const scheduleMap = schedule as Record<string, string>;
+const answerPoolCodes = answerPool.map((c) => c.code);
 
 /** UTC 当天日期串（官方同款口径） */
 export function getTodayString(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-/** 每日一题：排期表没有当天（排期到期后）返回 undefined，由 UI 降级处理 */
-export function getDailyCountry(date: string): Country | undefined {
-  const code = scheduleMap[date];
+/** 每日一题：优先查服务端注入的窗口表，超出官方排期（2027+）走确定性算法 */
+export function getDailyCountry(
+  date: string,
+  dailyMap?: Record<string, string>
+): Country | undefined {
+  const code =
+    dailyMap?.[date] ?? getFallbackCodeForDate(date, answerPoolCodes);
   return code ? getCountryByCode(code) : undefined;
 }
 

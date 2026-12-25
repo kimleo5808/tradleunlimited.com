@@ -6,15 +6,14 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-
-const dataFile = (p: string) => resolve(`src/data/${p}`);
-
-interface CountryRow {
-  code: string;
-  name: string;
-  iso3: string | null;
-  oecKey: string | null;
-}
+import {
+  getDatesUpTo,
+  getPuzzleNumber,
+  getScheduleCode,
+  getServerCountryByCode,
+  getUtcTodayString,
+  type ServerCountry,
+} from "../../lib/schedule";
 
 interface Product {
   section: string;
@@ -24,23 +23,14 @@ interface Product {
 
 export async function getStaticPaths() {
   const dataFileLocal = (p: string) => resolve(`src/data/${p}`);
-  const schedule: Record<string, string> = JSON.parse(
-    readFileSync(dataFileLocal("daily-schedule.json"), "utf8")
-  );
-  const countries: CountryRow[] = JSON.parse(
-    readFileSync(dataFileLocal("countries.json"), "utf8")
-  );
-  const byCode = new Map(countries.map((c) => [c.code.toLowerCase(), c]));
-  const todayStr = new Date().toISOString().slice(0, 10);
-
-  // 升序全排期（含未来）用于编号；页面只生成 ≤ 今天
-  const allDates = Object.keys(schedule).sort();
-  const pastDates = allDates.filter((d) => d <= todayStr);
+  const todayStr = getUtcTodayString();
+  const pastDates = getDatesUpTo(todayStr);
 
   // 同国出现历史（仅历史部分）
   const appearancesByCode = new Map<string, string[]>();
   for (const d of pastDates) {
-    const code = schedule[d]!;
+    const code = getScheduleCode(d);
+    if (!code) continue;
     if (!appearancesByCode.has(code)) appearancesByCode.set(code, []);
     appearancesByCode.get(code)!.push(d);
   }
@@ -63,8 +53,9 @@ export async function getStaticPaths() {
 
   return pastDates
     .map((date, i) => {
-      const country = byCode.get(schedule[date]!);
-      if (!country?.oecKey) return null;
+      const code = getScheduleCode(date);
+      const country = code ? getServerCountryByCode(code) : undefined;
+      if (!country?.oecKey || !code) return null;
       const trade = tradeOf(country.oecKey);
       if (!trade) return null;
       const top5 = trade.products.slice(0, 5).map((p) => ({
@@ -77,11 +68,11 @@ export async function getStaticPaths() {
         params: { date },
         props: {
           date,
-          number: allDates.indexOf(date) + 1,
+          number: getPuzzleNumber(date),
           country,
           total: trade.total,
           top5,
-          appearances: appearancesByCode.get(schedule[date]!) ?? [],
+          appearances: appearancesByCode.get(code) ?? [],
           prevDate: i > 0 ? pastDates[i - 1] : null,
           nextDate: i < pastDates.length - 1 ? pastDates[i + 1] : null,
         },
@@ -90,10 +81,10 @@ export async function getStaticPaths() {
     .filter((x) => x != null);
 }
 
-interface Props {
+interface PageProps {
   date: string;
   number: number;
-  country: CountryRow;
+  country: ServerCountry;
   total: number;
   top5: { hs2: string; section: string; share: number; value: number }[];
   appearances: string[];
@@ -102,7 +93,7 @@ interface Props {
 }
 
 const { date, number, country, total, top5, appearances, prevDate, nextDate } =
-  Astro.props;
+  Astro.props as PageProps;
 
 const CONTINENTS: Record<string, string> = {
   af: "Africa",

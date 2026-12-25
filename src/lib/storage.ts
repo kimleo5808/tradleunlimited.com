@@ -132,19 +132,26 @@ export function saveDailyProgress(date: string, guessCodes: string[]): void {
 
 /* ---------- 设置 ---------- */
 
+export type ThemePref = "system" | "light" | "dark";
+
 export interface Settings {
   unit: "km" | "miles";
+  theme: ThemePref;
 }
 
 const SETTINGS_KEY = "tu.settings";
 
 export function loadSettings(): Settings {
   const raw = safeGet(SETTINGS_KEY);
-  if (!raw) return { unit: "km" };
+  if (!raw) return { unit: "km", theme: "system" };
   try {
-    return { unit: "km", ...(JSON.parse(raw) as Partial<Settings>) };
+    return {
+      unit: "km",
+      theme: "system",
+      ...(JSON.parse(raw) as Partial<Settings>),
+    };
   } catch {
-    return { unit: "km" };
+    return { unit: "km", theme: "system" };
   }
 }
 
